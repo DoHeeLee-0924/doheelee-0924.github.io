@@ -6,22 +6,57 @@
   <meta name="description" content="SEIRD 정책 시뮬레이션 프로젝트 · 이도희">
   <meta name="theme-color" content="#f5f1e8">
   <title>SEIRD 정책 시뮬레이션 | 이도희</title>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="../portfolio.css">
+  <script src="../text-size.js" defer></script>
+  <link rel="icon" type="image/png" href="../assets/rabbit-favicon.png">
 </head>
 <body>
   <nav class="wrap nav" aria-label="주요 메뉴">
-    <a class="brand" href="../index.html#top"><span aria-hidden="true">DL</span> DOHEE LEE</a>
-    <div><a href="../index.html">메인</a><a href="index.html" aria-current="location">프로젝트</a><a href="../index.html#contact">연락처</a></div>
+    <a class="brand" href="../index.html#top"><img src="../assets/rabbit-logo.png" width="36" height="36" alt=""> DOHEE LEE</a>
+    <div><a href="../index.html">메인</a><a href="index.html" aria-current="location">프로젝트</a><span class="language-switch"><span aria-current="true">한국어</span><a href="../en/projects/seird.html" lang="en" hreflang="en">English</a></span></div>
   </nav>
   <main class="wrap detail" id="top">
-    <a class="back" href="index.html#work">← 프로젝트 목록</a>
+    <a class="back" href="index.html#research-projects">← 프로젝트 목록</a>
     <article>
-      <p class="category">수치해석</p>
       <h1>SEIRD 정책 시뮬레이션</h1>
-      <div class="cover violet" aria-hidden="true"><div class="cover-art"></div><strong>SEIRD</strong><span>방역 정책 시뮬레이션</span></div>
-      <div class="project-copy"><p>MATLAB ode45로 방역 강도와 시행 시점에 따른 집단 변화를 비교.</p><div class="tags"><span>ODE</span><span>MATLAB</span></div></div>
+      <p class="category"><img class="rabbit-sticker" src="../assets/rabbit-stickers/writing.webp" width="44" height="44" alt="">연구 프로젝트</p>
+      <div class="case-study research-case">
+        <section class="case-section">
+          <h2>01. 연구 개요</h2>
+          <p>SEIRD 모형으로 방역 강도와 개입 시점에 따른 집단 변화를 시뮬레이션했습니다.</p>
+          <div class="tags"><span>ODE</span><span>MATLAB</span></div>
+        </section>
+        <section class="case-section">
+          <h2>02. 연구 배경 및 필요성</h2>
+          <p>방역정책을 비교하려면 시행 여부뿐 아니라 시행 강도와 시점에 따른 전파 경로도 살펴봐야 합니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>03. 연구 목적 및 가설</h2>
+          <p>개입 시점과 강도를 다르게 설정했을 때 모형의 집단별 경과가 어떻게 달라지는지 비교했습니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>04. 연구 방법론</h2>
+          <p>SEIRD 연립 미분방정식을 MATLAB의 ode45로 수치적으로 풀었습니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>05. 실험 설계</h2>
+          <p>방역 강도와 시작 시점을 바꿔 시나리오를 구성하고 집단별 시간 경과를 비교했습니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>06. 연구 결과 및 분석</h2>
+          <p>정책 강도와 시행 시점을 달리한 시나리오별 집단 변화를 비교했습니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>07. 개인 기여도</h2>
+          <p>MATLAB을 활용한 감염 경로 모델링과 수치해석 시뮬레이션을 수행했습니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>08. 한계 및 향후 연구</h2>
+          <p>모수와 초기 조건에 대한 민감도를 평가하고 관측 자료를 활용해 모형을 보정할 수 있습니다.</p>
+        </section>
+      </div>
     </article>
   </main>
   <footer><div class="wrap">© 2026 Do Hee Lee</div></footer>

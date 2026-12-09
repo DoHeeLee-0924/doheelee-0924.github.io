@@ -5,46 +5,59 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="수학적 모델과 AI를 실험하고 실제 서비스로 구현하는 이도희의 포트폴리오">
   <meta name="theme-color" content="#f5f1e8">
-  <title>이도희 | AI Researcher &amp; Developer</title>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <title>이도희 | Undergraduate Researcher &amp; Developer</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="portfolio.css">
+  <script src="text-size.js" defer></script>
+  <link rel="icon" type="image/png" href="assets/rabbit-favicon.png">
 </head>
 <body>
   <nav class="wrap nav" aria-label="주요 메뉴">
-    <a class="brand" href="#top"><span aria-hidden="true">DL</span> DOHEE LEE</a>
-    <div><a href="index.html" aria-current="page">메인</a><a href="projects/index.html">프로젝트</a><a href="#contact">연락처</a></div>
+    <a class="brand" href="#top"><img src="assets/rabbit-logo.png" width="36" height="36" alt=""> DOHEE LEE</a>
+    <div><a href="index.html" aria-current="page">메인</a><a href="projects/index.html">프로젝트</a><span class="language-switch"><span aria-current="true">한국어</span><a href="en/index.html" lang="en" hreflang="en">English</a></span></div>
   </nav>
   <main id="top">
     <header id="about" class="intro">
       <div class="wrap">
-        <p class="role">AI Researcher &amp; Developer</p>
-        <h1>이도희</h1>
-        <p class="intro-lead">생성형 AI · 표현 학습 · 수리 모델링</p>
-        <p class="intro-about">고려대학교 세종캠퍼스에서 응용수학과 산업경영공학을 공부합니다. 잠재표현이 생성모델의 품질과 효율에 미치는 영향, 그리고 물리 법칙을 반영한 머신러닝을 연구합니다. 멀티모달 AI와 컴퓨터 비전에도 관심이 있습니다.</p>
-        <div class="actions"><a href="https://github.com/DoHeeLee-0924">GitHub ↗</a><a href="mailto:ldh3122@korea.ac.kr">이메일</a></div>
+        <div class="intro-copy">
+          <h1>이도희</h1>
+          <p class="role">Undergraduate Researcher &amp; Developer</p>
+          <p class="intro-about">응용수리와 산업경영공학을 공부하며, AI와 수리 모델을 소프트웨어로 구현합니다.</p>
+          <div class="actions"><a class="primary" href="projects/index.html">프로젝트 둘러보기 <span aria-hidden="true">&rarr;</span></a><a href="https://github.com/DoHeeLee-0924">GitHub ↗</a><a href="mailto:ldh3122@korea.ac.kr">ldh3122@korea.ac.kr <span aria-hidden="true">&nearr;</span></a></div>
+        </div>
+        <div class="intro-art">
+          <img src="assets/rabbit-stickers/coding.webp" width="256" height="256" alt="">
+        </div>
       </div>
     </header>
     <section id="education"><div class="wrap">
-      <h2>Education &amp; Credentials</h2>
+      <h2><img class="rabbit-sticker" src="assets/rabbit-stickers/reading.webp" width="44" height="44" alt="">학력 및 자격</h2>
       <div class="credentials">
         <div>
           <h3>고려대학교 세종캠퍼스</h3>
-          <p>응용수학 전공 · 산업경영공학 이중전공<br>2023.03 — 현재</p>
+          <p>2023.03 ~ 현재<br>본전공 · 응용수리과학부<br>이중전공 · 산업경영공학부</p>
+        </div>
+        <div class="awards">
           <h3>장학 및 수상</h3>
           <ul>
-            <li>성적최우수A 장학금 (2025학년도 2학기)</li>
-            <li>성적우수C 장학금 (다수)</li>
             <li>고려대학교 19th Data Computational Science Undergraduate Research Symposium 1위</li>
+            <li>성적최우수A 장학금 (2025학년도 2학기)</li>
+            <li>성적우수C 장학금 (2024학년도 1학기, 2학기)</li>
           </ul>
         </div>
         <div>
-          <h3>자격 및 어학</h3>
+          <h3>자격</h3>
           <ul>
             <li>SQLD (2026.09)</li>
             <li>ADsP (2026.06)</li>
             <li>컴퓨터활용능력 1급 (2026.03)</li>
             <li>DSAC 데이터사이언티스트 3급 (2024.06)</li>
+          </ul>
+        </div>
+        <div>
+          <h3>어학</h3>
+          <ul>
             <li>TOEIC 765</li>
             <li>OPIc IM1</li>
           </ul>
@@ -52,10 +65,21 @@
       </div>
     </div></section>
 
-    <section id="experience"><div class="wrap"><h2>Experience</h2><div class="timeline">
+    <section id="experience"><div class="wrap"><h2><img class="rabbit-sticker" src="assets/rabbit-stickers/coffee-coding.webp" width="44" height="44" alt="">경력</h2><div class="timeline">
       <article><span>2026.07 — 현재</span><div>
-        <h3>AIMZ Media · 콘텐츠AX사업부 개발연구원(현장실습)</h3>
-        <p>LLM·이미지·영상·오디오 생성 API 약 20종을 노드 기반 워크플로에 연동했습니다. JSON 파이프라인, 백엔드 API, OAuth, 결과물 관리, 프런트엔드 UI를 개발하고 실행 파일과 웹 서비스의 배포·유지보수를 맡았습니다.</p>
+        <h3><a class="experience-link" href="https://aimz.media/">AIMZ Media (현장실습) <span aria-hidden="true">&nearr;</span></a><br>기업부설연구소 Generative AI Researcher</h3>
+        <h4><a class="experience-link" href="projects/ai-workflow.html">AIMZ LABS(생성형 AI 제작 플랫폼) (주 개발자) <span aria-hidden="true">&nearr;</span></a></h4>
+        <ul>
+          <li>사내 영상·이미지 제작팀을 위한 플랫폼을 Python과 JavaScript로 구축했습니다. 여러 생성 모델을 하나의 인터페이스로 연결하고, 모델별 입력 검증과 장시간 생성 작업의 비동기 처리를 구현했습니다.</li>
+          <li>생성 화면, 결과물 라이브러리와 실시간 협업 보드를 개발했습니다.</li>
+          <li>웹·데스크톱 배포를 자동화하고, 제작팀 피드백을 반영해 기능과 운영 안정성을 개선했습니다.</li>
+        </ul>
+        <h4><a class="experience-link" href="projects/video-contests.html">영상 스트리밍·창작 공모전 플랫폼 (초기 설계 및 핵심 기능 개발) <span aria-hidden="true">&nearr;</span></a></h4>
+        <ul>
+          <li>영상 업로드·상영과 공모전 기능을 갖춘 웹 서비스를 설계하고, 모바일 내비게이션과 공모전 목록·상세 화면, 다크·라이트 테마를 구현했습니다.</li>
+          <li>Google OAuth 로그인을 구현하고 리다이렉트 방식을 팝업 방식으로 전환했습니다. 행 수준 보안(RLS)과 관리자 권한을 설계하고 정책을 자동 검증했습니다.</li>
+          <li>Cloudflare Pages·Workers 배포 파이프라인을 구성하고, 영상 파일을 Cloudflare R2로 이관했습니다. 소스 난독화 빌드 스크립트도 작성했습니다.</li>
+        </ul>
       </div></article>
       <article><span>2025.03 — 현재</span><div>
         <h3>KUS Scientific Computing Lab · 학부 연구생</h3>
@@ -73,25 +97,69 @@
         </ul>
       </div></article>
     </div></div></section>
-    <section id="research"><div class="wrap"><h2>Research &amp; Presentations</h2><div class="timeline">
-      <article><time datetime="2026">2026</time><div>
-        <h3>KUSSAM · Data Computational Science Undergraduate Research Symposium, Korea University · PPT</h3>
-        <p>잠재공간에 따른 Diffusion 및 Flow Matching의 학습 효율 · 클래스 생성 정확도 및 특징 비교<br>이도희</p>
-      </div></article>
-      <article><time datetime="2026">2026</time><div>
-        <h3>KUSSAM · Data Computational Science Undergraduate Research Symposium, Korea University · Poster</h3>
-        <p>UMAP 잠재공간에서의 MNIST 이미지 생성: DDPM과 Rectified Flow의 생성 경로 분석<br>이도희</p>
-      </div></article>
-      <article><time datetime="2026">2026</time><div><h3>6th Workshop on RG-SCPFM · Poster</h3><p>Conditional Generation in Low-Dimensional Latent Spaces: Training Speed and Accuracy across Dimensions<br>Do Hee Lee, Seunggyu Lee</p></div></article>
-      <article><time datetime="2025">2025</time><div><h3>KSIAM 2025 Annual Meeting · Poster</h3><p>Coin Options Data Analysis with LSTM and PINN<br>Do Hee Lee, Seunggyu Lee</p></div></article>
-      <article><time datetime="2025">2025</time><div><h3>3rd Workshop on RG-SCPFM · Poster</h3><p>근전도 데이터 기반 실시간 근피로도 측정 모델<br>Do Hee Lee, Seunggyu Lee</p></div></article>
-    </div></div></section>
-    <section id="skills"><div class="wrap"><h2>Skills</h2><div class="skills">
+    <section id="research"><div class="wrap"><h2><img class="rabbit-sticker" src="assets/rabbit-stickers/idea.webp" width="44" height="44" alt="">연구 및 발표</h2>
+      <h3 class="research-group-title">연구 주제</h3>
+      <div class="timeline research-topics">
+        <article>
+          <time datetime="2026">2026</time>
+          <div class="year-entries">
+            <div><h4>저차원 잠재공간과 생성모델</h4><p>Diffusion과 Rectified Flow의 학습 효율과 클래스 생성 정확도를 비교하고, UMAP 잠재공간에서 MNIST 이미지의 생성 경로를 분석했습니다.</p></div>
+          </div>
+        </article>
+        <article>
+          <time datetime="2025">2025</time>
+          <div class="year-entries">
+            <div><h4>금융 시계열과 옵션 가격 예측</h4><p>LSTM과 물리정보 신경망(PINN)을 활용해 암호화폐 옵션 가격 데이터를 분석했습니다.</p></div>
+            <div><h4>근전도 신호 분석</h4><p>근전도 데이터를 바탕으로 근피로도를 실시간으로 측정하는 모델을 연구했습니다.</p></div>
+          </div>
+        </article>
+      </div>
+      <h3 class="research-group-title">발표 이력</h3>
+      <div class="timeline">
+        <article>
+          <time datetime="2026">2026</time>
+          <div class="year-entries">
+            <div><h4>KUSSAM · Data Computational Science Undergraduate Research Symposium, Korea University · PPT</h4><p>잠재공간에 따른 Diffusion 및 Flow Matching의 학습 효율 · 클래스 생성 정확도 및 특징 비교<br>이도희</p></div>
+            <div><h4>KUSSAM · Data Computational Science Undergraduate Research Symposium, Korea University · Poster</h4><p>UMAP 잠재공간에서의 MNIST 이미지 생성: DDPM과 Rectified Flow의 생성 경로 분석<br>이도희</p></div>
+            <div><h4>6th Workshop on RG-SCPFM · Poster</h4><p>Conditional Generation in Low-Dimensional Latent Spaces: Training Speed and Accuracy across Dimensions<br>Do Hee Lee, Seunggyu Lee</p></div>
+          </div>
+        </article>
+        <article>
+          <time datetime="2025">2025</time>
+          <div class="year-entries">
+            <div><h4>KSIAM 2025 Annual Meeting · Poster</h4><p>Coin Options Data Analysis with LSTM and PINN<br>Do Hee Lee, Seunggyu Lee</p></div>
+            <div><h4>3rd Workshop on RG-SCPFM · Poster</h4><p>근전도 데이터 기반 실시간 근피로도 측정 모델<br>Do Hee Lee, Seunggyu Lee</p></div>
+          </div>
+        </article>
+      </div>
+    </div></section>
+    <section id="skills"><div class="wrap"><h2><img class="rabbit-sticker" src="assets/rabbit-stickers/thumbs-up.webp" width="44" height="44" alt="">기술</h2><div class="skills">
       <div><h3>AI · ML</h3><p>PyTorch, Diffusion, Flow Matching, PINN, LSTM, XGBoost, PCA, UMAP</p></div>
       <div><h3>PROGRAMMING</h3><p>Python, MATLAB, JavaScript, C, R</p></div>
       <div><h3>BACKEND · DATABASE</h3><p>Backend API, OAuth, WebSocket, MySQL</p></div>
     </div></div></section>
-    <section id="contact" class="contact"><div class="wrap"><h2>Contact</h2><div class="actions"><a href="mailto:ldh3122@korea.ac.kr">ldh3122@korea.ac.kr</a><a href="https://github.com/DoHeeLee-0924" target="_blank" rel="noreferrer">GitHub ↗</a></div></div></section>
+    <section class="gallery home-work" aria-labelledby="selected-work">
+      <div class="wrap">
+        <div class="gallery-head">
+          <h2 id="selected-work"><img class="rabbit-sticker" src="assets/rabbit-stickers/sparkles.webp" width="44" height="44" alt="">대표 프로젝트</h2>
+          <a class="text-link" href="projects/index.html">전체 프로젝트 <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div class="work-grid">
+          <a class="card" href="projects/latent-generation.html">
+            <div class="cover violet" aria-hidden="true"><div class="cover-art"></div><strong>97.4%</strong><span>최고 분류 정확도</span></div>
+            <div class="card-info"><span class="category">생성모델 연구</span><h3>저차원 잠재표현 기반 생성모델 성능·안정성 비교</h3><span class="arrow" aria-hidden="true">↗</span></div>
+          </a>
+          <a class="card" href="projects/crypto-options.html">
+            <div class="cover peach" aria-hidden="true"><div class="cover-art"></div><strong>PINN</strong><span>암호화폐 옵션 가격 예측</span></div>
+            <div class="card-info"><span class="category">금융 시계열 연구</span><h3>암호화폐 옵션 가격 예측</h3><span class="arrow" aria-hidden="true">↗</span></div>
+          </a>
+          <a class="card" href="projects/ai-workflow.html">
+            <div class="cover mint" aria-hidden="true"><div class="cover-art"></div><strong>AI Studio</strong><span>이미지·영상 제작 플랫폼</span></div>
+            <div class="card-info"><span class="category">서비스 개발</span><h3>AIMZ LABS(생성형 AI 제작 플랫폼)</h3><span class="arrow" aria-hidden="true">&nearr;</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
   <footer><div class="wrap">© 2026 Do Hee Lee</div></footer>
 </body>

@@ -6,22 +6,62 @@
   <meta name="description" content="동네비서 AI 프로젝트 · 이도희">
   <meta name="theme-color" content="#f5f1e8">
   <title>동네비서 AI | 이도희</title>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="../portfolio.css">
+  <script src="../text-size.js" defer></script>
+  <link rel="icon" type="image/png" href="../assets/rabbit-favicon.png">
 </head>
 <body>
   <nav class="wrap nav" aria-label="주요 메뉴">
-    <a class="brand" href="../index.html#top"><span aria-hidden="true">DL</span> DOHEE LEE</a>
-    <div><a href="../index.html">메인</a><a href="index.html" aria-current="location">프로젝트</a><a href="../index.html#contact">연락처</a></div>
+    <a class="brand" href="../index.html#top"><img src="../assets/rabbit-logo.png" width="36" height="36" alt=""> DOHEE LEE</a>
+    <div><a href="../index.html">메인</a><a href="index.html" aria-current="location">프로젝트</a><span class="language-switch"><span aria-current="true">한국어</span><a href="../en/projects/dongne-ai.html" lang="en" hreflang="en">English</a></span></div>
   </nav>
   <main class="wrap detail" id="top">
-    <a class="back" href="index.html#work">← 프로젝트 목록</a>
+    <a class="back" href="index.html#development-projects">← 프로젝트 목록</a>
     <article>
-      <p class="category">서비스 개발</p>
       <h1>동네비서 AI</h1>
-      <div class="cover mint" aria-hidden="true"><div class="cover-art"></div><strong>LLM</strong><span>공공서비스 탐색</span></div>
-      <div class="project-copy"><p>공공서비스 탐색, 공고 요약과 자격 판정을 연결한 규칙·LLM 하이브리드 서비스.</p><div class="tags"><span>LLM</span><span>Public Data</span></div><div class="work-links"><a href="https://dongne-ai-kappa.vercel.app/start" target="_blank" rel="noreferrer">Demo ↗</a></div></div>
+      <p class="category"><img class="rabbit-sticker" src="../assets/rabbit-stickers/writing.webp" width="44" height="44" alt="">개발 프로젝트</p>
+      <div class="case-study">
+        <section class="case-section">
+          <h2>01. 프로젝트 개요</h2>
+          <p>공공서비스 탐색, 공고 요약, 신청 자격 확인을 연결한 서비스입니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>02. 문제 정의 및 개발 목표</h2>
+          <p>공고를 찾아 읽고 신청 조건을 확인하는 과정을 한 서비스에서 이어갈 수 있게 구성했습니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>03. 사용 기술</h2>
+          <div class="tags"><span>LLM</span><span>Public Data</span></div>
+        </section>
+        <section class="case-section">
+          <h2>04. 시스템 아키텍처</h2>
+          <p>공공데이터를 바탕으로 서비스를 찾고, LLM 요약과 규칙 기반 자격 확인을 연결합니다.</p>
+          <ol class="case-flow">
+            <li>공공데이터 탐색</li>
+            <li>LLM 공고 요약</li>
+            <li>규칙 기반 자격 확인</li>
+          </ol>
+        </section>
+        <section class="case-section">
+          <h2>05. 핵심 구현 기능</h2>
+          <p>공공서비스 탐색, 공고 요약, 자격 확인을 제공합니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>06. 기술적 문제 해결</h2>
+          <p>공고 내용을 요약하는 기능과 정해진 신청 조건을 확인하는 기능을 분리해, 각 기능에 LLM과 규칙을 활용했습니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>07. 수행 범위</h2>
+          <p>공공서비스 탐색부터 요약과 자격 확인까지 연결하는 기능 구성이 프로젝트의 핵심 구현 범위입니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>08. 개발 성과 및 결과물</h2>
+          <p>서비스 탐색과 공고 확인 흐름을 웹 데모로 제공했습니다.</p>
+          <div class="work-links"><a href="https://dongne-ai-kappa.vercel.app/start" target="_blank" rel="noreferrer">Demo ↗</a></div>
+        </section>
+      </div>
     </article>
   </main>
   <footer><div class="wrap">© 2026 Do Hee Lee</div></footer>

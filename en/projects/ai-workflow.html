@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AIMZ LABS (Generative AI Production Platform) · Do Hee Lee">
+  <meta name="theme-color" content="#f5f1e8">
+  <title>AIMZ LABS (Generative AI Production Platform) | Do Hee Lee</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../../portfolio.css">
+  <script src="../../text-size.js" defer></script>
+  <link rel="icon" type="image/png" href="../../assets/rabbit-favicon.png">
+</head>
+<body>
+  <nav class="wrap nav" aria-label="Main navigation">
+    <a class="brand" href="../index.html#top"><img src="../../assets/rabbit-logo.png" width="36" height="36" alt=""> DOHEE LEE</a>
+    <div><a href="../index.html">Home</a><a href="index.html" aria-current="location">Projects</a><span class="language-switch"><a href="../../projects/ai-workflow.html" lang="ko" hreflang="ko">한국어</a><span aria-current="true">English</span></span></div>
+  </nav>
+  <main class="wrap detail" id="top">
+    <a class="back" href="index.html#development-projects">← All projects</a>
+    <article>
+      <h1>AIMZ LABS (Generative AI Production Platform)</h1>
+      <p class="category"><img class="rabbit-sticker" src="../../assets/rabbit-stickers/writing.webp" width="44" height="44" alt="">Development Project</p>
+      <div class="case-study">
+        <section class="case-section">
+          <h2>01. Project Overview</h2>
+          <p>A generative AI production platform for in-house production teams, B2B clients, and training programs. Users can generate images, video, audio, text, and 3D assets in one workspace, then edit or organize them in the library or reuse them as references for new generations.</p>
+        </section>
+        <section class="case-section">
+          <h2>02. Problem &amp; Objective</h2>
+          <p>Assets created across several services ended up scattered in local folders, making their prompts and reference materials difficult to find.</p>
+          <ul class="case-points"><li><strong>Generate in one workspace</strong> Surface each model’s input, aspect-ratio, and duration limits so users can switch between generation types in one interface.</li><li><strong>Manage assets in one place</strong> Save outputs with their prompts and reference images so users can pick up where they left off to edit or regenerate an asset.</li></ul>
+        </section>
+        <section class="case-section">
+          <h2>03. Tech Stack</h2>
+          <div class="tags"><span>Python</span><span>FastAPI</span><span>JavaScript</span><span>React</span><span>Next.js</span><span>Electron</span><span>Konva</span><span>PostgreSQL</span><span>SQLite</span><span>REST API</span></div>
+        </section>
+        <section class="case-section">
+          <h2>04. System Architecture</h2>
+          <figure class="case-architecture">
+            <ol>
+              <li>User interface · React Flow</li>
+              <li>Workflow execution layer</li>
+              <li><ul><li>Text AI</li><li>Image AI</li><li>Video AI</li><li>Audio AI</li></ul></li>
+              <li>Generated assets and library</li>
+            </ol>
+            <figcaption>Outputs pass through the execution layer into the library. The editor and canvas reference the same assets.</figcaption>
+          </figure>
+        </section>
+        <section class="case-section">
+          <h2>05. Key Features of AIMZ LABS</h2>
+          <ul class="case-points">
+            <li><strong>Generation studio and library</strong> Choose a model and supply prompts and references. Save outputs and uploads with their work history so they can be edited or reused.</li>
+            <li><strong>Canvas and editors</strong> Generate, edit, and arrange assets on the canvas. The platform supports video editing, image layers, and mask-based generative fill.</li>
+            <li><strong>Real-time collaboration</strong> Co-edit shapes and labels and export boards as images.</li>
+            <li><strong>Workflows and agents</strong> Use ComfyUI workflows and access platform features from AI agents via the CLI and MCP.</li>
+            <li><strong>Windows and Mac apps and admin tools</strong> AIMZ LABS is available on the web and as desktop builds for Windows and macOS. Admin tools show account and organization information, credit history, and model connectivity.</li>
+          </ul>
+        </section>
+        <section class="case-section">
+          <h2>06. Technical Problems I Solved</h2>
+          <ul class="case-points">
+            <li><strong>Models had different input requirements</strong> I defined supported aspect ratios, durations, and input limits in the model registry and validated requests before submission.</li>
+            <li><strong>Long-running jobs needed to survive restarts</strong> I implemented asynchronous generation through a job queue and recovery of in-progress jobs after server restarts.</li>
+            <li><strong>Releases interrupted service</strong> I staged each build separately before switching releases, reducing maintenance-screen time to a few seconds.</li>
+            <li><strong>Credit billing needed consistency checks</strong> I added automated checks for approvals, duplicate-payment prevention, daily limits, and cleanup of incomplete payments.</li>
+          </ul>
+        </section>
+        <section class="case-section">
+          <h2>07. My Contributions and Impact</h2>
+          <p>As lead developer from July to December 2026, I designed the model registry and generation APIs and built the generation interface, workspace canvas, library, and Electron desktop app. I incorporated production-team feedback as the prototype became a service used by in-house teams, B2B clients, and training programs.</p>
+        </section>
+        <section class="case-section">
+          <h2>08. Related Links</h2>
+          <div class="work-links"><a href="https://aimzlabs.com/">AIMZ LABS official site <span aria-hidden="true">&nearr;</span></a> <a href="https://aimz.media/">AIMZ Media company site <span aria-hidden="true">&nearr;</span></a></div>
+        </section>
+      </div>
+    </article>
+  </main>
+  <footer><div class="wrap">© 2026 Do Hee Lee</div></footer>
+</body>
+</html>

@@ -6,22 +6,57 @@
   <meta name="description" content="PM2.5 임계값 탐색 프로젝트 · 이도희">
   <meta name="theme-color" content="#f5f1e8">
   <title>PM2.5 임계값 탐색 | 이도희</title>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="../portfolio.css">
+  <script src="../text-size.js" defer></script>
+  <link rel="icon" type="image/png" href="../assets/rabbit-favicon.png">
 </head>
 <body>
   <nav class="wrap nav" aria-label="주요 메뉴">
-    <a class="brand" href="../index.html#top"><span aria-hidden="true">DL</span> DOHEE LEE</a>
-    <div><a href="../index.html">메인</a><a href="index.html" aria-current="location">프로젝트</a><a href="../index.html#contact">연락처</a></div>
+    <a class="brand" href="../index.html#top"><img src="../assets/rabbit-logo.png" width="36" height="36" alt=""> DOHEE LEE</a>
+    <div><a href="../index.html">메인</a><a href="index.html" aria-current="location">프로젝트</a><span class="language-switch"><span aria-current="true">한국어</span><a href="../en/projects/pm25.html" lang="en" hreflang="en">English</a></span></div>
   </nav>
   <main class="wrap detail" id="top">
-    <a class="back" href="index.html#work">← 프로젝트 목록</a>
+    <a class="back" href="index.html#research-projects">← 프로젝트 목록</a>
     <article>
-      <p class="category">수치해석</p>
       <h1>PM2.5 임계값 탐색</h1>
-      <div class="cover peach" aria-hidden="true"><div class="cover-art"></div><strong>PM2.5</strong><span>세 가지 수치해석 방법 비교</span></div>
-      <div class="project-copy"><p>Bisection, Newton–Raphson, Secant Method의 수렴 특성과 초기값 영향을 분석.</p><div class="tags"><span>Root Finding</span><span>Numerical Analysis</span></div></div>
+      <p class="category"><img class="rabbit-sticker" src="../assets/rabbit-stickers/writing.webp" width="44" height="44" alt="">연구 프로젝트</p>
+      <div class="case-study research-case">
+        <section class="case-section">
+          <h2>01. 연구 개요</h2>
+          <p>PM2.5 임계값을 찾는 문제에서 세 가지 근 찾기 알고리즘을 비교했습니다.</p>
+          <div class="tags"><span>Root Finding</span><span>Numerical Analysis</span></div>
+        </section>
+        <section class="case-section">
+          <h2>02. 연구 배경 및 필요성</h2>
+          <p>같은 임계값 문제라도 수치해석 방법에 따라 필요한 초기 조건과 수렴 과정이 다릅니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>03. 연구 목적 및 가설</h2>
+          <p>이분법, 뉴턴–랩슨법, 할선법의 수렴과 초기값 민감도를 비교했습니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>04. 연구 방법론</h2>
+          <p>구간을 좁히는 이분법, 도함수를 이용하는 뉴턴–랩슨법, 두 점의 할선으로 기울기를 근사하는 할선법을 사용했습니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>05. 실험 설계</h2>
+          <p>초기 구간 또는 초기 추정값을 달리하면서 방법별 수렴 과정을 살펴봤습니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>06. 연구 결과 및 분석</h2>
+          <p>세 방법의 수렴 특성과 초기값 변화에 따른 차이를 분석했습니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>07. 수행 범위</h2>
+          <p>임계값 탐색 문제에서 근 찾기 방법별 수렴과 초기값의 영향을 비교하는 데 초점을 뒀습니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>08. 한계 및 향후 연구</h2>
+          <p>같은 허용 오차를 적용해 반복 횟수와 수렴 실패 여부를 비교하면 방법 선택의 기준을 더 구체화할 수 있습니다.</p>
+        </section>
+      </div>
     </article>
   </main>
   <footer><div class="wrap">© 2026 Do Hee Lee</div></footer>

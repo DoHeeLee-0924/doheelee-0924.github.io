@@ -6,22 +6,69 @@
   <meta name="description" content="저차원 잠재표현 기반 생성모델 성능·안정성 비교 프로젝트 · 이도희">
   <meta name="theme-color" content="#f5f1e8">
   <title>저차원 잠재표현 기반 생성모델 성능·안정성 비교 | 이도희</title>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="../portfolio.css">
+  <script src="../text-size.js" defer></script>
+  <link rel="icon" type="image/png" href="../assets/rabbit-favicon.png">
 </head>
 <body>
   <nav class="wrap nav" aria-label="주요 메뉴">
-    <a class="brand" href="../index.html#top"><span aria-hidden="true">DL</span> DOHEE LEE</a>
-    <div><a href="../index.html">메인</a><a href="index.html" aria-current="location">프로젝트</a><a href="../index.html#contact">연락처</a></div>
+    <a class="brand" href="../index.html#top"><img src="../assets/rabbit-logo.png" width="36" height="36" alt=""> DOHEE LEE</a>
+    <div><a href="../index.html">메인</a><a href="index.html" aria-current="location">프로젝트</a><span class="language-switch"><span aria-current="true">한국어</span><a href="../en/projects/latent-generation.html" lang="en" hreflang="en">English</a></span></div>
   </nav>
   <main class="wrap detail" id="top">
-    <a class="back" href="index.html#work">← 프로젝트 목록</a>
+    <a class="back" href="index.html#research-projects">← 프로젝트 목록</a>
     <article>
-      <p class="category">생성모델 연구</p>
       <h1>저차원 잠재표현 기반 생성모델 성능·안정성 비교</h1>
-      <div class="cover violet" aria-hidden="true"><div class="cover-art"></div><strong>97.4%</strong><span>최고 분류 정확도</span></div>
-      <div class="project-copy"><p>Pixel, PCA, AutoEncoder, UMAP 표현에서 Diffusion과 Rectified Flow를 비교하고 저차원 공간의 정보 손실과 클래스 경계 문제를 분석했습니다.</p><dl><dt>My Role</dt><dd>전체 실험 파이프라인 설계, 750개 이상 조건 반복 실험, 클래스별 정확도·unknown rate·생성 경로 분석</dd><dt>Approach</dt><dd>Center Loss와 Center Guidance 적용, 디코더 병목 분석, Nearest Neighbor 기반 복원 비교</dd><dt>Result</dt><dd>최고 정확도 97.4% 유지, 학습 약 6.5배·생성 약 19배 단축. UMAP에서 Flow의 더 짧고 직선적인 생성 경로 확인</dd></dl><div class="tags"><span>PyTorch</span><span>DDPM</span><span>Rectified Flow</span><span>UMAP</span><span>AutoEncoder</span></div></div>
+      <p class="category"><img class="rabbit-sticker" src="../assets/rabbit-stickers/writing.webp" width="44" height="44" alt="">연구 프로젝트</p>
+      <div class="case-study research-case">
+        <section class="case-section">
+          <h2>01. 연구 개요</h2>
+          <p>MNIST를 네 가지 표현 공간에서 학습해 DDPM과 Rectified Flow의 효율과 클래스 생성 성능을 비교했습니다.</p>
+          <div class="tags"><span>PyTorch</span><span>DDPM</span><span>Rectified Flow</span><span>UMAP</span><span>AutoEncoder</span></div>
+        </section>
+        <section class="case-section">
+          <h2>02. 연구 배경 및 필요성</h2>
+          <p>픽셀 공간에서의 생성모델 학습은 계산 비용이 큽니다. 더 작은 공간을 사용하면 비용을 줄일 수 있지만, 압축 과정에서 클래스 구분에 필요한 정보가 손실될 수 있습니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>03. 연구 목적 및 가설</h2>
+          <p>저차원 표현에서도 클래스 생성 정확도를 유지하면서 학습과 생성을 빠르게 할 수 있는지 검증했습니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>04. 연구 방법론</h2>
+          <p>Pixel·PCA·AutoEncoder·UMAP 공간을 비교했습니다. Center Loss와 Center Guidance를 적용하고, 최근접 이웃 기반 복원과 디코더 병목을 분석했습니다.</p>
+          <ol class="case-flow">
+            <li>MNIST</li>
+            <li>Pixel · PCA · AE · UMAP</li>
+            <li>DDPM · Rectified Flow</li>
+            <li>성능 평가</li>
+          </ol>
+        </section>
+        <section class="case-section">
+          <h2>05. 실험 설계</h2>
+          <p>750개 이상의 조건에서 클래스별 정확도, 미분류 비율, 학습 시간, 클러스터 도달과 생성 경로의 굴곡을 비교했습니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>06. 연구 결과 및 분석</h2>
+          <p>UMAP 공간에서 Rectified Flow의 생성 경로가 DDPM보다 짧고 직선적인 경향을 확인했습니다.</p>
+          <dl class="case-metrics">
+            <div><dt>최고 분류 정확도</dt><dd>97.4%</dd></div>
+            <div><dt>비교 실험 조건</dt><dd>750+</dd></div>
+            <div><dt>학습 속도 향상</dt><dd>약 6.5×</dd></div>
+            <div><dt>생성 속도 향상</dt><dd>약 19×</dd></div>
+          </dl>
+        </section>
+        <section class="case-section">
+          <h2>07. 개인 기여도</h2>
+          <p>실험 파이프라인을 설계하고 반복 실험을 수행했습니다. 클래스별 성능과 생성 경로를 분석하고 디코더 병목을 비교했습니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>08. 한계 및 향후 연구</h2>
+          <p>MNIST에서 얻은 결과를 고해상도 이미지 데이터셋에서도 검증하고, 잠재공간 압축 과정의 정보 손실을 줄이는 방법을 비교할 수 있습니다.</p>
+        </section>
+      </div>
     </article>
   </main>
   <footer><div class="wrap">© 2026 Do Hee Lee</div></footer>

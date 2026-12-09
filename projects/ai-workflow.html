@@ -3,25 +3,79 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="생성형 AI 콘텐츠 Workflow 프로젝트 · 이도희">
+  <meta name="description" content="AIMZ LABS(생성형 AI 제작 플랫폼) 프로젝트 · 이도희">
   <meta name="theme-color" content="#f5f1e8">
-  <title>생성형 AI 콘텐츠 Workflow | 이도희</title>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <title>AIMZ LABS(생성형 AI 제작 플랫폼) | 이도희</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="../portfolio.css">
+  <script src="../text-size.js" defer></script>
+  <link rel="icon" type="image/png" href="../assets/rabbit-favicon.png">
 </head>
 <body>
   <nav class="wrap nav" aria-label="주요 메뉴">
-    <a class="brand" href="../index.html#top"><span aria-hidden="true">DL</span> DOHEE LEE</a>
-    <div><a href="../index.html">메인</a><a href="index.html" aria-current="location">프로젝트</a><a href="../index.html#contact">연락처</a></div>
+    <a class="brand" href="../index.html#top"><img src="../assets/rabbit-logo.png" width="36" height="36" alt=""> DOHEE LEE</a>
+    <div><a href="../index.html">메인</a><a href="index.html" aria-current="location">프로젝트</a><span class="language-switch"><span aria-current="true">한국어</span><a href="../en/projects/ai-workflow.html" lang="en" hreflang="en">English</a></span></div>
   </nav>
   <main class="wrap detail" id="top">
-    <a class="back" href="index.html#work">← 프로젝트 목록</a>
+    <a class="back" href="index.html#development-projects">← 프로젝트 목록</a>
     <article>
-      <p class="category">서비스 개발</p>
-      <h1>생성형 AI 콘텐츠 Workflow</h1>
-      <div class="cover mint" aria-hidden="true"><div class="cover-art"></div><strong>20+</strong><span>생성형 AI API 연동</span></div>
-      <div class="project-copy"><p>LLM·이미지·영상·오디오 생성 API를 노드 기반 작업 흐름으로 연결했습니다.</p><dl><dt>My Role</dt><dd>20여 종 API 연동, Backend API, OAuth, WebSocket, 비동기 작업과 결과물 관리</dd><dt>Result</dt><dd>요청부터 실시간 진행 상태와 결과 저장까지 하나의 서비스 흐름으로 구현</dd></dl><div class="tags"><span>Python</span><span>REST API</span><span>OAuth</span><span>WebSocket</span><span>JSON Pipeline</span></div></div>
+      <h1>AIMZ LABS(생성형 AI 제작 플랫폼)</h1>
+      <p class="category"><img class="rabbit-sticker" src="../assets/rabbit-stickers/writing.webp" width="44" height="44" alt="">개발 프로젝트</p>
+      <div class="case-study">
+        <section class="case-section">
+          <h2>01. 프로젝트 개요</h2>
+          <p>사내 제작팀, B2B 고객사, 교육 과정에서 사용하는 생성형 AI 제작 플랫폼입니다. 이미지·영상·오디오·텍스트·3D를 한 화면에서 만들고, 라이브러리에서 결과물을 편집·관리하거나 새 생성 작업의 참고 자료로 다시 사용할 수 있습니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>02. 문제 정의 및 개발 목표</h2>
+          <p>기존에는 여러 사이트에서 생성한 파일이 로컬 폴더에 흩어지고, 사용한 프롬프트와 참고 자료를 다시 찾기 어려웠습니다.</p>
+          <ul class="case-points"><li><strong>한 곳에서 생성</strong> 모델별 입력 형식, 화면 비율, 영상 길이 제한을 화면에 반영해 같은 환경에서 생성 유형을 전환합니다.</li><li><strong>한 곳에서 관리</strong> 생성 결과를 프롬프트·참고 이미지와 함께 저장해 원본 작업에서 바로 수정하거나 다시 생성할 수 있습니다.</li></ul>
+        </section>
+        <section class="case-section">
+          <h2>03. 사용 기술</h2>
+          <div class="tags"><span>Python</span><span>FastAPI</span><span>JavaScript</span><span>React</span><span>Next.js</span><span>Electron</span><span>Konva</span><span>PostgreSQL</span><span>SQLite</span><span>REST API</span></div>
+        </section>
+        <section class="case-section">
+          <h2>04. 시스템 아키텍처</h2>
+          <figure class="case-architecture">
+            <ol>
+              <li>사용자 인터페이스 · React Flow</li>
+              <li>워크플로우 실행 계층</li>
+              <li><ul><li>텍스트 AI</li><li>이미지 AI</li><li>영상 AI</li><li>오디오 AI</li></ul></li>
+              <li>생성 결과물·라이브러리</li>
+            </ol>
+            <figcaption>생성 결과는 실행 계층을 거쳐 라이브러리에 적재되고, 편집기·캔버스가 같은 자산을 참조합니다.</figcaption>
+          </figure>
+        </section>
+        <section class="case-section">
+          <h2>05. AIMZ LABS의 핵심 기능</h2>
+          <ul class="case-points">
+            <li><strong>생성 스튜디오와 라이브러리</strong> 모델을 선택해 프롬프트와 참고 이미지를 입력합니다. 결과물과 업로드 파일은 작업 기록과 함께 저장해 편집하거나 새 작업에 재사용할 수 있습니다.</li>
+            <li><strong>캔버스와 편집기</strong> 캔버스에서 생성·편집·배치를 이어가며, 영상 편집과 이미지 레이어 편집, 마스크 기반 부분 수정(Gen Fill)을 지원합니다.</li>
+            <li><strong>실시간 협업</strong> 도형과 이름표를 공동 편집하고 보드를 이미지로 내보낼 수 있습니다.</li>
+            <li><strong>워크플로우와 에이전트</strong> ComfyUI 워크플로우를 연동하고 CLI·MCP를 통해 AI 에이전트에서도 플랫폼 기능을 사용할 수 있습니다.</li>
+            <li><strong>Windows·Mac 앱과 관리자 도구</strong> 웹과 함께 Windows·macOS용 데스크톱 빌드를 제공합니다. 관리자 도구에서는 계정·회사, 크레딧 내역, 모델 연결 상태를 확인할 수 있습니다.</li>
+          </ul>
+        </section>
+        <section class="case-section">
+          <h2>06. 직접 해결한 기술적 문제</h2>
+          <ul class="case-points">
+            <li><strong>모델마다 입력 규격이 달랐습니다</strong> 지원 비율·길이·입력 한도를 모델 레지스트리에 정의하고, 제출 전에 지원하지 않는 조합을 걸러냈습니다.</li>
+            <li><strong>서버가 재시작되면 장시간 작업을 이어가야 했습니다</strong> 생성 요청을 작업 큐에서 비동기로 처리하고, 재시작 후 진행 중이던 작업을 복구하도록 구현했습니다.</li>
+            <li><strong>배포 중 서비스가 중단됐습니다</strong> 새 빌드를 별도 경로에 준비한 뒤 교체해 점검 화면 노출을 몇 초로 줄였습니다.</li>
+            <li><strong>크레딧 과금의 정합성을 검증해야 했습니다</strong> 승인 처리, 중복 결제 방지, 일일 한도, 미완료 결제 정리를 자가 점검 스크립트로 검증했습니다.</li>
+          </ul>
+        </section>
+        <section class="case-section">
+          <h2>07. 개인 기여와 개발 성과</h2>
+          <p>2026년 7~12월 주 개발자로서 모델 레지스트리와 생성 API를 설계하고, 생성 화면·작업 캔버스·라이브러리와 Electron 데스크톱 앱을 개발했습니다. 제작팀 피드백을 반영하며 프로토타입을 사내 제작팀과 B2B 고객사, 교육 과정에서 사용하는 서비스로 발전시켰습니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>08. 관련 링크</h2>
+          <div class="work-links"><a href="https://aimzlabs.com/">AIMZ LABS 공식 사이트 <span aria-hidden="true">&nearr;</span></a> <a href="https://aimz.media/">AIMZ Media 회사 소개 <span aria-hidden="true">&nearr;</span></a></div>
+        </section>
+      </div>
     </article>
   </main>
   <footer><div class="wrap">© 2026 Do Hee Lee</div></footer>

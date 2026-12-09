@@ -6,22 +6,57 @@
   <meta name="description" content="암호화폐 옵션 가격 예측 프로젝트 · 이도희">
   <meta name="theme-color" content="#f5f1e8">
   <title>암호화폐 옵션 가격 예측 | 이도희</title>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="../portfolio.css">
+  <script src="../text-size.js" defer></script>
+  <link rel="icon" type="image/png" href="../assets/rabbit-favicon.png">
 </head>
 <body>
   <nav class="wrap nav" aria-label="주요 메뉴">
-    <a class="brand" href="../index.html#top"><span aria-hidden="true">DL</span> DOHEE LEE</a>
-    <div><a href="../index.html">메인</a><a href="index.html" aria-current="location">프로젝트</a><a href="../index.html#contact">연락처</a></div>
+    <a class="brand" href="../index.html#top"><img src="../assets/rabbit-logo.png" width="36" height="36" alt=""> DOHEE LEE</a>
+    <div><a href="../index.html">메인</a><a href="index.html" aria-current="location">프로젝트</a><span class="language-switch"><span aria-current="true">한국어</span><a href="../en/projects/crypto-options.html" lang="en" hreflang="en">English</a></span></div>
   </nav>
   <main class="wrap detail" id="top">
-    <a class="back" href="index.html#work">← 프로젝트 목록</a>
+    <a class="back" href="index.html#research-projects">← 프로젝트 목록</a>
     <article>
-      <p class="category">금융 시계열 연구</p>
       <h1>암호화폐 옵션 가격 예측</h1>
-      <div class="cover peach" aria-hidden="true"><div class="cover-art"></div><strong>PINN</strong><span>암호화폐 옵션 가격 예측</span></div>
-      <div class="project-copy"><p>LSTM으로 기초자산 가격과 변동성을 예측하고 Black–Scholes PDE를 반영한 PINN을 Monte Carlo와 비교했습니다.</p><dl><dt>Approach</dt><dd>PDE 가중치를 달리해 반복 학습하고 구간별 RMSE의 평균과 분산을 함께 평가</dd><dt>Result</dt><dd>PINN의 더 낮은 평균 RMSE와 분산을 확인하고 KSIAM 2025에서 포스터 발표</dd></dl><div class="tags"><span>LSTM</span><span>PINN</span><span>Monte Carlo</span><span>Time Series</span></div></div>
+      <p class="category"><img class="rabbit-sticker" src="../assets/rabbit-stickers/writing.webp" width="44" height="44" alt="">연구 프로젝트</p>
+      <div class="case-study research-case">
+        <section class="case-section">
+          <h2>01. 연구 개요</h2>
+          <p>암호화폐 옵션 가격을 예측하기 위해 시계열 모델과 금융 수리모형을 결합했습니다.</p>
+          <div class="tags"><span>LSTM</span><span>PINN</span><span>Monte Carlo</span><span>Time Series</span></div>
+        </section>
+        <section class="case-section">
+          <h2>02. 연구 배경 및 필요성</h2>
+          <p>옵션 가격을 평가할 때는 예측 오차뿐 아니라 반복 실험에서 오차가 얼마나 일관적인지도 중요합니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>03. 연구 목적 및 가설</h2>
+          <p>Black–Scholes 편미분방정식을 반영한 PINN이 Monte Carlo보다 예측 오차와 변동을 줄이는지 비교했습니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>04. 연구 방법론</h2>
+          <p>LSTM으로 기초자산 가격과 변동성을 예측하고, Black–Scholes PDE를 PINN의 학습 제약으로 사용했습니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>05. 실험 설계</h2>
+          <p>PDE 가중치를 바꾸어 반복 학습하고, 구간별 RMSE의 평균과 분산을 비교했습니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>06. 연구 결과 및 분석</h2>
+          <p>비교한 실험 조건에서 PINN의 평균 RMSE와 분산이 더 낮았습니다. 결과를 KSIAM 2025에서 포스터로 발표했습니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>07. 개인 기여도</h2>
+          <p>Black–Scholes PDE를 반영한 PINN을 구현하고 Monte Carlo와 비교해 오차의 평균과 분산을 평가했습니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>08. 한계 및 향후 연구</h2>
+          <p>후속 실험에서는 자산과 시장 구간을 넓혀 오차 감소가 다른 조건에서도 유지되는지 확인할 수 있습니다.</p>
+        </section>
+      </div>
     </article>
   </main>
   <footer><div class="wrap">© 2026 Do Hee Lee</div></footer>

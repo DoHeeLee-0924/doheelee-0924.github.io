@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Generative Model Performance and Stability in Low-Dimensional Latent Spaces · Do Hee Lee">
+  <meta name="theme-color" content="#f5f1e8">
+  <title>Generative Model Performance and Stability in Low-Dimensional Latent Spaces | Do Hee Lee</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../../portfolio.css">
+  <script src="../../text-size.js" defer></script>
+  <link rel="icon" type="image/png" href="../../assets/rabbit-favicon.png">
+</head>
+<body>
+  <nav class="wrap nav" aria-label="Main navigation">
+    <a class="brand" href="../index.html#top"><img src="../../assets/rabbit-logo.png" width="36" height="36" alt=""> DOHEE LEE</a>
+    <div><a href="../index.html">Home</a><a href="index.html" aria-current="location">Projects</a><span class="language-switch"><a href="../../projects/latent-generation.html" lang="ko" hreflang="ko">한국어</a><span aria-current="true">English</span></span></div>
+  </nav>
+  <main class="wrap detail" id="top">
+    <a class="back" href="index.html#research-projects">← All projects</a>
+    <article>
+      <h1>Generative Model Performance and Stability in Low-Dimensional Latent Spaces</h1>
+      <p class="category"><img class="rabbit-sticker" src="../../assets/rabbit-stickers/writing.webp" width="44" height="44" alt="">Research Project</p>
+      <div class="case-study research-case">
+        <section class="case-section">
+          <h2>01. Research Overview</h2>
+          <p>Compared DDPM and Rectified Flow across four representations of MNIST to study efficiency and class-generation performance.</p>
+          <div class="tags"><span>PyTorch</span><span>DDPM</span><span>Rectified Flow</span><span>UMAP</span><span>AutoEncoder</span></div>
+        </section>
+        <section class="case-section">
+          <h2>02. Background &amp; Motivation</h2>
+          <p>Training generative models in pixel space is computationally expensive. Lower-dimensional representations can reduce compute, but compression may discard information needed to distinguish classes.</p>
+        </section>
+        <section class="case-section">
+          <h2>03. Research Objective</h2>
+          <p>Tested whether lower-dimensional representations can retain class-generation accuracy while accelerating training and generation.</p>
+        </section>
+        <section class="case-section">
+          <h2>04. Methodology</h2>
+          <p>Compared Pixel, PCA, AutoEncoder, and UMAP representations. Applied Center Loss and Center Guidance and examined nearest-neighbor reconstruction and decoder bottlenecks.</p>
+          <ol class="case-flow">
+            <li>MNIST</li>
+            <li>Pixel · PCA · AE · UMAP</li>
+            <li>DDPM · Rectified Flow</li>
+            <li>Evaluation</li>
+          </ol>
+        </section>
+        <section class="case-section">
+          <h2>05. Experimental Design</h2>
+          <p>Across more than 750 conditions, compared per-class accuracy, unknown rate, training time, cluster arrival, and generation-path tortuosity.</p>
+        </section>
+        <section class="case-section">
+          <h2>06. Results &amp; Analysis</h2>
+          <p>In UMAP space, Rectified Flow followed shorter, straighter generation paths than DDPM.</p>
+          <dl class="case-metrics">
+            <div><dt>Best classification accuracy</dt><dd>97.4%</dd></div>
+            <div><dt>Experimental conditions</dt><dd>750+</dd></div>
+            <div><dt>Training speedup</dt><dd>~6.5×</dd></div>
+            <div><dt>Generation speedup</dt><dd>~19×</dd></div>
+          </dl>
+        </section>
+        <section class="case-section">
+          <h2>07. My Contributions</h2>
+          <p>Designed the experimental pipeline, ran repeated comparisons, and analyzed per-class performance, path geometry, and decoder bottlenecks.</p>
+        </section>
+        <section class="case-section">
+          <h2>08. Limitations &amp; Future Work</h2>
+          <p>Validate the MNIST findings on higher-resolution datasets and compare ways to reduce information loss in compressed representations.</p>
+        </section>
+      </div>
+    </article>
+  </main>
+  <footer><div class="wrap">© 2026 Do Hee Lee</div></footer>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Finding PM2.5 Thresholds · Do Hee Lee">
+  <meta name="theme-color" content="#f5f1e8">
+  <title>Finding PM2.5 Thresholds | Do Hee Lee</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../../portfolio.css">
+  <script src="../../text-size.js" defer></script>
+  <link rel="icon" type="image/png" href="../../assets/rabbit-favicon.png">
+</head>
+<body>
+  <nav class="wrap nav" aria-label="Main navigation">
+    <a class="brand" href="../index.html#top"><img src="../../assets/rabbit-logo.png" width="36" height="36" alt=""> DOHEE LEE</a>
+    <div><a href="../index.html">Home</a><a href="index.html" aria-current="location">Projects</a><span class="language-switch"><a href="../../projects/pm25.html" lang="ko" hreflang="ko">한국어</a><span aria-current="true">English</span></span></div>
+  </nav>
+  <main class="wrap detail" id="top">
+    <a class="back" href="index.html#research-projects">← All projects</a>
+    <article>
+      <h1>Finding PM2.5 Thresholds</h1>
+      <p class="category"><img class="rabbit-sticker" src="../../assets/rabbit-stickers/writing.webp" width="44" height="44" alt="">Research Project</p>
+      <div class="case-study research-case">
+        <section class="case-section">
+          <h2>01. Research Overview</h2>
+          <p>Compared three numerical root-finding methods for a PM2.5 threshold problem.</p>
+          <div class="tags"><span>Root Finding</span><span>Numerical Analysis</span></div>
+        </section>
+        <section class="case-section">
+          <h2>02. Background &amp; Motivation</h2>
+          <p>Solvers can require different starting conditions and follow different convergence paths for the same threshold problem.</p>
+        </section>
+        <section class="case-section">
+          <h2>03. Research Objective</h2>
+          <p>Compared convergence and sensitivity to starting values for bisection, Newton–Raphson, and the secant method.</p>
+        </section>
+        <section class="case-section">
+          <h2>04. Methodology</h2>
+          <p>Used interval halving, derivative-based Newton updates, and slope approximations from pairs of points.</p>
+        </section>
+        <section class="case-section">
+          <h2>05. Experimental Design</h2>
+          <p>Examined convergence across different initial intervals or estimates.</p>
+        </section>
+        <section class="case-section">
+          <h2>06. Results &amp; Analysis</h2>
+          <p>Analyzed differences in convergence behavior and sensitivity to the initial values across all three methods.</p>
+        </section>
+        <section class="case-section">
+          <h2>07. Project Scope</h2>
+          <p>The analysis focused on comparing root-finding methods and the role of initialization in threshold estimation.</p>
+        </section>
+        <section class="case-section">
+          <h2>08. Limitations &amp; Future Work</h2>
+          <p>Applying a common tolerance would make it possible to compare iteration counts and convergence failures more directly.</p>
+        </section>
+      </div>
+    </article>
+  </main>
+  <footer><div class="wrap">© 2026 Do Hee Lee</div></footer>
+</body>
+</html>
