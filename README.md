@@ -12,7 +12,7 @@ AI 모델링, 수리 모델링, 소프트웨어 개발 프로젝트를 모은 �
 
 | 프로젝트 | 주요 내용 |
 | --- | --- |
-| [저차원 잠재표현 기반 생성모델 성능·안정성 비교](projects/latent-generation.html) | 픽셀 공간과 PCA·Autoencoder·UMAP 잠재공간에서 Diffusion과 Rectified Flow의 생성 성능, 학습 효율, 생성 경로를 비교했습니다. |
+| [잠재공간에서의 생성모델 연구](projects/latent-generation.html) | 픽셀 공간과 PCA·Autoencoder·UMAP 잠재공간에서 Diffusion과 Rectified Flow의 생성 성능, 학습 효율, 생성 경로를 비교했습니다. |
 | [암호화폐 옵션 가격 예측](projects/crypto-options.html) | LSTM으로 기초자산 가격과 변동성을 예측하고, Black–Scholes 방정식을 반영한 PINN을 Monte Carlo 방식과 비교했습니다. |
 | [AIMZ LABS · 생성형 AI 제작 플랫폼](projects/ai-workflow.html) | 텍스트·이미지·영상·오디오 생성 API를 노드 기반 워크플로에 연결하고, 백엔드와 실행 상태 및 결과물 관리 기능을 구현했습니다. |
 

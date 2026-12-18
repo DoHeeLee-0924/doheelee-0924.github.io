@@ -25,12 +25,13 @@
       <div class="case-study research-case">
         <section class="case-section">
           <h2>01. 연구 개요</h2>
-          <p>PM2.5 임계값을 찾는 문제에서 세 가지 근 찾기 알고리즘을 비교했습니다.</p>
-          <div class="tags"><span>Root Finding</span><span>Numerical Analysis</span></div>
+          <p>서울시 시간별 PM2.5 데이터에서 농도가 35㎍/㎥ 임계값에 도달하는 시점을 찾는 문제를 구성하고 세 가지 근 찾기 알고리즘의 수렴 특성을 비교했습니다.</p>
+          <p>2024년 CURT에서 환경 시계열의 농도 변화와 예측 가능성을 검토했습니다.</p>
+          <div class="tags"><span>MATLAB</span><span>Root Finding</span><span>Time Series</span><span>Numerical Analysis</span></div>
         </section>
         <section class="case-section">
           <h2>02. 연구 배경 및 필요성</h2>
-          <p>같은 임계값 문제라도 수치해석 방법에 따라 필요한 초기 조건과 수렴 과정이 다릅니다.</p>
+          <p>관측값 사이의 임계 도달 시점은 직접 읽을 수 없어 보간 함수의 근을 찾아야 합니다. 같은 문제라도 알고리즘에 따라 필요한 초기 조건, 계산 비용과 수렴 실패 가능성이 달라집니다.</p>
         </section>
         <section class="case-section">
           <h2>03. 연구 목적 및 가설</h2>
@@ -38,19 +39,21 @@
         </section>
         <section class="case-section">
           <h2>04. 연구 방법론</h2>
-          <p>구간을 좁히는 이분법, 도함수를 이용하는 뉴턴–랩슨법, 두 점의 할선으로 기울기를 근사하는 할선법을 사용했습니다.</p>
+          <p>PM2.5 시계열을 보간한 뒤 임계값과의 차이를 목적함수로 정의했습니다. 구간을 보장하는 이분법, 도함수를 쓰는 뉴턴–랩슨법, 두 점으로 기울기를 근사하는 할선법을 적용했습니다.</p>
+          <ol class="case-flow"><li>시계열 보간</li><li>임계식 정의</li><li>근 찾기 3종</li><li>수렴 비교</li></ol>
         </section>
         <section class="case-section">
           <h2>05. 실험 설계</h2>
-          <p>초기 구간 또는 초기 추정값을 달리하면서 방법별 수렴 과정을 살펴봤습니다.</p>
+          <p>이분법은 부호가 다른 초기 구간을, 뉴턴–랩슨법은 단일 초기값을, 할선법은 두 초기점을 사용했습니다. 초기 조건을 바꾸며 도달 시점과 반복 수, 수렴 여부를 비교했습니다.</p>
         </section>
         <section class="case-section">
           <h2>06. 연구 결과 및 분석</h2>
-          <p>세 방법의 수렴 특성과 초기값 변화에 따른 차이를 분석했습니다.</p>
+          <p>이분법은 속도는 느리지만 유효 구간에서 안정적으로 수렴했고, 뉴턴–랩슨법과 할선법은 빠를 수 있으나 초기값과 보간 형태에 더 민감했습니다.</p>
+          <dl class="case-metrics"><div><dt>임계 농도</dt><dd>35㎍/㎥</dd></div><div><dt>비교 방법</dt><dd>3종</dd></div><div><dt>핵심 기준</dt><dd>수렴성</dd></div></dl>
         </section>
         <section class="case-section">
-          <h2>07. 수행 범위</h2>
-          <p>임계값 탐색 문제에서 근 찾기 방법별 수렴과 초기값의 영향을 비교하는 데 초점을 뒀습니다.</p>
+          <h2>07. 개인 기여도</h2>
+          <p>시간별 데이터 전처리와 보간식 구성, MATLAB 기반 세 알고리즘 구현, 초기 조건별 반복 실험과 수렴 특성 비교를 수행했습니다.</p>
         </section>
         <section class="case-section">
           <h2>08. 한계 및 향후 연구</h2>

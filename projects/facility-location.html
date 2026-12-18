@@ -25,12 +25,12 @@
       <div class="case-study research-case">
         <section class="case-section">
           <h2>01. 연구 개요</h2>
-          <p>서울시 행정동을 대상으로 자원회수시설 입지에서 비용과 수용성을 함께 고려했습니다.</p>
-          <div class="tags"><span>Optimization</span><span>Pareto</span></div>
+          <p>2025년 팀 프로젝트로 서울시 425개 행정동을 대상으로 자원회수시설 후보지를 선별하고, 폐기물 운송비와 주민 수용성을 동시에 고려한 다목적 입지 최적화 문제를 구성했습니다.</p>
+          <div class="tags"><span>Optimization</span><span>Epsilon-Constraint</span><span>Pareto</span><span>Haversine Distance</span></div>
         </section>
         <section class="case-section">
           <h2>02. 연구 배경 및 필요성</h2>
-          <p>비용을 줄이는 선택과 사회적 수용성을 높이는 선택이 항상 일치하지는 않습니다.</p>
+          <p>운송 거리를 줄이는 비용 최적 입지와 인구 밀집 지역을 피하는 수용성 최적 입지는 일치하지 않습니다. 하나의 가중합 점수만 제시하면 의사결정자가 두 목표의 절충 관계를 확인하기 어렵습니다.</p>
         </section>
         <section class="case-section">
           <h2>03. 연구 목적 및 가설</h2>
@@ -38,11 +38,12 @@
         </section>
         <section class="case-section">
           <h2>04. 연구 방법론</h2>
-          <p>한 목표를 최적화할 때 다른 목표를 제약조건으로 반영하는 Epsilon-Constraint 방법을 사용했습니다.</p>
+          <p>행정동 간 거리는 위·경도를 이용한 Haversine 거리로 계산했습니다. 비용을 목적함수로 두고 수용성 수준을 ε 제약으로 변화시키는 Epsilon-Constraint 방법으로 비지배 대안을 탐색했습니다.</p>
+          <ol class="case-flow"><li>425개 행정동</li><li>하위 10% 후보지</li><li>비용·수용성 계산</li><li>Pareto 대안</li></ol>
         </section>
         <section class="case-section">
           <h2>05. 실험 설계</h2>
-          <p>서울시 425개 행정동을 대상으로 비용과 수용성의 균형을 비교했습니다.</p>
+          <p>서울시 425개 행정동 중 인구밀도 하위 10%인 42개 동을 후보지로 선별했습니다. ε 값을 단계적으로 바꾸며 운송비 최소화 해와 수용성 중심 해 사이의 변화를 비교했습니다.</p>
         </section>
         <section class="case-section">
           <h2>06. 연구 결과 및 분석</h2>
@@ -53,8 +54,8 @@
           </dl>
         </section>
         <section class="case-section">
-          <h2>07. 수행 범위</h2>
-          <p>입지 후보를 비교하고 비용·수용성의 절충 관계를 해석하는 최적화 분석을 진행했습니다.</p>
+          <h2>07. 개인 기여도</h2>
+          <p>행정동 데이터 전처리와 후보지 선별, 거리·운송비·수용성 목적함수 구성, Epsilon-Constraint 반복 최적화와 Pareto 결과 해석을 수행했습니다.</p>
         </section>
         <section class="case-section">
           <h2>08. 한계 및 향후 연구</h2>

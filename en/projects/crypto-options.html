@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Cryptocurrency Option Pricing · Do Hee Lee">
+  <meta name="description" content="Coin Options Data Analysis · Do Hee Lee">
   <meta name="theme-color" content="#f5f1e8">
-  <title>Cryptocurrency Option Pricing | Do Hee Lee</title>
+  <title>Coin Options Data Analysis | Do Hee Lee</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="../../portfolio.css">
@@ -20,7 +20,7 @@
   <main class="wrap detail" id="top">
     <a class="back" href="index.html#research-projects">← All projects</a>
     <article>
-      <h1>Cryptocurrency Option Pricing</h1>
+      <h1>Coin Options Data Analysis</h1>
       <p class="category"><img class="rabbit-sticker" src="../../assets/rabbit-stickers/writing.webp" width="44" height="44" alt="">Research Project</p>
       <div class="case-study research-case">
         <section class="case-section">
@@ -39,6 +39,13 @@
         <section class="case-section">
           <h2>04. Methodology</h2>
           <p>Used LSTM to forecast underlying prices and volatility, then incorporated the Black–Scholes PDE into PINN training.</p>
+          <p>The workflow used option and underlying-asset data together with strike prices and maturities. ARIMA and GARCH supported analysis of time-series trends and volatility, while LSTM forecasts informed the comparison of PINN and Monte Carlo option prices.</p>
+          <ol class="case-flow">
+            <li>Time-series preprocessing</li>
+            <li>LSTM forecasts</li>
+            <li>PINN and Monte Carlo</li>
+            <li>RMSE comparison</li>
+          </ol>
         </section>
         <section class="case-section">
           <h2>05. Experimental Design</h2>

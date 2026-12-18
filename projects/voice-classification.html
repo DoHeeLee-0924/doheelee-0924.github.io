@@ -25,12 +25,12 @@
       <div class="case-study research-case">
         <section class="case-section">
           <h2>01. 연구 개요</h2>
-          <p>음성 특징을 이용한 성별 분류에서 PCA 적용과 학습 데이터의 성비 불균형이 성능에 미치는 영향을 분석했습니다.</p>
+          <p>음성 특징을 이용한 성별 분류에서 PCA 적용 여부와 학습 데이터의 성비 불균형이 성능과 안정성에 미치는 영향을 반복 실험으로 분석했습니다.</p>
           <div class="tags"><span>Scikit-learn</span><span>Librosa</span><span>MFCC</span><span>PCA</span></div>
         </section>
         <section class="case-section">
           <h2>02. 연구 배경 및 필요성</h2>
-          <p>데이터에 포함된 클래스 비율과 특징 공간의 차원은 분류 성능 비교에 영향을 줄 수 있습니다.</p>
+          <p>클래스 비율과 특징 공간의 차원을 통제하지 않으면 모델 간 성능 차이를 모델 자체의 차이로 오인할 수 있어 두 요인을 함께 비교했습니다.</p>
         </section>
         <section class="case-section">
           <h2>03. 연구 목적 및 가설</h2>
@@ -38,27 +38,36 @@
         </section>
         <section class="case-section">
           <h2>04. 연구 방법론</h2>
-          <p>음성 특징 18개를 바탕으로 PCA 적용 여부를 나누고 세 가지 분류 모델을 비교했습니다.</p>
+          <p>Librosa로 MFCC를 포함한 음성 특징 18개를 추출하고 PCA 적용·미적용 조건에서 Logistic Regression을 포함한 분류 모델 3종을 비교했습니다.</p>
+          <ol class="case-flow">
+            <li>음성 전처리</li>
+            <li>음성 특징 18개 추출</li>
+            <li>PCA 적용 전후 분류</li>
+            <li>교차 검증·성비별 비교</li>
+          </ol>
         </section>
         <section class="case-section">
           <h2>05. 실험 설계</h2>
-          <p>Hold-out과 5-fold 교차 검증을 사용했습니다. 다섯 성비 조건에서 각 30회 반복했습니다.</p>
+          <p>Hold-out과 5-fold 교차 검증을 함께 사용하고, 다섯 가지 성비 조건에서 각각 30회 반복해 평균 성능뿐 아니라 결과의 분산도 확인했습니다.</p>
+          <p>학습·평가 표본은 1,081건(남성 542건, 여성 539건)이었고, 별도 외부 테스트 표본은 145건이었습니다. MFCC·스펙트럼·피치 특징을 사용해 분류기 3종의 원본·PCA 적용 조건, 총 6개 설정을 비교했습니다.</p>
         </section>
         <section class="case-section">
           <h2>06. 연구 결과 및 분석</h2>
           <p>로지스틱 회귀에서 정확도 97.70%, F1 97.67%를 기록했습니다.</p>
+          <p>PCA를 적용하지 않은 로지스틱 회귀의 정확도는 97.70%였고, 5-fold 교차 검증 정확도는 96.58%였습니다.</p>
           <dl class="case-metrics">
             <div><dt>정확도</dt><dd>97.70%</dd></div>
             <div><dt>F1 점수</dt><dd>97.67%</dd></div>
           </dl>
         </section>
         <section class="case-section">
-          <h2>07. 수행 범위</h2>
-          <p>음성 특징을 이용해 PCA 적용 전후, 분류기, 성비별 반복 실험을 비교하는 데 초점을 뒀습니다.</p>
+          <h2>07. 개인 기여도</h2>
+          <p>음성 특징 추출 스크립트와 실험 파이프라인을 작성하고, PCA 적용 전후·분류기별·성비별 반복 실험을 설계해 결과를 비교·분석했습니다.</p>
+          <p>2026년 데이터마이닝 팀 프로젝트에서 데이터 정제, 음성 특징 추출, 실험 설계와 결과 해석을 맡았습니다.</p>
         </section>
         <section class="case-section">
           <h2>08. 한계 및 향후 연구</h2>
-          <p>다른 화자 집단이나 녹음 환경에서도 결과가 유지되는지 후속 실험으로 확인할 수 있습니다.</p>
+          <p>화자 집단과 녹음 환경에 결과가 의존할 수 있습니다. 다른 화자 구성과 녹음 조건에서도 같은 경향이 유지되는지 후속 검증이 필요합니다.</p>
           <div class="work-links"><a href="https://github.com/DoHeeLee-0924/PCA-Based-Voice-Gender-Classification" target="_blank" rel="noreferrer">GitHub ↗</a></div>
         </section>
       </div>

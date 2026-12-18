@@ -39,14 +39,22 @@
         <section class="case-section">
           <h2>04. Methodology</h2>
           <p>Used 18 acoustic features and compared three classifiers with and without PCA.</p>
+          <ol class="case-flow">
+            <li>Audio preprocessing</li>
+            <li>18 acoustic features</li>
+            <li>Classification with and without PCA</li>
+            <li>Cross-validation and class-ratio comparisons</li>
+          </ol>
         </section>
         <section class="case-section">
           <h2>05. Experimental Design</h2>
           <p>Used holdout evaluation and five-fold cross-validation, with 30 repetitions per setting across five gender ratios.</p>
+          <p>The training and evaluation set consisted of 1,081 recordings (542 male and 539 female), with 145 separate external test recordings. MFCC, spectral, and pitch features were used to compare three classifiers with and without PCA, for six configurations.</p>
         </section>
         <section class="case-section">
           <h2>06. Results &amp; Analysis</h2>
           <p>Logistic regression achieved 97.70% accuracy and an F1 score of 97.67%.</p>
+          <p>Logistic regression on the original features achieved 97.70% accuracy. Its five-fold cross-validation accuracy was 96.58%.</p>
           <dl class="case-metrics">
             <div><dt>Accuracy</dt><dd>97.70%</dd></div>
             <div><dt>F1 score</dt><dd>97.67%</dd></div>
@@ -55,6 +63,7 @@
         <section class="case-section">
           <h2>07. Project Scope</h2>
           <p>The analysis focused on comparing PCA conditions, classifiers, and repeated runs across gender ratios.</p>
+          <p>In this 2026 data-mining team project, I contributed to data cleaning, acoustic feature extraction, experimental design, and interpretation.</p>
         </section>
         <section class="case-section">
           <h2>08. Limitations &amp; Future Work</h2>

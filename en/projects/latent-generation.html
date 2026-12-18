@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Generative Model Performance and Stability in Low-Dimensional Latent Spaces · Do Hee Lee">
+  <meta name="description" content="Generative Models in Latent Spaces · Do Hee Lee">
   <meta name="theme-color" content="#f5f1e8">
-  <title>Generative Model Performance and Stability in Low-Dimensional Latent Spaces | Do Hee Lee</title>
+  <title>Efficiency–Quality Trade-off Analysis of Generative Models in Latent Space | Do Hee Lee</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="../../portfolio.css">
@@ -20,53 +20,82 @@
   <main class="wrap detail" id="top">
     <a class="back" href="index.html#research-projects">← All projects</a>
     <article>
-      <h1>Generative Model Performance and Stability in Low-Dimensional Latent Spaces</h1>
+      <h1>Efficiency–Quality Trade-off Analysis of Generative Models in Latent Space</h1>
+      <p class="detail-summary">This study compares Diffusion and Flow Matching across latent spaces in terms of training efficiency, conditional generation accuracy, and diversity. It also examines how the choice of evaluation metric changes the interpretation of model performance.</p>
+      <div class="tags"><span>Independent undergraduate research</span><span>Generative AI</span><span>Scientific Computing</span><span>Diffusion</span><span>Flow Matching</span><span>MNIST</span><span>Fashion-MNIST</span><span>CIFAR-10</span></div>
       <p class="category"><img class="rabbit-sticker" src="../../assets/rabbit-stickers/writing.webp" width="44" height="44" alt="">Research Project</p>
       <div class="case-study research-case">
         <section class="case-section">
           <h2>01. Research Overview</h2>
-          <p>Compared DDPM and Rectified Flow across four representations of MNIST to study efficiency and class-generation performance.</p>
-          <div class="tags"><span>PyTorch</span><span>DDPM</span><span>Rectified Flow</span><span>UMAP</span><span>AutoEncoder</span></div>
+          <p>This independent undergraduate study compared Diffusion and Flow Matching in pixel and latent spaces on MNIST, Fashion-MNIST, and CIFAR-10. I also used the training time saved in latent space to generate more candidates and examined accuracy and diversity under the same time budget.</p>
         </section>
         <section class="case-section">
           <h2>02. Background &amp; Motivation</h2>
-          <p>Training generative models in pixel space is computationally expensive. Lower-dimensional representations can reduce compute, but compression may discard information needed to distinguish classes.</p>
+          <p>Training image generation models in high-dimensional pixel space requires substantial compute and time.</p>
+          <ul class="case-points">
+            <li><strong>Training efficiency</strong> I compared how much training cost could be reduced by compressing images into lower-dimensional latent spaces.</li>
+            <li><strong>Generation quality</strong> Since compression can discard image features, I evaluated both generation accuracy and how well the outputs captured the diversity of the real data.</li>
+          </ul>
         </section>
         <section class="case-section">
-          <h2>03. Research Objective</h2>
-          <p>Tested whether lower-dimensional representations can retain class-generation accuracy while accelerating training and generation.</p>
-        </section>
-        <section class="case-section">
-          <h2>04. Methodology</h2>
-          <p>Compared Pixel, PCA, AutoEncoder, and UMAP representations. Applied Center Loss and Center Guidance and examined nearest-neighbor reconstruction and decoder bottlenecks.</p>
-          <ol class="case-flow">
-            <li>MNIST</li>
-            <li>Pixel · PCA · AE · UMAP</li>
-            <li>DDPM · Rectified Flow</li>
-            <li>Evaluation</li>
+          <h2>03. Research Questions</h2>
+          <ol class="research-questions">
+            <li>Can low-dimensional latent spaces preserve class-conditional generation accuracy?</li>
+            <li>Can they reach target accuracy sooner than pixel-space models?</li>
+            <li>Can more sampling and candidate selection improve accuracy under the same time budget?</li>
+            <li>Do accuracy, feature spread, and coverage support the same conclusion?</li>
           </ol>
         </section>
         <section class="case-section">
-          <h2>05. Experimental Design</h2>
-          <p>Across more than 750 conditions, compared per-class accuracy, unknown rate, training time, cluster arrival, and generation-path tortuosity.</p>
+          <h2>04. Methodology &amp; Experimental Design</h2>
+          <p>I compressed the original images into low-dimensional latent representations and used them to train Diffusion and Flow Matching models separately. The trained models generated latent samples from noise, which I decoded into images. For comparison, I also trained both models on the original pixels to generate images directly and evaluated the outputs from both approaches with a CNN.</p>
+          <figure class="research-figure"><figcaption>Experimental pipeline</figcaption><img class="research-pipeline-image" src="../../assets/latent-generation-pipeline.png" width="1850" height="623" alt="In pixel space, the model trains on original images and generates images directly from noise. In latent space, it trains on encoded images and decodes the generated latent representations. Both approaches use CNN evaluation."></figure>
+          <table class="case-comparison" aria-label="Experimental setup"><tbody><tr><th scope="row">Datasets</th><td>MNIST · Fashion-MNIST · CIFAR-10</td></tr><tr><th scope="row">Representations</th><td>Pixel · PCA · AE · AE+KL · UMAP</td></tr><tr><th scope="row">Models</th><td>Diffusion · Flow Matching</td></tr><tr><th scope="row">Repetition</th><td>Five random seeds per condition</td></tr><tr><th scope="row">Accuracy target</th><td>95% of CNN accuracy on real data</td></tr><tr><th scope="row">Time limit</th><td>Based on the pixel-space experiment</td></tr><tr><th scope="row">Evaluation sample</th><td>50 per class · 500 total</td></tr><tr><th scope="row">Selection</th><td>Random · Density · Interior score</td></tr></tbody></table><h3>Evaluation metrics</h3><dl class="research-cards research-cards-three"><div><dt>Efficiency</dt><dd>Training time · Target attainment</dd></div><div><dt>Accuracy</dt><dd>CNN accuracy · Unknown rate</dd></div><div><dt>Diversity</dt><dd>Feature spread · Coverage</dd></div><div><dt>Trajectory</dt><dd>Path length · Tortuosity</dd></div><div><dt>Latent structure</dt><dd>Cluster arrival · Class separation</dd></div><div><dt>Robustness</dt><dd>Variation across seeds · Success rate</dd></div></dl>
         </section>
         <section class="case-section">
-          <h2>06. Results &amp; Analysis</h2>
-          <p>In UMAP space, Rectified Flow followed shorter, straighter generation paths than DDPM.</p>
+          <h2>05. Results &amp; Analysis</h2>
+          <p>Summary of the CIFAR-10 results.</p>
+          <p>In the MNIST UMAP experiments, samples labeled unknown clustered near class boundaries and between neighboring clusters. This suggests that both latent-space geometry and the CNN evaluator’s decision boundaries may affect which samples are marked unknown.</p>
           <dl class="case-metrics">
-            <div><dt>Best classification accuracy</dt><dd>97.4%</dd></div>
-            <div><dt>Experimental conditions</dt><dd>750+</dd></div>
-            <div><dt>Training speedup</dt><dd>~6.5×</dd></div>
-            <div><dt>Generation speedup</dt><dd>~19×</dd></div>
+            <div><dt>Diffusion training time saved</dt><dd>25.96%</dd></div>
+            <div><dt>Flow Matching training time saved</dt><dd>20.47%</dd></div>
+            <div><dt>Accuracy after candidate selection</dt><dd>94.8%</dd></div>
+            <div><dt>Gain over pixels at equal time</dt><dd>+5.1 pp</dd></div>
           </dl>
+          <h3>Training efficiency in latent space</h3>
+          <figure class="research-figure"><figcaption>CIFAR-10 training time (minutes)</figcaption><ul class="research-bars"><li><span>Diffusion ? Pixel</span><strong>121.03</strong><span aria-hidden="true" class="research-bar pixel"><i style="--value:93.10000000000001%"></i></span></li><li><span>Diffusion ? AE+KL</span><strong>89.61</strong><span aria-hidden="true" class="research-bar latent"><i style="--value:68.93076923076923%"></i></span></li><li><span>Flow Matching ? Pixel</span><strong>120.40</strong><span aria-hidden="true" class="research-bar pixel"><i style="--value:92.61538461538463%"></i></span></li><li><span>Flow Matching ? AE+KL</span><strong>95.75</strong><span aria-hidden="true" class="research-bar flow"><i style="--value:73.65384615384616%"></i></span></li></ul></figure><p>On CIFAR-10, AE+KL reduced model training time from 121.03 to 89.61 minutes for Diffusion and from 120.40 to 95.75 minutes for Flow Matching, with generation accuracy similar to pixel-space training. These savings exclude the cost of building the latent representation.</p>
+          <h3>Generation-path geometry</h3>
+          <figure class="research-figure"><figcaption>Schematic paths. The displayed values come from the CURT experiment.</figcaption><div class="research-plates"><div><svg viewBox="0 0 260 100" aria-hidden="true"><circle cx="222" cy="27" r="21" opacity=".18" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M 18 87 C 166 113 84 -20 208 23"/><path d="M 26 82 C 166 113 84 -20 215 27"/><path d="M 34 77 C 166 113 84 -20 222 31"/><path d="M 42 72 C 166 113 84 -20 229 35"/></g></svg><strong>DDPM</strong><p>Mean path tortuosity 1.54</p></div><div><svg viewBox="0 0 260 100" aria-hidden="true"><circle cx="222" cy="27" r="21" opacity=".18" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M 18 87 L 208 23"/><path d="M 26 82 L 215 27"/><path d="M 34 77 L 222 31"/><path d="M 42 72 L 229 35"/></g></svg><strong>Rectified Flow</strong><p>Mean path tortuosity 1.05</p></div></div></figure><p>In UMAP space, mean path tortuosity was 1.54 for DDPM and 1.05 for Rectified Flow. Mean path length was 10.59 and 8.64, respectively. Rectified Flow took shorter, straighter paths.</p>
+          <h3>Candidate selection at equal time</h3>
+          <p>For CIFAR-10 Flow Matching, I used the time saved to generate additional candidates. An interior score based on nearest neighbors from the same and other classes guided selection. Accuracy rose by 5.1 percentage points over the pixel baseline under the same time budget.</p><figure class="research-figure"><figcaption>CIFAR-10 Flow Matching candidate accuracy (%)</figcaption><ul class="research-bars"><li><span>Pixel</span><strong>89.7</strong><span aria-hidden="true" class="research-bar pixel"><i style="--value:89.7%"></i></span></li><li><span>Random</span><strong>89.8</strong><span aria-hidden="true" class="research-bar flow"><i style="--value:89.8%"></i></span></li><li><span>Density</span><strong>85.7</strong><span aria-hidden="true" class="research-bar flow"><i style="--value:85.7%"></i></span></li><li><span>Interior</span><strong>94.8</strong><span aria-hidden="true" class="research-bar latent"><i style="--value:94.8%"></i></span></li></ul></figure>
+          <table class="case-comparison" aria-label="Candidate selection at equal time">
+            <thead><tr><th scope="col">Candidate selection</th><th scope="col">Generation accuracy</th><th scope="col">Feature spread</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Pixel-space baseline</th><td>89.7%</td><td>1.07</td></tr>
+              <tr><th scope="row">Random</th><td>89.8%</td><td>1.06</td></tr>
+              <tr><th scope="row">Density-based</th><td>85.7%</td><td>1.13</td></tr>
+              <tr><th scope="row">Class interior score</th><td>94.8%</td><td>0.89</td></tr>
+            </tbody>
+          </table>
+          <h3>The accuracy–diversity trade-off</h3>
+          <dl class="research-cards "><div><dt>Generation accuracy</dt><dd>89.8% → 94.8%</dd></div><div><dt>Feature spread</dt><dd>1.06 → 0.89</dd></div></dl><figure class="research-figure"><figcaption>Schematic distribution · random selection vs. class interior score</figcaption><div class="research-plates"><div><svg viewBox="0 0 260 100" aria-hidden="true"><ellipse cx="130" cy="50" rx="108" ry="47" fill="currentColor" opacity=".10"/><g fill="currentColor" opacity=".65"><circle cx="52" cy="17" r="3.5"/><circle cx="95" cy="36" r="3.5"/><circle cx="138" cy="55" r="3.5"/><circle cx="181" cy="74" r="3.5"/><circle cx="67" cy="26" r="3.5"/><circle cx="110" cy="45" r="3.5"/><circle cx="153" cy="64" r="3.5"/><circle cx="196" cy="83" r="3.5"/><circle cx="82" cy="35" r="3.5"/><circle cx="125" cy="54" r="3.5"/><circle cx="168" cy="73" r="3.5"/><circle cx="54" cy="25" r="3.5"/><circle cx="97" cy="44" r="3.5"/><circle cx="140" cy="63" r="3.5"/><circle cx="183" cy="82" r="3.5"/><circle cx="69" cy="34" r="3.5"/><circle cx="112" cy="53" r="3.5"/><circle cx="155" cy="72" r="3.5"/><circle cx="198" cy="24" r="3.5"/><circle cx="84" cy="43" r="3.5"/><circle cx="127" cy="62" r="3.5"/><circle cx="170" cy="81" r="3.5"/></g></svg><strong>Random</strong></div><div><svg viewBox="0 0 260 100" aria-hidden="true"><ellipse cx="130" cy="50" rx="108" ry="47" fill="currentColor" opacity=".10"/><g fill="currentColor" opacity=".65"><circle cx="97.24000000000001" cy="32.51" r="3.5"/><circle cx="115.3" cy="42.58" r="3.5"/><circle cx="133.36" cy="52.65" r="3.5"/><circle cx="151.42" cy="62.72" r="3.5"/><circle cx="103.54" cy="37.28" r="3.5"/><circle cx="121.6" cy="47.35" r="3.5"/><circle cx="139.66" cy="57.42" r="3.5"/><circle cx="157.72" cy="67.49000000000001" r="3.5"/><circle cx="109.84" cy="42.05" r="3.5"/><circle cx="127.9" cy="52.12" r="3.5"/><circle cx="145.96" cy="62.19" r="3.5"/><circle cx="98.08" cy="36.75" r="3.5"/><circle cx="116.14" cy="46.82" r="3.5"/><circle cx="134.2" cy="56.89" r="3.5"/><circle cx="152.26" cy="66.96000000000001" r="3.5"/><circle cx="104.38" cy="41.519999999999996" r="3.5"/><circle cx="122.44" cy="51.59" r="3.5"/><circle cx="140.5" cy="61.66" r="3.5"/><circle cx="158.56" cy="36.22" r="3.5"/><circle cx="110.68" cy="46.29" r="3.5"/><circle cx="128.74" cy="56.36" r="3.5"/><circle cx="146.8" cy="66.43" r="3.5"/></g></svg><strong>Interior</strong></div></div></figure><p>Compared with random selection, the interior score raised accuracy from 89.8% to 94.8% while feature spread fell from 1.06 to 0.89, about 16%. Which selection method performed best depended on whether the evaluation prioritized accuracy or diversity.</p>
         </section>
         <section class="case-section">
-          <h2>07. My Contributions</h2>
-          <p>Designed the experimental pipeline, ran repeated comparisons, and analyzed per-class performance, path geometry, and decoder bottlenecks.</p>
+          <h2>06. My Contributions</h2>
+          <table class="case-comparison" aria-label="Personal contributions"><tbody><tr><th scope="row">Research design</th><td>Defined questions, comparison runs, and evaluation metrics</td></tr><tr><th scope="row">Model implementation</th><td>Built the Diffusion and Flow Matching pipelines in PyTorch</td></tr><tr><th scope="row">Latent representations</th><td>Built PCA, autoencoder, and UMAP representations</td></tr><tr><th scope="row">Experiment automation</th><td>Repeated conditions across random seeds</td></tr><tr><th scope="row">Optimization</th><td>Analyzed decoder bottlenecks and improved reconstruction</td></tr><tr><th scope="row">Algorithm design</th><td>Designed the k-NN interior score and selection strategy</td></tr><tr><th scope="row">Evaluation</th><td>Analyzed accuracy, efficiency, trajectories, and diversity</td></tr><tr><th scope="row">Communication</th><td>Prepared the poster, presentation, and report</td></tr></tbody></table>
         </section>
         <section class="case-section">
-          <h2>08. Limitations &amp; Future Work</h2>
-          <p>Validate the MNIST findings on higher-resolution datasets and compare ways to reduce information loss in compressed representations.</p>
+          <h2>07. Limitations &amp; Future Work</h2>
+          <p>Experiments used images up to 32×32. CNN classification accuracy captures only part of visual quality.</p>
+          <ol class="research-steps"><li><strong>Higher resolution</strong><p>Measure information loss under compression</p></li><li><strong>More evaluation metrics</strong><p>Add FID, KID, precision, and recall</p></li><li><strong>Multi-objective selection</strong><p>Consider both accuracy and diversity</p></li><li><strong>End-to-end efficiency</strong><p>Compare encoding, training, sampling, and decoding costs</p></li></ol>
+        </section>
+        <section class="case-section">
+          <h2>08. Research Evolution</h2>
+          <ol class="research-steps"><li><strong>Representation comparison</strong><p>Compared PCA, AE, and UMAP on MNIST</p></li><li><strong>Latent-space geometry</strong><p>Analyzed paths, tortuosity, and Center Loss</p></li><li><strong>Expanded experiments</strong><p>Added Fashion-MNIST, CIFAR-10, and multiple seeds</p></li><li><strong>Equal-time evaluation</strong><p>Generated more candidates and applied k-NN selection</p></li><li><strong>Efficiency–quality trade-off</strong><p>Compared how metrics changed the conclusions</p></li></ol>
+        </section>
+        <section class="case-section">
+          <h2>09. Research Outputs</h2>
+          <dl class="research-artifacts"><div><dt>Source code</dt><dd>Training, evaluation, and reproduction procedures</dd></div><div><dt>Presentation</dt><dd>KUSSAM research presentation</dd></div><div><dt>Poster</dt><dd>MNIST Generation in UMAP Space</dd></div><div><dt>Research report</dt><dd>Spring 2026 CURT research report</dd></div><div><dt>Award</dt><dd>Excellence award at the lab’s CURT presentation</dd></div></dl>
         </section>
       </div>
     </article>
