@@ -25,20 +25,20 @@
       <div class="case-study">
         <section class="case-section">
           <h2>01. Project Overview</h2>
-          <p>A departmental community platform that brings scattered information together and helps users assess post reliability.</p>
+          <p>A departmental community platform that brings scattered information together and helps users assess post reliability. Tag-based classification and a trust score give readers a basis for that judgement, and the service runs on Flask and MySQL.</p>
           <p>I worked on the backend and database for this team project from May to July 2026.</p>
         </section>
         <section class="case-section">
           <h2>02. Problem &amp; Objective</h2>
-          <p>The goal was to put departmental information in one place and give readers a way to assess what they find.</p>
+          <p>Departmental information was spread across several channels, so the content people needed was hard to find, and even once found there was no basis for deciding whether to trust it. The goal was to put departmental information in one place and give readers a way to assess what they find.</p>
         </section>
         <section class="case-section">
           <h2>03. Tech Stack</h2>
-          <div class="tags"><span>Flask</span><span>MySQL</span><span>Authentication</span><span>ERD</span></div>
+          <div class="tags"><span>Flask</span><span>MySQL</span><span>PyMySQL</span><span>Jinja2</span><span>Authentication</span><span>ERD</span></div>
         </section>
         <section class="case-section">
           <h2>04. System Architecture</h2>
-          <p>Flask handles authentication, posting, and administration, while MySQL stores the relationships between users and posts.</p>
+          <p>Flask receives browser requests and handles authentication, post CRUD, user-level and trust-score calculation, and administrative functions, while MySQL stores the relationships among users, posts, categories, and reports.</p>
           <ol class="case-flow">
             <li>User</li>
             <li>Flask application</li>
@@ -47,7 +47,7 @@
         </section>
         <section class="case-section">
           <h2>05. Key Features</h2>
-          <p>Implemented authentication, post CRUD, user levels, trust scores, and administration features.</p>
+          <p>Implemented sign-up and login, tag-required posting, browsing by category, likes and comments, user-level calculation, and reporting with administrator deletion. The trust score is calculated from the level weight, likes, comments, and view count.</p>
         </section>
         <section class="case-section">
           <h2>06. Technical Challenges</h2>
@@ -60,7 +60,7 @@
         </section>
         <section class="case-section">
           <h2>08. Results &amp; Impact</h2>
-          <p>Validated the ERD with MySQL and a working Flask service. The project source is available on GitHub.</p>
+          <p>Validated the seven-table ERD with MySQL and a working Flask service. <code>mysql_schema.sql</code> and <code>mysql_sample_data.sql</code> let the environment be reproduced directly.</p>
           <div class="work-links"><a href="https://github.com/DoHeeLee-0924/department-community-system" target="_blank" rel="noreferrer">GitHub ↗</a></div>
         </section>
       </div>

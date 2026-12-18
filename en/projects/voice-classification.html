@@ -25,20 +25,20 @@
       <div class="case-study research-case">
         <section class="case-section">
           <h2>01. Research Overview</h2>
-          <p>Studied the effects of PCA and class imbalance on voice-based gender classification.</p>
+          <p>Studied the effects of PCA and class imbalance on voice-based gender classification. Repeated runs measured how dimensionality reduction and the training-set gender ratio affected both accuracy and the stability of the results.</p>
           <div class="tags"><span>Scikit-learn</span><span>Librosa</span><span>MFCC</span><span>PCA</span></div>
         </section>
         <section class="case-section">
           <h2>02. Background &amp; Motivation</h2>
-          <p>Class proportions and feature dimensionality can influence comparisons of classifier performance.</p>
+          <p>Class proportions and feature dimensionality can influence comparisons of classifier performance. If neither factor is controlled, a difference caused by the data can be mistaken for a difference between the models themselves, so both were compared together.</p>
         </section>
         <section class="case-section">
           <h2>03. Research Objective</h2>
-          <p>Compared performance with and without PCA across multiple gender-ratio settings.</p>
+          <p>Compared performance with and without PCA across multiple gender-ratio settings. The objective was to verify whether dimensionality reduction improves accuracy and stability at the same time.</p>
         </section>
         <section class="case-section">
           <h2>04. Methodology</h2>
-          <p>Used 18 acoustic features and compared three classifiers with and without PCA.</p>
+          <p>Extracted 18 acoustic features, including MFCCs, with Librosa, then split the conditions by whether PCA was applied and compared three classifiers.</p>
           <ol class="case-flow">
             <li>Audio preprocessing</li>
             <li>18 acoustic features</li>
@@ -62,12 +62,12 @@
         </section>
         <section class="case-section">
           <h2>07. Project Scope</h2>
-          <p>The analysis focused on comparing PCA conditions, classifiers, and repeated runs across gender ratios.</p>
+          <p>I wrote the acoustic feature extraction scripts and the experiment pipeline, and designed the repeated runs across PCA conditions, classifiers, and gender ratios to compare and interpret the results.</p>
           <p>In this 2026 data-mining team project, I contributed to data cleaning, acoustic feature extraction, experimental design, and interpretation.</p>
         </section>
         <section class="case-section">
           <h2>08. Limitations &amp; Future Work</h2>
-          <p>Further evaluation could test whether the results hold across different speakers and recording conditions.</p>
+          <p>The results may depend on the speaker group and the recording environment used in the experiment. Further evaluation could test whether the same tendency holds across different speakers and recording conditions.</p>
           <div class="work-links"><a href="https://github.com/DoHeeLee-0924/PCA-Based-Voice-Gender-Classification" target="_blank" rel="noreferrer">GitHub ↗</a></div>
         </section>
       </div>
