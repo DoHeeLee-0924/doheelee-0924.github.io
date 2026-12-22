@@ -80,10 +80,17 @@
       </div></article>
       <article><span>2025.03 — Present</span><div>
         <h3>KUS Scientific Computing Lab · Undergraduate Research Student</h3>
+        <h4><a class="experience-link" href="projects/latent-generation.html">Diffusion and Flow Matching in Latent Space <span aria-hidden="true">&nearr;</span></a></h4>
         <ul>
-          <li>Compared DDPM and Rectified Flow in low-dimensional latent spaces and used 2D UMAP to analyze class-specific generation trajectories and the effects of Center Loss and Center Guidance.</li>
-          <li>Studied how evaluation metrics change the efficiency–quality trade-off in latent-space conditional diffusion.</li>
-          <li>Analyzed financial time series with ARIMA, GARCH, and LSTM. For cryptocurrency option pricing, implemented a PINN constrained by the Black–Scholes PDE and compared its mean and variance of RMSE with Monte Carlo.</li>
+          <li>Compared how long Diffusion and Flow Matching took to reach a target accuracy in pixel and latent spaces on MNIST, Fashion-MNIST, and CIFAR-10.</li>
+          <li>Both models reached the target accuracy faster with UMAP on MNIST and an autoencoder on CIFAR-10 than they did in pixel space.</li>
+          <li>Used the time saved to generate more images and measured how selection methods affected class agreement and image diversity.</li>
+        </ul>
+        <h4><a class="experience-link" href="projects/crypto-options.html">Coin Options Data Analysis <span aria-hidden="true">&nearr;</span></a></h4>
+        <ul>
+          <li>Analyzed trends and volatility with ARIMA and GARCH, then used an LSTM to forecast the underlying asset’s price and volatility.</li>
+          <li>Built a PINN with the Black–Scholes equation in its loss function and compared it with Monte Carlo pricing using the same LSTM forecasts.</li>
+          <li>Across repeated trials by option contract and forecast horizon, the PINN produced lower mean and variance of RMSE under the tested conditions.</li>
         </ul>
       </div></article>
       <article><span>2024.04 — 2024.12</span><div>

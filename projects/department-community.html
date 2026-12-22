@@ -21,46 +21,66 @@
     <a class="back" href="index.html#development-projects">← 프로젝트 목록</a>
     <article>
       <h1>학과 정보공유 시스템</h1>
+      <p class="detail-summary">Department Community &amp; Information Sharing System<br>정보시스템설계 · 2인 팀 프로젝트</p>
       <p class="category"><img class="rabbit-sticker" src="../assets/rabbit-stickers/writing.webp" width="44" height="44" alt="">개발 프로젝트</p>
       <div class="case-study">
         <section class="case-section">
           <h2>01. 프로젝트 개요</h2>
-          <p>여러 채널에 흩어진 학과 정보를 한곳에 모으고, 태그 분류와 신뢰도 점수로 게시물의 신뢰성을 판단할 단서를 제공하는 Flask·MySQL 커뮤니티 서비스입니다.</p>
-          <p>2026년 5~7월 팀 프로젝트에서 백엔드와 데이터베이스를 맡았습니다.</p>
+          <p>학과 내 수업, 과제, 팀 프로젝트, 공지, 취업 정보를 한곳에서 공유하는 Flask·MySQL 커뮤니티입니다. 태그 분류와 활동 기반 등급, 신뢰도 점수로 정보 탐색을 지원합니다.</p>
         </section>
         <section class="case-section">
           <h2>02. 문제 정의 및 개발 목표</h2>
-          <p>필요한 학과 정보를 찾기 어렵고 발견한 정보도 믿을 근거가 부족한 문제를 해결하기 위해, 검색과 신뢰도 판단을 한 서비스 안에서 지원하는 것을 목표로 했습니다.</p>
+          <p>정보가 여러 채널에 흩어져 필요한 내용을 찾기 어렵고, 게시물의 신뢰도를 판단할 단서도 부족했습니다.</p>
+          <ul class="case-points"><li><strong>정보 구조화</strong> 태그로 게시글을 분류합니다.</li><li><strong>정보 탐색</strong> 카테고리와 신뢰도 점수로 게시글을 조회합니다.</li><li><strong>사용자 관리</strong> 활동에 따라 등급을 산정하고 접근 권한을 관리합니다.</li><li><strong>커뮤니티 관리</strong> 신고 접수와 관리자 처리를 지원합니다.</li></ul>
         </section>
         <section class="case-section">
           <h2>03. 사용 기술</h2>
-          <div class="tags"><span>Flask</span><span>MySQL</span><span>PyMySQL</span><span>Jinja2</span><span>Authentication</span><span>ERD</span></div>
+          <div class="tags"><span>Flask</span><span>MySQL</span><span>PyMySQL</span><span>Jinja2</span><span>Authentication</span><span>ERD</span><span>Decision Table</span><span>Rule-based Scoring</span></div>
         </section>
         <section class="case-section">
           <h2>04. 시스템 아키텍처</h2>
-          <p>브라우저 요청을 Flask가 받아 인증, 게시물 CRUD, 사용자 등급·신뢰도 계산과 관리자 기능을 처리하고, MySQL이 사용자·게시물·카테고리·신고 관계를 저장합니다.</p>
-          <ol class="case-flow">
-            <li>사용자</li>
-            <li>Flask 서비스</li>
-            <li>MySQL</li>
+          <ol class="department-architecture">
+            <li><strong>사용자 인터페이스</strong><span>회원가입 · 로그인 · 게시판 · 관리자 화면</span></li>
+            <li><strong>서비스 로직</strong><ul><li>등급·권한 관리</li><li>게시글·댓글·좋아요 관리</li><li>신뢰도 점수·신고 처리</li></ul></li>
+            <li><strong>관계형 데이터베이스</strong><span>Users · Grade Rules · Categories · Posts · Comments · Likes · Reports</span></li>
           </ol>
+          <p>ER/EER 다이어그램과 관계 스키마를 바탕으로 MySQL 테이블 7개를 정의했습니다.</p>
         </section>
         <section class="case-section">
           <h2>05. 핵심 구현 기능</h2>
-          <p>회원가입·로그인, 태그 필수 글쓰기, 카테고리별 조회, 좋아요·댓글, 사용자 등급 산정, 신고와 관리자 삭제 처리를 구현했습니다. 신뢰도는 등급 가중치, 좋아요, 댓글, 조회수를 반영해 계산합니다.</p>
+          <ul class="case-points"><li><strong>태그 기반 게시판</strong> 수업, 과제, 팀 프로젝트, 공지, 취업 등을 포함한 6개 카테고리로 분류합니다.</li><li><strong>사용자 등급</strong> 게시글과 댓글 작성 횟수에 따라 등급을 산정합니다.</li><li><strong>신뢰도 점수</strong> 작성자 등급과 게시글 반응을 반영해 노출 우선순위를 정합니다.</li><li><strong>권한 관리</strong> 등급에 따라 글 작성·조회·신고 권한을 제어합니다.</li><li><strong>관리자 기능</strong> 신고된 게시글과 댓글을 관리합니다.</li></ul>
+          <div class="department-rules">
+            <div>
+              <h3>신뢰도 점수 산정 방식</h3>
+              <figure class="research-figure department-score">
+                <figcaption><var>S</var> = 10<var>G</var> + 2<var>L</var> + <var>C</var> + 0.1<var>V</var><small class="department-score-label"><var>S</var> &middot; 신뢰도 점수</small></figcaption>
+                <dl class="case-metrics shortform-metrics"><div><dt><var>G</var> 등급 가중치</dt><dd>×10</dd></div><div><dt><var>L</var> 좋아요</dt><dd>×2</dd></div><div><dt><var>C</var> 댓글</dt><dd>×1</dd></div><div><dt><var>V</var> 조회수</dt><dd>×0.1</dd></div></dl>
+              </figure>
+            </div>
+            <div>
+              <h3>사용자 등급 산정</h3>
+              <table class="case-comparison"><thead><tr><th scope="col">등급</th><th scope="col">승급 조건</th><th scope="col">가중치</th></tr></thead><tbody>
+                <tr><th scope="row">신입</th><td>최초 가입</td><td>0.5</td></tr>
+                <tr><th scope="row">일반</th><td>게시글 1개 이상</td><td>1.0</td></tr>
+                <tr><th scope="row">우수</th><td>게시글 5개 및 댓글 5개 이상</td><td>2.0</td></tr>
+                <tr><th scope="row">최우수</th><td>게시글 10개 및 댓글 10개 이상</td><td>3.0</td></tr>
+              </tbody></table>
+            </div>
+          </div>
         </section>
         <section class="case-section">
           <h2>06. 기술적 문제 해결</h2>
-          <p>초기 SQLite 구조를 MySQL로 이관하면서 사용자·게시물·카테고리·신고자 키를 정규화하고 기본키·외래키 관계를 다시 정의했습니다. 스키마와 샘플 데이터를 분리해 재현 가능한 구조로 정리했습니다.</p>
+          <ul class="case-points"><li><strong>분류의 일관성</strong> 글 작성 시 태그 선택을 필수로 했습니다.</li><li><strong>권한 조건</strong> Decision Table로 등급별 접근 조건을 정의했습니다.</li><li><strong>게시글 노출 기준</strong> 작성자 등급과 반응을 가중치로 반영했습니다.</li><li><strong>데이터 정합성</strong> SQLite에서 MySQL로 이관하며 기본키·외래키 관계를 정의하고 스키마와 샘플 데이터를 분리했습니다.</li></ul>
         </section>
         <section class="case-section">
-          <h2>07. 개인 기여도</h2>
-          <p>관련 테이블 7개를 설계하고, 사용자 등급과 신뢰도 점수, 인증·CRUD·관리 기능을 구현했습니다.</p>
+          <h2>07. 개인 기여 및 개발 성과</h2>
+          <p>2인 팀에서 백엔드와 데이터베이스를 맡았습니다. 테이블 설계와 MySQL 이관을 진행하고 등급·신뢰도 계산, 인증, 게시글 관리 및 신고 처리 기능을 구현했습니다.</p>
+          <dl class="case-metrics shortform-metrics"><div><dt>관계형 DB 테이블</dt><dd>7개</dd></div><div><dt>게시글 카테고리</dt><dd>6개</dd></div><div><dt>Decision Table</dt><dd>4종</dd></div></dl>
         </section>
         <section class="case-section">
-          <h2>08. 개발 성과 및 결과물</h2>
-          <p>7개 테이블의 ERD를 실제 MySQL 서비스로 검증했으며, <code>mysql_schema.sql</code>과 <code>mysql_sample_data.sql</code>로 환경을 재현할 수 있습니다.</p>
-          <div class="work-links"><a href="https://github.com/DoHeeLee-0924/department-community-system" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+          <h2>08. 관련 링크</h2>
+          <div class="work-links"><a href="https://github.com/DoHeeLee-0924/department-community-system" target="_blank" rel="noopener">GitHub · Department Community System <span aria-hidden="true">&#8599;</span></a><a href="../assets/projects/department-community/presentation.pdf" target="_blank" rel="noopener">학과 정보공유 시스템 발표자료 (PDF) <span aria-hidden="true">&#8599;</span></a></div>
+          <p>ER/EER 다이어그램과 관계 스키마는 발표자료에 포함되어 있습니다.</p>
         </section>
       </div>
     </article>

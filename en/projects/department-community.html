@@ -21,47 +21,66 @@
     <a class="back" href="index.html#development-projects">← All projects</a>
     <article>
       <h1>Department Community Platform</h1>
+      <p class="detail-summary">Information Systems Design · Two-person team project</p>
       <p class="category"><img class="rabbit-sticker" src="../../assets/rabbit-stickers/writing.webp" width="44" height="44" alt="">Development Project</p>
       <div class="case-study">
         <section class="case-section">
           <h2>01. Project Overview</h2>
-          <p>A departmental community platform that brings scattered information together and helps users assess post reliability. Tag-based classification and a trust score give readers a basis for that judgement, and the service runs on Flask and MySQL.</p>
-          <p>I worked on the backend and database for this team project from May to July 2026.</p>
+          <p>A Flask and MySQL community for sharing course, assignment, team project, announcement, and career information. Tags, activity-based user grades, and trust scores help students find relevant posts.</p>
         </section>
         <section class="case-section">
           <h2>02. Problem &amp; Objective</h2>
-          <p>Departmental information was spread across several channels, so the content people needed was hard to find, and even once found there was no basis for deciding whether to trust it. The goal was to put departmental information in one place and give readers a way to assess what they find.</p>
+          <p>Department information was scattered across channels, making relevant posts hard to find and giving readers little basis for judging reliability.</p>
+          <ul class="case-points"><li><strong>Structure</strong> Classify posts using tags.</li><li><strong>Discovery</strong> Browse posts by category and trust score.</li><li><strong>User management</strong> Assign grades based on activity and manage access.</li><li><strong>Moderation</strong> Support report submission and administrator review.</li></ul>
         </section>
         <section class="case-section">
           <h2>03. Tech Stack</h2>
-          <div class="tags"><span>Flask</span><span>MySQL</span><span>PyMySQL</span><span>Jinja2</span><span>Authentication</span><span>ERD</span></div>
+          <div class="tags"><span>Flask</span><span>MySQL</span><span>PyMySQL</span><span>Jinja2</span><span>Authentication</span><span>ERD</span><span>Decision Table</span><span>Rule-based Scoring</span></div>
         </section>
         <section class="case-section">
           <h2>04. System Architecture</h2>
-          <p>Flask receives browser requests and handles authentication, post CRUD, user-level and trust-score calculation, and administrative functions, while MySQL stores the relationships among users, posts, categories, and reports.</p>
-          <ol class="case-flow">
-            <li>User</li>
-            <li>Flask application</li>
-            <li>MySQL</li>
+          <ol class="department-architecture">
+            <li><strong>User interface</strong><span>Sign-up · Login · Boards · Admin screens</span></li>
+            <li><strong>Service logic</strong><ul><li>User grades and permissions</li><li>Posts, comments, and likes</li><li>Trust scores and moderation</li></ul></li>
+            <li><strong>Relational database</strong><span>Users · Grade Rules · Categories · Posts · Comments · Likes · Reports</span></li>
           </ol>
+          <p>We defined seven MySQL tables using ER/EER diagrams and a relational schema.</p>
         </section>
         <section class="case-section">
           <h2>05. Key Features</h2>
-          <p>Implemented sign-up and login, tag-required posting, browsing by category, likes and comments, user-level calculation, and reporting with administrator deletion. The trust score is calculated from the level weight, likes, comments, and view count.</p>
+          <ul class="case-points"><li><strong>Tag-based boards</strong> Organize posts into six categories, including courses, assignments, team projects, notices, and jobs.</li><li><strong>User grades</strong> Assign grades from post and comment counts.</li><li><strong>Trust scores</strong> Rank posts using author grade and engagement.</li><li><strong>Permissions</strong> Control posting, viewing, and reporting by grade.</li><li><strong>Moderation</strong> Manage reported posts and comments.</li></ul>
+          <div class="department-rules">
+            <div>
+              <h3>Trust score calculation</h3>
+              <figure class="research-figure department-score">
+                <figcaption><var>S</var> = 10<var>G</var> + 2<var>L</var> + <var>C</var> + 0.1<var>V</var><small class="department-score-label"><var>S</var> &middot; Trust score</small></figcaption>
+                <dl class="case-metrics shortform-metrics"><div><dt><var>G</var> Grade weight</dt><dd>×10</dd></div><div><dt><var>L</var> Likes</dt><dd>×2</dd></div><div><dt><var>C</var> Comments</dt><dd>×1</dd></div><div><dt><var>V</var> Views</dt><dd>×0.1</dd></div></dl>
+              </figure>
+            </div>
+            <div>
+              <h3>User grade rules</h3>
+              <table class="case-comparison"><thead><tr><th scope="col">Grade</th><th scope="col">Promotion criteria</th><th scope="col">Weight</th></tr></thead><tbody>
+                <tr><th scope="row">New member</th><td>Initial registration</td><td>0.5</td></tr>
+                <tr><th scope="row">Regular member</th><td>At least 1 post</td><td>1.0</td></tr>
+                <tr><th scope="row">Advanced member</th><td>At least 5 posts and 5 comments</td><td>2.0</td></tr>
+                <tr><th scope="row">Top member</th><td>At least 10 posts and 10 comments</td><td>3.0</td></tr>
+              </tbody></table>
+            </div>
+          </div>
         </section>
         <section class="case-section">
           <h2>06. Technical Challenges</h2>
-          <p>Defined table relationships and primary and foreign keys to translate the ERD into a working relational schema.</p>
-          <p>I normalized relationships among users, posts, categories, and reports during the migration from SQLite to MySQL. Separate SQL files provide the schema and sample data for reproduction.</p>
+          <ul class="case-points"><li><strong>Consistent classification</strong> Require a tag when creating a post.</li><li><strong>Permission rules</strong> Use decision tables to define access by grade.</li><li><strong>Post ranking</strong> Weight author grade and engagement when ranking posts.</li><li><strong>Data integrity</strong> Define primary and foreign keys during the SQLite-to-MySQL migration and keep schema and sample data separate.</li></ul>
         </section>
         <section class="case-section">
-          <h2>07. My Contributions</h2>
-          <p>Designed seven related tables and built user levels, trust scoring, authentication, CRUD, and administrative functions.</p>
+          <h2>07. My Contributions &amp; Results</h2>
+          <p>I handled the backend and database in a two-person team. I designed the tables, migrated the schema to MySQL, and implemented grades, trust scores, authentication, post management, and report handling.</p>
+          <dl class="case-metrics shortform-metrics"><div><dt>Relational tables</dt><dd>7</dd></div><div><dt>Post categories</dt><dd>6</dd></div><div><dt>Decision tables</dt><dd>4</dd></div></dl>
         </section>
         <section class="case-section">
-          <h2>08. Results &amp; Impact</h2>
-          <p>Validated the seven-table ERD with MySQL and a working Flask service. <code>mysql_schema.sql</code> and <code>mysql_sample_data.sql</code> let the environment be reproduced directly.</p>
-          <div class="work-links"><a href="https://github.com/DoHeeLee-0924/department-community-system" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+          <h2>08. Related Links</h2>
+          <div class="work-links"><a href="https://github.com/DoHeeLee-0924/department-community-system" target="_blank" rel="noopener">GitHub · Department Community System <span aria-hidden="true">&#8599;</span></a><a href="../../assets/projects/department-community/presentation.pdf" target="_blank" rel="noopener">Department Community System Presentation (PDF) <span aria-hidden="true">&#8599;</span></a></div>
+          <p>The presentation includes the ER/EER diagrams and relational schema.</p>
         </section>
       </div>
     </article>
