@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="../../portfolio.css">
   <script src="../../text-size.js" defer></script>
+  <script src="../../research-image-viewer.js" defer></script>
   <link rel="icon" type="image/png" href="../../assets/rabbit-favicon.png">
 </head>
 <body>
@@ -49,7 +50,7 @@
         <section class="case-section">
           <h2>04. Methodology &amp; Experimental Design</h2>
           <p>I compressed the original images into low-dimensional latent representations and used them to train Diffusion and Flow Matching models separately. The trained models generated latent samples from noise, which I decoded into images. For comparison, I also trained both models on the original pixels to generate images directly and evaluated the outputs from both approaches with a CNN.</p>
-          <figure class="research-figure"><figcaption>Experimental pipeline</figcaption><img class="research-pipeline-image" src="../../assets/latent-generation-pipeline.png" width="1850" height="623" alt="In pixel space, the model trains on original images and generates images directly from noise. In latent space, it trains on encoded images and decodes the generated latent representations. Both approaches use CNN evaluation."></figure>
+          <figure class="research-figure"><figcaption>Experimental pipeline</figcaption><a href="../../assets/latent-generation-pipeline.png" target="_blank" rel="noopener" aria-label="View enlarged image (Experimental pipeline)"><img class="research-pipeline-image" src="../../assets/latent-generation-pipeline.png" width="1850" height="623" alt="In pixel space, the model trains on original images and generates images directly from noise. In latent space, it trains on encoded images and decodes the generated latent representations. Both approaches use CNN evaluation."></a></figure>
           <div class="research-experiment-grid">
             <div>
               <h3>Experimental setup</h3>
@@ -73,6 +74,13 @@
         <section class="case-section">
           <h2>05. Results &amp; Analysis</h2>
           <p>Training time savings varied by dataset and latent representation. Using the saved time to generate extra candidates improved accuracy in some settings, with diversity depending on how the candidates were selected.</p>
+          <h3>Generation trajectories in 2D UMAP</h3>
+          <p>In the MNIST poster experiment, Rectified Flow achieved comparable endpoint quality to center-regularized DDPM with 32% lower path tortuosity. Coordinates near the boundary of the digit 5 cluster produced misclassified or unknown images. The unknown rate was 14.2% for center-regularized DDPM and 16.4% for Rectified Flow.</p>
+          <figure class="research-figure"><figcaption>2D UMAP quantitative comparison</figcaption><a href="../../assets/mnist-umap-metrics.png" target="_blank" rel="noopener" aria-label="View enlarged image (2D UMAP quantitative comparison)"><img class="research-pipeline-image" loading="lazy" src="../../assets/mnist-umap-metrics.png" width="4100" height="1380" alt="Center-regularized DDPM versus Rectified Flow: accuracy 83.5% versus 85.5%, cluster arrival 88.4% versus 89.7%, and tortuosity 1.54 versus 1.05"></a></figure>
+          <div class="research-figure-pair">
+            <figure class="research-figure"><figcaption>Generation paths for digit 1</figcaption><a href="../../assets/mnist-umap-paths.png" target="_blank" rel="noopener" aria-label="View enlarged image (Generation paths for digit 1)"><img class="research-pipeline-image" loading="lazy" src="../../assets/mnist-umap-paths.png" width="2780" height="2220" alt="Generation trajectories from both models toward the target cluster in 2D UMAP"></a></figure>
+            <figure class="research-figure"><figcaption>Cluster boundary for digit 5</figcaption><a href="../../assets/mnist-umap-boundary.png" target="_blank" rel="noopener" aria-label="View enlarged image (Cluster boundary for digit 5)"><img class="research-pipeline-image" loading="lazy" src="../../assets/mnist-umap-boundary.png" width="4773" height="2156" alt="Examples of correctly classified, misclassified, and unknown images decoded from coordinates near the cluster boundary"></a></figure>
+          </div>
           <h3>Training efficiency by representation</h3>
           <ul class="case-points">
             <li><strong>MNIST</strong> AE and UMAP reached the accuracy target in all five runs for both models. PCA reached it in none.</li>
@@ -86,13 +94,10 @@
               <tr><th scope="row">Flow Matching</th><td>120.40 min</td><td>95.75 min</td><td>20.5%</td></tr>
             </tbody>
           </table>
-          <figure class="research-figure"><figcaption>CIFAR-10 Diffusion training time</figcaption><img class="research-pipeline-image" loading="lazy" src="../../assets/cifar-diffusion-time.png" width="1049" height="340" alt="Pixel 121.03 min, AE+KL 89.61 min"></figure>
-          <figure class="research-figure"><figcaption>CIFAR-10 Flow Matching training time</figcaption><img class="research-pipeline-image" loading="lazy" src="../../assets/cifar-flow-time.png" width="1049" height="340" alt="Pixel 120.40 min, AE+KL 95.75 min"></figure>
-          <h3>Generation trajectories in 2D UMAP</h3>
-          <p>In the MNIST poster experiment, Rectified Flow achieved comparable endpoint quality to center-regularized DDPM with 32% lower path tortuosity. Coordinates near the boundary of the digit 5 cluster produced misclassified or unknown images. The unknown rate was 14.2% for center-regularized DDPM and 16.4% for Rectified Flow.</p>
-          <figure class="research-figure"><figcaption>2D UMAP quantitative comparison</figcaption><img class="research-pipeline-image" loading="lazy" src="../../assets/mnist-umap-metrics.png" width="4100" height="1380" alt="Center-regularized DDPM versus Rectified Flow: accuracy 83.5% versus 85.5%, cluster arrival 88.4% versus 89.7%, and tortuosity 1.54 versus 1.05"></figure>
-          <figure class="research-figure"><figcaption>Generation paths for digit 1</figcaption><img class="research-pipeline-image" loading="lazy" src="../../assets/mnist-umap-paths.png" width="2780" height="2220" alt="Generation trajectories from both models toward the target cluster in 2D UMAP"></figure>
-          <figure class="research-figure"><figcaption>Cluster boundary for digit 5</figcaption><img class="research-pipeline-image" loading="lazy" src="../../assets/mnist-umap-boundary.png" width="4773" height="2156" alt="Examples of correctly classified, misclassified, and unknown images decoded from coordinates near the cluster boundary"></figure>
+          <div class="research-figure-pair">
+            <figure class="research-figure"><figcaption>CIFAR-10 Diffusion training time</figcaption><a href="../../assets/cifar-diffusion-time.png" target="_blank" rel="noopener" aria-label="View enlarged image (CIFAR-10 Diffusion training time)"><img class="research-pipeline-image" loading="lazy" src="../../assets/cifar-diffusion-time.png" width="1049" height="340" alt="Pixel 121.03 min, AE+KL 89.61 min"></a></figure>
+            <figure class="research-figure"><figcaption>CIFAR-10 Flow Matching training time</figcaption><a href="../../assets/cifar-flow-time.png" target="_blank" rel="noopener" aria-label="View enlarged image (CIFAR-10 Flow Matching training time)"><img class="research-pipeline-image" loading="lazy" src="../../assets/cifar-flow-time.png" width="1049" height="340" alt="Pixel 120.40 min, AE+KL 95.75 min"></a></figure>
+          </div>
           <h3>Accuracy and diversity under an equal time budget</h3>
           <p>The budget was the time needed to train in pixel space and generate 500 images. I used the time saved by latent-space training to generate more candidates. In the representative CIFAR-10 Flow Matching run, k-NN interior-score selection improved accuracy by 5.1 percentage points over the pixel baseline. Compared with random selection, it raised accuracy from 89.8% to 94.8%, while feature spread fell from 1.06 to 0.89 and reference-data coverage also declined.</p>
           <table class="case-comparison" aria-label="CIFAR-10 Flow Matching candidate selection results">
@@ -104,7 +109,6 @@
               <tr><th scope="row">Class interior score</th><td>94.8%</td><td>0.89</td></tr>
             </tbody>
           </table>
-          <figure class="research-figure"><figcaption>CIFAR-10 Flow Matching candidate selection</figcaption><img class="research-pipeline-image" loading="lazy" src="../../assets/cifar-flow-selection.png" width="2831" height="2218" alt="Accuracy and diversity for the pixel baseline, random selection, density-based selection, and interior-score selection"></figure>
         </section>
         <section class="case-section">
           <h2>06. My Contributions</h2>
@@ -125,11 +129,15 @@
         </section>
         <section class="case-section">
           <h2>09. Research Outputs</h2>
-          <dl class="research-artifacts"><div><dt>Source code</dt><dd>Training, evaluation, and reproduction procedures</dd></div><div><dt>Presentation</dt><dd>KUSSAM research presentation<br><a href="../../assets/research/latent-generation/presentation.pdf" target="_blank" rel="noopener">Presentation PDF <span aria-hidden="true">&#8599;</span></a> <a href="../../assets/research/latent-generation/presentation-abstract-2.pdf" target="_blank" rel="noopener">Presentation abstract PDF <span aria-hidden="true">&#8599;</span></a></dd></div><div><dt>Poster</dt><dd>MNIST Generation in UMAP Space<br><a href="../../assets/research/latent-generation/poster.pdf" target="_blank" rel="noopener">Poster PDF <span aria-hidden="true">&#8599;</span></a> <a href="../../assets/research/latent-generation/poster-abstract.pdf" target="_blank" rel="noopener">Poster abstract PDF <span aria-hidden="true">&#8599;</span></a></dd></div><div><dt>Research report</dt><dd>Spring 2026 CURT research report</dd></div><div><dt>Award</dt><dd>Excellence award at the lab’s CURT presentation</dd></div></dl>
+          <dl class="research-artifacts"><div><dt>Source code</dt><dd>Training, evaluation, and reproduction procedures</dd></div><div><dt>Presentation</dt><dd>Comparing Diffusion and Flow Matching Across Latent Spaces: Training Efficiency, Class-Conditional Generation Accuracy, and Generated Features<br><a href="../../assets/research/latent-generation/presentation.pdf" target="_blank" rel="noopener">Presentation PDF <span aria-hidden="true">&#8599;</span></a> <a href="../../assets/research/latent-generation/presentation-abstract-2.pdf" target="_blank" rel="noopener">Presentation abstract PDF <span aria-hidden="true">&#8599;</span></a></dd></div><div><dt>Poster</dt><dd>MNIST Generation in UMAP Space<br><a href="../../assets/research/latent-generation/poster.pdf" target="_blank" rel="noopener">Poster PDF <span aria-hidden="true">&#8599;</span></a> <a href="../../assets/research/latent-generation/poster-abstract.pdf" target="_blank" rel="noopener">Poster abstract PDF <span aria-hidden="true">&#8599;</span></a></dd></div><div><dt>Research report</dt><dd>Spring 2026 CURT research report</dd></div><div><dt>Award</dt><dd>1st Place at the 19th Data Computational Science Undergraduate Research Symposium, Korea University</dd></div></dl>
         </section>
       </div>
     </article>
   </main>
   <footer><div class="wrap">© 2026 Do Hee Lee</div></footer>
+  <dialog class="research-image-viewer" aria-label="Enlarged image">
+    <form method="dialog"><button type="submit" autofocus>Close</button></form>
+    <img alt="">
+  </dialog>
 </body>
 </html>
