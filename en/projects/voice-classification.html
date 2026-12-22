@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Voice-Based Gender Classification · Do Hee Lee">
   <meta name="theme-color" content="#f5f1e8">
-  <title>Voice-Based Gender Classification | Do Hee Lee</title>
+  <title>Voice-Based Gender Classification and Model Robustness | Do Hee Lee</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="../../portfolio.css">
@@ -20,55 +20,141 @@
   <main class="wrap detail" id="top">
     <a class="back" href="index.html#research-projects">← All projects</a>
     <article>
-      <h1>Voice-Based Gender Classification</h1>
+      <h1>Voice-Based Gender Classification and Model Robustness</h1>
+      <div class="tags"><span>Python</span><span>Scikit-learn</span><span>Librosa</span><span>MFCC</span><span>PCA</span><span>Machine Learning</span></div>
+      <p class="detail-summary shortform-meta">Spring 2026 · Multivariate Analysis and Data Mining Project</p>
       <p class="category"><img class="rabbit-sticker" src="../../assets/rabbit-stickers/writing.webp" width="44" height="44" alt="">Research Project</p>
       <div class="case-study research-case">
         <section class="case-section">
           <h2>01. Research Overview</h2>
-          <p>Studied the effects of PCA and class imbalance on voice-based gender classification. Repeated runs measured how dimensionality reduction and the training-set gender ratio affected both accuracy and the stability of the results.</p>
-          <div class="tags"><span>Scikit-learn</span><span>Librosa</span><span>MFCC</span><span>PCA</span></div>
+          <p>I extracted 18 acoustic features and compared three machine learning classifiers. I varied the use of PCA and the class balance of the training set to select a model based on accuracy and robustness.</p>
         </section>
         <section class="case-section">
           <h2>02. Background &amp; Motivation</h2>
-          <p>Class proportions and feature dimensionality can influence comparisons of classifier performance. If neither factor is controlled, a difference caused by the data can be mistaken for a difference between the models themselves, so both were compared together.</p>
+          <p>Acoustic features such as pitch, timbre, and frequency distribution can be correlated. Class balance can also affect performance. We varied feature dimensionality and training class ratios to assess both accuracy and stability.</p>
         </section>
         <section class="case-section">
-          <h2>03. Research Objective</h2>
-          <p>Compared performance with and without PCA across multiple gender-ratio settings. The objective was to verify whether dimensionality reduction improves accuracy and stability at the same time.</p>
+          <h2>03. Research Questions</h2>
+          <ul class="case-points">
+            <li>Which classifier performs best on the acoustic features?</li>
+            <li>Does PCA improve classification performance?</li>
+            <li>How stable is performance as the training classes become imbalanced?</li>
+          </ul>
         </section>
         <section class="case-section">
-          <h2>04. Methodology</h2>
-          <p>Extracted 18 acoustic features, including MFCCs, with Librosa, then split the conditions by whether PCA was applied and compared three classifiers.</p>
-          <ol class="case-flow">
-            <li>Audio preprocessing</li>
-            <li>18 acoustic features</li>
-            <li>Classification with and without PCA</li>
-            <li>Cross-validation and class-ratio comparisons</li>
+          <h2>04. Methodology &amp; Experimental Design</h2>
+          <p>We extracted acoustic features from the central two seconds of English recordings in Mozilla Common Voice. Models trained on raw and PCA features were compared through cross-validation and repeated class-balance experiments.</p>
+          <ol class="shortform-flow shortform-cognition">
+            <li><strong>Collect and preprocess audio</strong></li>
+            <li><strong>Extract 18 acoustic features</strong></li>
+            <li><strong>Raw or PCA features</strong></li>
+            <li><strong>Train classifiers</strong></li>
+            <li><strong>Validate and vary class balance</strong></li>
+            <li><strong>Select the best model</strong></li>
           </ol>
+          <h3>Acoustic features</h3>
+          <dl class="case-metrics voice-feature-cards">
+            <div><dt>MFCC</dt><dd>13</dd><dd class="voice-feature-note">Timbre and speech characteristics</dd></div>
+            <div><dt>Spectral</dt><dd>3</dd><dd class="voice-feature-note">Frequency distribution</dd></div>
+            <div><dt>Pitch</dt><dd>2</dd><dd class="voice-feature-note">Pitch and variability</dd></div>
+          </dl>
+          <h3>Experimental setup</h3>
+          <table class="case-comparison">
+            <thead><tr><th scope="col">Category</th><th scope="col">Details</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Dataset</th><td>Mozilla Common Voice</td></tr>
+              <tr><th scope="row">Training and evaluation</th><td>1,081 samples (542 male, 539 female)</td></tr>
+              <tr><th scope="row">Separate test set</th><td>145 samples</td></tr>
+              <tr><th scope="row">Feature space</th><td>18 raw features or 11 PCA components</td></tr>
+              <tr><th scope="row">Models</th><td>Decision Tree, Naive Bayes, Logistic Regression</td></tr>
+              <tr><th scope="row">Training ratios (female:male)</th><td>1:1, 1:3, 1:5, 3:1, 5:1</td></tr>
+              <tr><th scope="row">Repeated trials</th><td>30 per condition, with 300 training samples</td></tr>
+              <tr><th scope="row">Validation</th><td>Hold-out and 5-fold cross-validation</td></tr>
+              <tr><th scope="row">Metrics</th><td>Accuracy, Precision, Recall, F1-score</td></tr>
+            </tbody>
+          </table>
+          <p>We ran <strong>900 robustness trials</strong> across six model configurations and five class ratios, with 30 repetitions per combination.</p>
         </section>
         <section class="case-section">
-          <h2>05. Experimental Design</h2>
-          <p>Used holdout evaluation and five-fold cross-validation, with 30 repetitions per setting across five gender ratios.</p>
-          <p>The training and evaluation set consisted of 1,081 recordings (542 male and 539 female), with 145 separate external test recordings. MFCC, spectral, and pitch features were used to compare three classifiers with and without PCA, for six configurations.</p>
-        </section>
-        <section class="case-section">
-          <h2>06. Results &amp; Analysis</h2>
-          <p>Logistic regression achieved 97.70% accuracy and an F1 score of 97.67%.</p>
-          <p>Logistic regression on the original features achieved 97.70% accuracy. Its five-fold cross-validation accuracy was 96.58%.</p>
-          <dl class="case-metrics">
-            <div><dt>Accuracy</dt><dd>97.70%</dd></div>
-            <div><dt>F1 score</dt><dd>97.67%</dd></div>
+          <h2>05. Results &amp; Analysis</h2>
+          <h3>Classifier performance and the effect of PCA</h3>
+          <figure class="research-figure">
+            <figcaption><span class="voice-bar-key"><span>Raw</span><span class="voice-pca">PCA</span></span><span>Hold-out accuracy</span></figcaption>
+            <dl class="voice-bars">
+              <div>
+                <dt>Logistic Regression</dt>
+                <dd class="voice-bar"><span aria-hidden="true"><i style="--value:97.7%"></i></span><span aria-label="Raw 97.70%">97.70%</span></dd>
+                <dd class="voice-bar voice-pca"><span aria-hidden="true"><i style="--value:93.09%"></i></span><span aria-label="PCA 93.09%">93.09%</span></dd>
+              </div>
+              <div>
+                <dt>Decision Tree</dt>
+                <dd class="voice-bar"><span aria-hidden="true"><i style="--value:91.24%"></i></span><span aria-label="Raw 91.24%">91.24%</span></dd>
+                <dd class="voice-bar voice-pca"><span aria-hidden="true"><i style="--value:87.56%"></i></span><span aria-label="PCA 87.56%">87.56%</span></dd>
+              </div>
+              <div>
+                <dt>Naive Bayes</dt>
+                <dd class="voice-bar"><span aria-hidden="true"><i style="--value:82.49%"></i></span><span aria-label="Raw 82.49%">82.49%</span></dd>
+                <dd class="voice-bar voice-pca"><span aria-hidden="true"><i style="--value:91.71%"></i></span><span aria-label="PCA 91.71%">91.71%</span></dd>
+              </div>
+            </dl>
+          </figure>
+          <p>PCA reduced 18 features to 11 components while retaining over 90% of the explained variance. Accuracy fell for Logistic Regression and Decision Tree and rose for Naive Bayes.</p>
+          <h3>Robustness under class imbalance</h3>
+          <figure class="research-figure voice-trend">
+            <figcaption>Logistic Regression with raw features by class ratio</figcaption>
+            <svg viewBox="18 17 595 231" role="img" aria-label="Accuracy and F1 declined as the class ratio moved away from 1:1. Logistic Regression with raw features led the compared models at every tested ratio.">
+              <path d="M 70 210 H 590" stroke="currentColor" opacity=".15"/><text x="60" y="215" text-anchor="end" fill="currentColor">85%</text>
+              <path d="M 70 150 H 590" stroke="currentColor" opacity=".15"/><text x="60" y="155" text-anchor="end" fill="currentColor">90%</text>
+              <path d="M 70 90 H 590" stroke="currentColor" opacity=".15"/><text x="60" y="95" text-anchor="end" fill="currentColor">95%</text>
+              <path d="M 70 30 H 590" stroke="currentColor" opacity=".15"/><text x="60" y="35" text-anchor="end" fill="currentColor">100%</text>
+              <polyline points="70,109.2 200,81.6 330,69.6 460,91.2 590,122.4" fill="none" stroke="#35789b" stroke-width="3"/>
+              <polyline points="70,104.4 200,80.4 330,69.6 460,93.6 590,129.6" fill="none" stroke="#17816a" stroke-width="3" stroke-dasharray="7 4"/>
+              <text x="70" y="237" text-anchor="middle" fill="currentColor">1:5</text>
+              <text x="200" y="237" text-anchor="middle" fill="currentColor">1:3</text>
+              <text x="330" y="237" text-anchor="middle" fill="currentColor">1:1</text>
+              <text x="460" y="237" text-anchor="middle" fill="currentColor">3:1</text>
+              <text x="590" y="237" text-anchor="middle" fill="currentColor">5:1</text>
+            </svg>
+            <p><span style="color:#35789b">━ Accuracy</span> · <span style="color:#17816a">┄ F1-score</span></p>
+            <p><small>Female-to-male training ratio · Mean of 30 trials per condition · Points are approximate readings from the supplied chart.</small></p>
+          </figure>
+          <p>Accuracy and F1 declined as the class ratio moved away from 1:1. Logistic Regression with raw features led the compared models at every tested ratio.</p>
+          <h3>Selected model · Logistic Regression with raw features</h3>
+          <dl class="case-metrics voice-model-metrics">
+            <div><dt>Hold-out accuracy</dt><dd>97.70%</dd></div>
+            <div><dt>Hold-out F1-score</dt><dd>97.67%</dd></div>
+            <div><dt>5-fold CV accuracy</dt><dd>96.58%</dd></div>
+            <div><dt>Separate test accuracy</dt><dd>95.86%</dd></div>
           </dl>
         </section>
         <section class="case-section">
-          <h2>07. Project Scope</h2>
-          <p>I wrote the acoustic feature extraction scripts and the experiment pipeline, and designed the repeated runs across PCA conditions, classifiers, and gender ratios to compare and interpret the results.</p>
-          <p>In this 2026 data-mining team project, I contributed to data cleaning, acoustic feature extraction, experimental design, and interpretation.</p>
+          <h2>06. My Contributions</h2>
+          <ul class="case-points">
+            <li><strong>Dataset preparation</strong> Collected and cleaned audio and extracted 18 acoustic features.</li>
+            <li><strong>Model implementation</strong> Built three scikit-learn classifiers and a pipeline for comparing PCA with raw features.</li>
+            <li><strong>Experimental design</strong> Implemented 30 repeated trials per class ratio.</li>
+            <li><strong>Analysis</strong> Compared performance, dimensionality reduction, and robustness to select the final model.</li>
+          </ul>
         </section>
         <section class="case-section">
-          <h2>08. Limitations &amp; Future Work</h2>
-          <p>The results may depend on the speaker group and the recording environment used in the experiment. Further evaluation could test whether the same tendency holds across different speakers and recording conditions.</p>
-          <div class="work-links"><a href="https://github.com/DoHeeLee-0924/PCA-Based-Voice-Gender-Classification" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+          <h2>07. Limitations &amp; Future Work</h2>
+          <ul class="case-points">
+            <li>Assess subjectivity and potential errors in manual labeling.</li>
+            <li>Test generalization across languages, ages, recording conditions, and speaker populations.</li>
+            <li>Compare SVM, Random Forest, and deep learning models.</li>
+            <li>Use speaker-level splits to check for leakage across evaluation sets.</li>
+          </ul>
+        </section>
+        <section class="case-section">
+          <h2>08. Research Outputs</h2>
+          <table class="case-comparison">
+            <thead><tr><th scope="col">Category</th><th scope="col">Output</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Source code</th><td><a href="https://github.com/DoHeeLee-0924/PCA-Based-Voice-Gender-Classification" target="_blank" rel="noopener">voice_gender_classification_project.ipynb · GitHub <span aria-hidden="true">&#8599;</span></a></td></tr>
+              <tr><th scope="row">Team project</th><td><a href="../../assets/research/voice-classification/team-project.pdf" target="_blank" rel="noopener">Voice Gender Recognition Using Multivariate Analysis (PDF) <span aria-hidden="true">&#8599;</span></a></td></tr>
+              <tr><th scope="row">Individual project</th><td><a href="../../assets/research/voice-classification/individual-project.pdf" target="_blank" rel="noopener">Comparing machine learning classifiers for voice-based gender classification (PDF) <span aria-hidden="true">&#8599;</span></a></td></tr>
+            </tbody>
+          </table>
         </section>
       </div>
     </article>

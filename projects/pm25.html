@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="PM2.5 임계값 탐색 프로젝트 · 이도희">
   <meta name="theme-color" content="#f5f1e8">
-  <title>PM2.5 임계값 탐색 | 이도희</title>
+  <title>수치해석 알고리즘의 실제 데이터 적용 | Do Hee Lee</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="../portfolio.css">
@@ -20,44 +20,63 @@
   <main class="wrap detail" id="top">
     <a class="back" href="index.html#research-projects">← 프로젝트 목록</a>
     <article>
-      <h1>PM2.5 임계값 탐색</h1>
+      <h1>수치해석 알고리즘의 실제 데이터 적용</h1>
+      <p class="detail-summary">Real-Life Applications of Root-Finding Methods</p>
+      <div class="tags"><span>MATLAB</span><span>Numerical Analysis</span><span>Root Finding</span><span>Data Analysis</span></div>
+      <p class="detail-summary shortform-meta">2024년 2학기 · S-CURT 개인 연구 · 지도교수 황운재</p>
       <p class="category"><img class="rabbit-sticker" src="../assets/rabbit-stickers/writing.webp" width="44" height="44" alt="">연구 프로젝트</p>
       <div class="case-study research-case">
         <section class="case-section">
           <h2>01. 연구 개요</h2>
-          <p>서울시 시간별 PM2.5 데이터에서 농도가 35㎍/㎥ 임계값에 도달하는 시점을 찾는 문제를 구성하고 세 가지 근 찾기 알고리즘의 수렴 특성을 비교했습니다.</p>
-          <p>2024년 CURT에서 환경 시계열의 농도 변화와 예측 가능성을 검토했습니다.</p>
-          <div class="tags"><span>MATLAB</span><span>Root Finding</span><span>Time Series</span><span>Numerical Analysis</span></div>
+          <p>이분법, 뉴턴–랩슨법, 할선법을 MATLAB으로 구현하고 서울시 초미세먼지(PM2.5) 관측 데이터에 적용했습니다.</p>
         </section>
         <section class="case-section">
-          <h2>02. 연구 배경 및 필요성</h2>
-          <p>관측값 사이의 임계 도달 시점은 직접 읽을 수 없어 보간 함수의 근을 찾아야 합니다. 같은 문제라도 알고리즘에 따라 필요한 초기 조건, 계산 비용과 수렴 실패 가능성이 달라집니다.</p>
+          <h2>02. 연구 목적</h2>
+          <p>수치해석 이론을 실제 데이터에 적용해, 세 알고리즘이 어떤 초기 조건에서 근을 찾고 근삿값을 어떻게 갱신하는지 비교했습니다.</p>
         </section>
         <section class="case-section">
-          <h2>03. 연구 목적 및 가설</h2>
-          <p>이분법, 뉴턴–랩슨법, 할선법의 수렴과 초기값 민감도를 비교했습니다.</p>
+          <h2>03. 연구 방법론</h2>
+          <table class="case-comparison">
+            <thead><tr><th scope="col">알고리즘</th><th scope="col">탐색 방식</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Bisection Method</th><td>부호가 다른 구간을 절반씩 좁혀 근을 찾습니다.</td></tr>
+              <tr><th scope="row">Newton–Raphson Method</th><td>현재 지점의 도함수를 이용해 근삿값을 갱신합니다.</td></tr>
+              <tr><th scope="row">Secant Method</th><td>두 점을 잇는 직선의 기울기를 이용해 근삿값을 갱신합니다.</td></tr>
+            </tbody>
+          </table>
+          <ol class="case-flow">
+            <li>수치해석 이론 학습</li>
+            <li>MATLAB 알고리즘 구현</li>
+            <li>실제 PM2.5 데이터 적용</li>
+            <li>결과 비교 및 시각화</li>
+          </ol>
         </section>
         <section class="case-section">
-          <h2>04. 연구 방법론</h2>
-          <p>PM2.5 시계열을 보간한 뒤 임계값과의 차이를 목적함수로 정의했습니다. 구간을 보장하는 이분법, 도함수를 쓰는 뉴턴–랩슨법, 두 점으로 기울기를 근사하는 할선법을 적용했습니다.</p>
-          <ol class="case-flow"><li>시계열 보간</li><li>임계식 정의</li><li>근 찾기 3종</li><li>수렴 비교</li></ol>
+          <h2>04. 실제 데이터 적용</h2>
+          <p>서울시 시간별 PM2.5 관측값 807개를 선형 보간하고, 보간 농도에서 35 µg/m³를 뺀 값이 0이 되는 지점을 찾는 문제로 구성했습니다.</p>
+          <p>세 알고리즘을 같은 데이터에 적용해 추정한 임계 도달 시점과 실행 시간을 비교하고 시각화했습니다.</p>
         </section>
         <section class="case-section">
-          <h2>05. 실험 설계</h2>
-          <p>이분법은 부호가 다른 초기 구간을, 뉴턴–랩슨법은 단일 초기값을, 할선법은 두 초기점을 사용했습니다. 초기 조건을 바꾸며 도달 시점과 반복 수, 수렴 여부를 비교했습니다.</p>
+          <h2>05. 연구 수행 내용</h2>
+          <ul class="case-points">
+            <li>근 찾기 알고리즘의 수학적 원리 학습</li>
+            <li>MATLAB으로 이분법·뉴턴–랩슨법·할선법 구현</li>
+            <li>환경 관측 데이터 수집 및 임계값 탐색 문제 정의</li>
+            <li>알고리즘별 탐색 결과와 실행 시간 비교 및 시각화</li>
+          </ul>
         </section>
         <section class="case-section">
-          <h2>06. 연구 결과 및 분석</h2>
-          <p>이분법은 속도는 느리지만 유효 구간에서 안정적으로 수렴했고, 뉴턴–랩슨법과 할선법은 빠를 수 있으나 초기값과 보간 형태에 더 민감했습니다.</p>
-          <dl class="case-metrics"><div><dt>임계 농도</dt><dd>35㎍/㎥</dd></div><div><dt>비교 방법</dt><dd>3종</dd></div><div><dt>핵심 기준</dt><dd>수렴성</dd></div></dl>
+          <h2>06. 연구 의의</h2>
+          <p>첫 학부 연구로, 관측값 사이의 임계 도달 시점을 추정하는 과정에 수치해석을 적용했습니다. 이를 계기로 수리모델링과 계산과학 연구에 관심을 갖게 됐습니다.</p>
         </section>
         <section class="case-section">
-          <h2>07. 개인 기여도</h2>
-          <p>시간별 데이터 전처리와 보간식 구성, MATLAB 기반 세 알고리즘 구현, 초기 조건별 반복 실험과 수렴 특성 비교를 수행했습니다.</p>
-        </section>
-        <section class="case-section">
-          <h2>08. 한계 및 향후 연구</h2>
-          <p>같은 허용 오차를 적용해 반복 횟수와 수렴 실패 여부를 비교하면 방법 선택의 기준을 더 구체화할 수 있습니다.</p>
+          <h2>07. 연구 산출물</h2>
+          <dl class="research-artifacts">
+            <div><dt>코드</dt><dd><a href="../assets/research/pm25/pm25_root_finding.m" download>MATLAB 근 찾기 코드 (.m)</a></dd></div>
+            <div><dt>데이터</dt><dd><a href="../assets/research/pm25/seoul_pm25_hourly.xlsx" download>서울시 시간별 PM2.5 관측 데이터 (.xlsx)</a></dd></div>
+            <div><dt>연구보고서</dt><dd><a href="../assets/research/pm25/final-research-report.pdf" target="_blank" rel="noopener">2024년 2학기 S-CURT 최종 연구보고서 (PDF) <span aria-hidden="true">&#8599;</span></a></dd></div>
+          </dl>
+          <p>MATLAB 실행 시 두 파일을 같은 폴더에 저장하세요.</p>
         </section>
       </div>
     </article>

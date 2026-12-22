@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="숏폼 플랫폼 UI 개입 실험 프로젝트 · 이도희">
   <meta name="theme-color" content="#f5f1e8">
-  <title>숏폼 플랫폼 UI 개입 실험 | 이도희</title>
+  <title>숏폼 플랫폼의 인지적 함정과 UI 개입 효과 분석 | DOHEE LEE</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="../portfolio.css">
@@ -20,54 +20,122 @@
   <main class="wrap detail" id="top">
     <a class="back" href="index.html#research-projects">← 프로젝트 목록</a>
     <article>
-      <h1>숏폼 플랫폼 UI 개입 실험</h1>
+      <h1>숏폼 플랫폼의 인지적 함정과 UI 개입 효과 분석</h1>
+      <div class="tags"><span>Human Factors</span><span>HCI</span><span>Experiment Design</span><span>Statistics</span><span>Web Development</span></div>
+      <p class="detail-summary shortform-meta">2026년 1학기 · 인간공학 팀 프로젝트 · 6인 · 팀장</p>
       <p class="category"><img class="rabbit-sticker" src="../assets/rabbit-stickers/writing.webp" width="44" height="44" alt="">연구 프로젝트</p>
       <div class="case-study research-case">
         <section class="case-section">
           <h2>01. 연구 개요</h2>
-          <p>숏폼 콘텐츠의 무한 스크롤 환경에서 반복 행동을 끊기 위한 세 가지 UI 개입을 직접 구현하고, 개입 전후의 사용 행동 변화를 실험으로 비교했습니다.</p>
-          <div class="tags"><span>Experiment Design</span><span>Statistics</span><span>UI/UX</span></div>
+          <p>숏폼 플랫폼에서 시청이 반복되고 종료 결정을 내리기 어려운 현상을 인간의 인지 특성과 인터페이스 설계의 관계로 살펴봤습니다. 개인 연구에서 제안한 세 가지 UI 개입을 팀 프로젝트로 발전시키고 두 차례 실험을 통해 사용자 행동 변화를 분석했습니다.</p>
         </section>
         <section class="case-section">
           <h2>02. 연구 배경 및 필요성</h2>
-          <p>무한 스크롤에서는 사용자가 의식적인 판단 없이 다음 콘텐츠로 넘어가 사용 시간을 스스로 조절하기 어렵습니다. 이를 화면 설계 수준에서 완화할 수 있는지 검증했습니다.</p>
-        </section>
-        <section class="case-section">
-          <h2>03. 연구 목적 및 가설</h2>
-          <p>UI 개입 전후에 플레이 시간이 달라지는지를 비교했습니다. 개입이 들어가면 한 세션의 플레이 시간이 줄어들 것이라는 가설을 세웠습니다.</p>
-        </section>
-        <section class="case-section">
-          <h2>04. 연구 방법론</h2>
-          <p>사용 행동을 알리는 Awareness Cue, 추가 동작을 요구하는 Friction UI, 반복 패턴을 끊는 Pattern Breaker를 설계했습니다.</p>
-          <ol class="case-flow">
-            <li>1차 숏폼형 실험</li>
-            <li>관찰 효과 점검</li>
-            <li>2차 게임형 실험</li>
-            <li>행동 로그·플레이 시간 비교</li>
+          <p>무한 스크롤과 자동 재생은 사용자가 시청을 멈출 시점을 의식적으로 판단하기 어렵게 만들 수 있습니다. 인간 정보처리 모델을 바탕으로 다음과 같은 인지적 과정을 가정했습니다.</p>
+          <ol class="shortform-flow shortform-cognition">
+            <li><strong>주의 포획 (Attention)</strong></li>
+            <li><strong>과업 전환 기회 감소 (Task Switching)</strong></li>
+            <li><strong>작업 기억의 한계 (Working Memory)</strong></li>
+            <li><strong>절차 기억 자동화 (Procedural Memory)</strong></li>
+            <li><strong>종료 결정의 어려움</strong></li>
           </ol>
         </section>
         <section class="case-section">
-          <h2>05. 실험 설계</h2>
-          <p>실험용 웹 화면을 구현하고 행동 로그를 외부 스프레드시트로 수집했습니다. 1차 실험의 한계를 반영해 2차 실험을 재설계한 뒤 개입 전후 플레이 시간을 비교했습니다.</p>
-          <p>1차에서는 숏폼 시청 화면을 사용했고, 참가자가 관찰을 의식하는 호손 효과를 한계로 판단해 2차는 게임형 UI로 재설계했습니다.</p>
+          <h2>03. 연구 목적 및 가설</h2>
+          <ul class="case-points">
+            <li>UI 개입이 실제 이용 시간을 줄이는가?</li>
+            <li>개입 방식에 따라 행동 지속 시간과 종료 용이성이 달라지는가?</li>
+            <li>반복 보상이 강화된 환경에서도 개입 효과가 나타나는가?</li>
+          </ul>
         </section>
         <section class="case-section">
-          <h2>06. 연구 결과 및 분석</h2>
-          <p>UI 개입 전후 플레이 시간 차이가 관찰됐습니다(p = 0.002). 이 값은 차이의 크기나 장기 효과를 나타내지 않습니다.</p>
-          <p>Pattern Breaker 조건의 평균 이용시간은 44.5초, 평균 종료 용이성은 3.92점으로 세 개입 가운데 가장 효과적이었습니다.</p>
-          <dl class="case-metrics">
-            <div><dt>플레이 시간 차이 검정 p값</dt><dd>0.002</dd></div>
+          <h2>04. 연구 방법론 및 실험 설계</h2>
+          <p>인지적 특성을 고려해 세 가지 UI 개입을 설계했습니다.</p>
+          <table class="case-comparison">
+            <thead><tr><th scope="col">UI 개입 방식</th><th scope="col">구현 방식</th><th scope="col">이론적 근거</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Awareness Cue</th><td>누적 이용 정보 제공</td><td>Working Memory</td></tr>
+              <tr><th scope="row">Friction UI</th><td>의도적인 지연 삽입</td><td>Task Switching</td></tr>
+              <tr><th scope="row">Pattern Breaker</th><td>스크롤 방향 및 조작 패턴 변경</td><td>Procedural Memory</td></tr>
+            </tbody>
+          </table>
+          <ol class="shortform-flow shortform-experiment">
+            <li><strong>1차 숏폼 실험 (67명)</strong><span>UI 개입 전후 시청 행동 비교</span></li>
+            <li><strong>실험 한계 분석</strong><span>호손 효과 가능성과 낮은 몰입도</span></li>
+            <li><strong>2차 게임화 실험 (28명)</strong><span>간헐적 보상과 반복 행동 구조 재현</span></li>
+            <li><strong>행동 로그 및 통계 분석</strong></li>
+          </ol>
+          <table class="case-comparison">
+            <thead><tr><th scope="col">구분</th><th scope="col">1차 실험</th><th scope="col">2차 실험</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">실험 환경</th><td>숏폼 시청</td><td>캐릭터 포획 게임</td></tr>
+              <tr><th scope="row">참가자</th><td>67명</td><td>28명</td></tr>
+              <tr><th scope="row">평가 지표</th><td>시청 시간, 시청 콘텐츠 수</td><td>플레이 시간, 수집 종류 수, 종료 용이성</td></tr>
+              <tr><th scope="row">통계 분석</th><td>Paired t-test, ANOVA</td><td>Wilcoxon, Kruskal–Wallis</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="case-section">
+          <h2>05. 연구 결과 및 분석</h2>
+          <h3>1차 실험</h3>
+          <p>UI 개입 후 평균 시청 시간이 60.60초에서 41.19초로 약 32% 감소했습니다(p = 0.0303). 낮은 몰입도와 관찰을 의식했을 가능성을 고려해 실험 환경을 재설계했습니다.</p>
+          <h3>2차 실험</h3>
+          <p>간헐적 보상을 적용한 캐릭터 포획 게임에서 UI 개입 후 실제 플레이 시간과 수집한 캐릭터 종류 수가 유의하게 감소했습니다.</p>
+          <dl class="case-metrics shortform-metrics">
+            <div><dt>1차 시청 시간 감소</dt><dd>32.0%</dd><small>p = 0.0303</small></div>
+            <div><dt>2차 플레이 시간 차이</dt><dd>0.0024</dd><small>p-value</small></div>
+            <div><dt>2차 수집 종류 감소</dt><dd>25.8%</dd><small>p = 0.0114</small></div>
           </dl>
+          <h3>UI 개입 유형별 비교</h3>
+          <div class="research-figure-pair">
+            <figure class="research-figure"><figcaption>평균 플레이 시간</figcaption>
+              <ul class="research-bars">
+                <li><span>Awareness Cue</span><strong>75.5초</strong><span class="research-bar" aria-hidden="true"><i style="--value:94.38%"></i></span></li>
+                <li><span>Friction UI</span><strong>51.5초</strong><span class="research-bar" aria-hidden="true"><i style="--value:64.38%"></i></span></li>
+                <li><span>Pattern Breaker</span><strong>44.5초</strong><span class="research-bar shortform-highlight" aria-hidden="true"><i style="--value:55.63%"></i></span></li>
+              </ul>
+            </figure>
+            <figure class="research-figure"><figcaption>평균 종료 용이성 (5점 척도)</figcaption>
+              <ul class="research-bars">
+                <li><span>Awareness Cue</span><strong>2.44점</strong><span class="research-bar" aria-hidden="true"><i style="--value:48.80%"></i></span></li>
+                <li><span>Friction UI</span><strong>3.71점</strong><span class="research-bar" aria-hidden="true"><i style="--value:74.20%"></i></span></li>
+                <li><span>Pattern Breaker</span><strong>3.92점</strong><span class="research-bar shortform-highlight" aria-hidden="true"><i style="--value:78.40%"></i></span></li>
+              </ul>
+            </figure>
+          </div>
+          <p>Pattern Breaker는 평균 플레이 시간이 가장 짧고 종료 용이성이 가장 높았습니다. 개입 유형 간 플레이 시간 차이는 통계적으로 유의하지 않아 이 비교는 탐색적 결과로 해석했습니다.</p>
         </section>
         <section class="case-section">
-          <h2>07. 개인 기여도</h2>
-          <p>실험 조건과 개입 UI, 참가 화면과 로그 수집 경로를 구현했습니다. 1차 결과를 분석해 2차 실험을 재설계하고 통계 검정을 수행했습니다.</p>
-          <p>2026년 인간공학 팀 프로젝트에서 팀장으로 가설 수립, 실험 설계, 역할 조율과 결과 해석을 맡았습니다.</p>
+          <h2>06. 개인 기여도</h2>
+          <p>6인 팀의 팀장으로 개인 연구에서 제안한 문제 정의와 설계 대안을 팀 연구로 발전시키고, 연구 방향과 실험 구조를 설계했습니다.</p>
+          <ul class="case-points">
+            <li><strong>연구 기획</strong> 연구 주제 선정, 인지적 메커니즘 분석 및 가설 수립</li>
+            <li><strong>실험 설계</strong> 1·2차 실험 구조, UI 개입 조건 및 평가 지표 설계</li>
+            <li><strong>2차 실험 개발</strong> 간헐적 보상 기반 캐릭터 포획 게임 설계 및 구현</li>
+            <li><strong>프로젝트 관리</strong> 팀원 역할 분배, 연구 방향 조율 및 결과 해석</li>
+          </ul>
         </section>
         <section class="case-section">
-          <h2>08. 한계 및 향후 연구</h2>
-          <p>p값은 차이의 크기나 장기 효과를 뜻하지 않습니다. 후속 연구에서는 효과 크기, 개입 유형별 차이와 반복 노출 후 내성을 확인할 수 있습니다.</p>
-          <div class="work-links"><a href="https://github.com/DoHeeLee-0924/shortform-capture-game" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+          <h2>07. 한계 및 향후 연구</h2>
+          <p>표본 수가 제한적이었으며 실제 숏폼 플랫폼의 개인화 추천 환경을 충분히 재현하기 어려웠습니다.</p>
+          <ul class="case-points">
+            <li>실제 숏폼 환경에서의 UI 개입 효과 검증</li>
+            <li>반복 개입에 따른 장기적 행동 변화 분석</li>
+            <li>사용자 유형별 맞춤형 UI 개입 연구</li>
+          </ul>
+        </section>
+        <section class="case-section">
+          <h2>08. 연구 산출물</h2>
+          <table class="case-comparison">
+            <thead><tr><th scope="col">구분</th><th scope="col">산출물</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">소스 코드</th><td><a href="https://github.com/DoHeeLee-0924/shortform-capture-game" target="_blank" rel="noopener">Shortform Capture Game · GitHub <span aria-hidden="true">&#8599;</span></a></td></tr>
+              <tr><th scope="row">개인 연구보고서</th><td><a href="../assets/research/shortform-ui/individual-report.pdf" target="_blank" rel="noopener">의지의 실패인가, 설계의 결함인가? (PDF) <span aria-hidden="true">&#8599;</span></a></td></tr>
+              <tr><th scope="row">팀 연구보고서</th><td><a href="../assets/research/shortform-ui/team-report.pdf" target="_blank" rel="noopener">숏폼 플랫폼의 인지적 함정 (PDF) <span aria-hidden="true">&#8599;</span></a></td></tr>
+              <tr><th scope="row">발표자료</th><td><a href="../assets/research/shortform-ui/presentation.pdf" target="_blank" rel="noopener">인간공학 팀 프로젝트 최종 발표 (PDF) <span aria-hidden="true">&#8599;</span></a></td></tr>
+              <tr><th scope="row">분석자료</th><td><a href="../assets/research/shortform-ui/experiment-comparison.pdf" target="_blank" rel="noopener">1·2차 실험 통계 분석 보고서 (PDF) <span aria-hidden="true">&#8599;</span></a></td></tr>
+            </tbody>
+          </table>
         </section>
       </div>
     </article>

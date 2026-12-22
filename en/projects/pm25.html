@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Finding PM2.5 Thresholds · Do Hee Lee">
   <meta name="theme-color" content="#f5f1e8">
-  <title>Finding PM2.5 Thresholds | Do Hee Lee</title>
+  <title>Real-Life Applications of Root-Finding Methods | Do Hee Lee</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="../../portfolio.css">
@@ -20,48 +20,62 @@
   <main class="wrap detail" id="top">
     <a class="back" href="index.html#research-projects">← All projects</a>
     <article>
-      <h1>Finding PM2.5 Thresholds</h1>
+      <h1>Real-Life Applications of Root-Finding Methods</h1>
+      <div class="tags"><span>MATLAB</span><span>Numerical Analysis</span><span>Root Finding</span><span>Data Analysis</span></div>
+      <p class="detail-summary shortform-meta">Fall 2024 · S-CURT individual research</p>
       <p class="category"><img class="rabbit-sticker" src="../../assets/rabbit-stickers/writing.webp" width="44" height="44" alt="">Research Project</p>
       <div class="case-study research-case">
         <section class="case-section">
           <h2>01. Research Overview</h2>
-          <p>Compared three numerical root-finding methods for a PM2.5 threshold problem.</p>
-          <p>As part of CURT in 2024, I examined concentration patterns in environmental time series and their potential for prediction.</p>
-          <div class="tags"><span>Root Finding</span><span>Numerical Analysis</span></div>
+          <p>I implemented the bisection, Newton–Raphson, and secant methods in MATLAB and applied them to fine particulate matter (PM2.5) observations from Seoul.</p>
         </section>
         <section class="case-section">
-          <h2>02. Background &amp; Motivation</h2>
-          <p>Solvers can require different starting conditions and follow different convergence paths for the same threshold problem.</p>
+          <h2>02. Research Objective</h2>
+          <p>I applied numerical analysis to observed data to compare the starting conditions each algorithm requires and how each updates its root estimate.</p>
         </section>
         <section class="case-section">
-          <h2>03. Research Objective</h2>
-          <p>Compared convergence and sensitivity to starting values for bisection, Newton–Raphson, and the secant method.</p>
-        </section>
-        <section class="case-section">
-          <h2>04. Methodology</h2>
-          <p>Used interval halving, derivative-based Newton updates, and slope approximations from pairs of points.</p>
+          <h2>03. Methodology</h2>
+          <table class="case-comparison">
+            <thead><tr><th scope="col">Algorithm</th><th scope="col">Search method</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Bisection Method</th><td>Bisect an interval with opposite signs at its endpoints.</td></tr>
+              <tr><th scope="row">Newton–Raphson Method</th><td>Use the derivative at the current estimate to update it.</td></tr>
+              <tr><th scope="row">Secant Method</th><td>Use the slope between two estimates to update the root estimate.</td></tr>
+            </tbody>
+          </table>
           <ol class="case-flow">
-            <li>Hourly PM2.5</li>
-            <li>Interpolation and threshold equation</li>
-            <li>Bisection, Newton, and secant</li>
-            <li>Convergence comparison</li>
+            <li>Study root-finding methods</li>
+            <li>Implement algorithms in MATLAB</li>
+            <li>Apply them to PM2.5 observations</li>
+            <li>Compare and visualize results</li>
           </ol>
         </section>
         <section class="case-section">
-          <h2>05. Experimental Design</h2>
-          <p>Examined convergence across different initial intervals or estimates.</p>
+          <h2>04. Application to Real Data</h2>
+          <p>I linearly interpolated 807 hourly PM2.5 observations from Seoul and searched for points where the interpolated concentration minus 35 µg/m³ equaled zero.</p>
+          <p>I applied all three algorithms to the same data, then compared and visualized the estimated threshold crossings and execution times.</p>
         </section>
         <section class="case-section">
-          <h2>06. Results &amp; Analysis</h2>
-          <p>Analyzed differences in convergence behavior and sensitivity to the initial values across all three methods.</p>
+          <h2>05. Research Activities</h2>
+          <ul class="case-points">
+            <li>Studied the mathematics behind root-finding methods</li>
+            <li>Implemented bisection, Newton–Raphson, and secant in MATLAB</li>
+            <li>Collected environmental observations and formulated the threshold-crossing problem</li>
+            <li>Compared and visualized crossing estimates and execution times</li>
+          </ul>
         </section>
         <section class="case-section">
-          <h2>07. Project Scope</h2>
-          <p>The analysis focused on comparing root-finding methods and the role of initialization in threshold estimation.</p>
+          <h2>06. Research Significance</h2>
+          <p>In my first undergraduate research project, I used numerical methods to estimate when a threshold was reached between observations. The project sparked my interest in mathematical modeling and scientific computing.</p>
         </section>
         <section class="case-section">
-          <h2>08. Limitations &amp; Future Work</h2>
-          <p>Applying a common tolerance would make it possible to compare iteration counts and convergence failures more directly.</p>
+          <h2>07. Research Outputs</h2>
+          <dl class="research-artifacts">
+            <div><dt>Code</dt><dd><a href="../../assets/research/pm25/pm25_root_finding.m" download>MATLAB root-finding script (.m)</a></dd></div>
+            <div><dt>Data</dt><dd><a href="../../assets/research/pm25/seoul_pm25_hourly.xlsx" download>Hourly PM2.5 observations from Seoul (.xlsx)</a></dd></div>
+            <div><dt>Research Report</dt><dd><a href="../../assets/research/pm25/final-research-report.pdf" target="_blank" rel="noopener">Fall 2024 S-CURT Final Research Report (PDF) <span aria-hidden="true">&#8599;</span></a></dd></div>
+          </dl>
+          <p>Save both files in the same folder before running the script in MATLAB.</p>
         </section>
       </div>
     </article>

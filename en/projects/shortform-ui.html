@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Short-Form Platform UI Experiment · Do Hee Lee">
   <meta name="theme-color" content="#f5f1e8">
-  <title>Short-Form Platform UI Experiment | Do Hee Lee</title>
+  <title>Cognitive Traps in Short-Form Platforms and the Effects of UI Interventions | DOHEE LEE</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="../../portfolio.css">
@@ -20,54 +20,122 @@
   <main class="wrap detail" id="top">
     <a class="back" href="index.html#research-projects">← All projects</a>
     <article>
-      <h1>Short-Form Platform UI Experiment</h1>
+      <h1>Cognitive Traps in Short-Form Platforms and the Effects of UI Interventions</h1>
+      <div class="tags"><span>Human Factors</span><span>HCI</span><span>Experiment Design</span><span>Statistics</span><span>Web Development</span></div>
+      <p class="detail-summary shortform-meta">Spring 2026 · Human Factors team project · 6 members · Team lead</p>
       <p class="category"><img class="rabbit-sticker" src="../../assets/rabbit-stickers/writing.webp" width="44" height="44" alt="">Research Project</p>
       <div class="case-study research-case">
         <section class="case-section">
           <h2>01. Research Overview</h2>
-          <p>Studied interface interventions intended to interrupt habitual scrolling in a short-form content setting. Three interventions were implemented directly, and the change in usage behavior before and after each one was compared experimentally.</p>
-          <div class="tags"><span>Experiment Design</span><span>Statistics</span><span>UI/UX</span></div>
+          <p>We examined how cognitive processes and interface design contribute to repetitive viewing and difficulty stopping on short-form platforms. I proposed three UI interventions in an individual study, then developed them into a team project and analyzed behavior in two experiments.</p>
         </section>
         <section class="case-section">
           <h2>02. Background &amp; Motivation</h2>
-          <p>Infinite scroll can encourage users to advance to the next item without a deliberate decision. The structure makes it hard to regulate one's own session length, so it was worth checking whether intervention is possible at the screen-design level.</p>
-        </section>
-        <section class="case-section">
-          <h2>03. Research Objective</h2>
-          <p>Tested whether play time differed before and after the interface intervention. The hypothesis was that session play time would fall once an intervention was in place.</p>
-        </section>
-        <section class="case-section">
-          <h2>04. Methodology</h2>
-          <p>Designed three interventions with different intents: an awareness cue that reports current usage back to the user, a friction UI that requires an extra action to advance to the next item, and a pattern breaker that interrupts the repeated viewing pattern itself.</p>
-          <ol class="case-flow">
-            <li>Initial short-form study</li>
-            <li>Observation-effect review</li>
-            <li>Redesigned game-based study</li>
-            <li>Behavior logs and play-time comparison</li>
+          <p>Infinite scroll and autoplay can make it harder to decide when to stop watching. We used a human information processing model to propose the following sequence.</p>
+          <ol class="shortform-flow shortform-cognition">
+            <li><strong>Attention capture</strong></li>
+            <li><strong>Fewer opportunities for task switching</strong></li>
+            <li><strong>Working memory limitations</strong></li>
+            <li><strong>Procedural memory and automatic behavior</strong></li>
+            <li><strong>Difficulty deciding to stop</strong></li>
           </ol>
         </section>
         <section class="case-section">
-          <h2>05. Experimental Design</h2>
-          <p>Built the experiment screens and collected participant behavior logs in an external spreadsheet. Analyzed the first-round results and limitations, redesigned the second experiment, and compared pre- and post-intervention play time.</p>
-          <p>The first study used a short-form viewing interface. After identifying the Hawthorne effect as a limitation, the team redesigned the second study around a game interface.</p>
+          <h2>03. Research Questions</h2>
+          <ul class="case-points">
+            <li>Do UI interventions reduce actual usage time?</li>
+            <li>Do persistence and ease of stopping differ by intervention?</li>
+            <li>Do interventions still affect behavior when repeated actions are reinforced by rewards?</li>
+          </ul>
         </section>
         <section class="case-section">
-          <h2>06. Results &amp; Analysis</h2>
-          <p>Play time differed before and after the intervention (p = 0.002). The p-value does not quantify effect size or persistence.</p>
-          <p>The Pattern Breaker condition had a mean use time of 44.5 seconds and a mean ease-of-stopping score of 3.92.</p>
-          <dl class="case-metrics">
-            <div><dt>Play-time comparison p-value</dt><dd>0.002</dd></div>
+          <h2>04. Methodology &amp; Experimental Design</h2>
+          <p>We designed three UI interventions around different cognitive mechanisms.</p>
+          <table class="case-comparison">
+            <thead><tr><th scope="col">UI intervention</th><th scope="col">Implementation</th><th scope="col">Theoretical basis</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Awareness Cue</th><td>Show cumulative usage information</td><td>Working Memory</td></tr>
+              <tr><th scope="row">Friction UI</th><td>Introduce a deliberate delay</td><td>Task Switching</td></tr>
+              <tr><th scope="row">Pattern Breaker</th><td>Change the scroll direction and interaction pattern</td><td>Procedural Memory</td></tr>
+            </tbody>
+          </table>
+          <ol class="shortform-flow shortform-experiment">
+            <li><strong>Short-form viewing experiment (67 participants)</strong><span>Compare viewing behavior before and after intervention</span></li>
+            <li><strong>Review experimental limitations</strong><span>Possible Hawthorne effect and low engagement</span></li>
+            <li><strong>Gamified experiment (28 participants)</strong><span>Recreate repeated behavior with intermittent rewards</span></li>
+            <li><strong>Behavior logs and statistical analysis</strong></li>
+          </ol>
+          <table class="case-comparison">
+            <thead><tr><th scope="col">Dimension</th><th scope="col">Experiment 1</th><th scope="col">Experiment 2</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Setting</th><td>Short-form viewing</td><td>Character capture game</td></tr>
+              <tr><th scope="row">Participants</th><td>67</td><td>28</td></tr>
+              <tr><th scope="row">Measures</th><td>Viewing time, items viewed</td><td>Play time, distinct characters collected, ease of stopping</td></tr>
+              <tr><th scope="row">Statistical tests</th><td>Paired t-test, ANOVA</td><td>Wilcoxon, Kruskal–Wallis</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="case-section">
+          <h2>05. Results &amp; Analysis</h2>
+          <h3>Experiment 1</h3>
+          <p>Mean viewing time fell from 60.60 to 41.19 seconds after the UI intervention, a reduction of about 32% (p = 0.0303). We redesigned the setting to address low engagement and the possibility that participants changed their behavior because they were being observed.</p>
+          <h3>Experiment 2</h3>
+          <p>In the character capture game with intermittent rewards, play time and the number of distinct characters collected fell significantly after the UI intervention.</p>
+          <dl class="case-metrics shortform-metrics">
+            <div><dt>Experiment 1 viewing time reduction</dt><dd>32.0%</dd><small>p = 0.0303</small></div>
+            <div><dt>Experiment 2 play time difference</dt><dd>0.0024</dd><small>p-value</small></div>
+            <div><dt>Experiment 2 reduction in distinct characters</dt><dd>25.8%</dd><small>p = 0.0114</small></div>
           </dl>
+          <h3>Comparison by UI intervention</h3>
+          <div class="research-figure-pair">
+            <figure class="research-figure"><figcaption>Mean play time</figcaption>
+              <ul class="research-bars">
+                <li><span>Awareness Cue</span><strong>75.5 s</strong><span class="research-bar" aria-hidden="true"><i style="--value:94.38%"></i></span></li>
+                <li><span>Friction UI</span><strong>51.5 s</strong><span class="research-bar" aria-hidden="true"><i style="--value:64.38%"></i></span></li>
+                <li><span>Pattern Breaker</span><strong>44.5 s</strong><span class="research-bar shortform-highlight" aria-hidden="true"><i style="--value:55.63%"></i></span></li>
+              </ul>
+            </figure>
+            <figure class="research-figure"><figcaption>Mean ease of stopping (5-point scale)</figcaption>
+              <ul class="research-bars">
+                <li><span>Awareness Cue</span><strong>2.44</strong><span class="research-bar" aria-hidden="true"><i style="--value:48.80%"></i></span></li>
+                <li><span>Friction UI</span><strong>3.71</strong><span class="research-bar" aria-hidden="true"><i style="--value:74.20%"></i></span></li>
+                <li><span>Pattern Breaker</span><strong>3.92</strong><span class="research-bar shortform-highlight" aria-hidden="true"><i style="--value:78.40%"></i></span></li>
+              </ul>
+            </figure>
+          </div>
+          <p>Pattern Breaker had the shortest mean play time and the highest ease-of-stopping score. Play time differences across intervention types were statistically non-significant, so we treated that comparison as exploratory.</p>
         </section>
         <section class="case-section">
-          <h2>07. My Contributions</h2>
-          <p>Designed the experimental conditions and the intervention UI, and implemented the participation screen and the log collection path. Analyzed the first-round results, used the limitations they revealed to redesign the second experiment, and ran the statistical test.</p>
-          <p>I led this 2026 human-factors team project, defining hypotheses, designing the experiment, coordinating roles, and interpreting results.</p>
+          <h2>06. My Contributions</h2>
+          <p>As team lead in a six-person group, I developed the problem and designs from my individual study into a team project and shaped the research direction and experimental structure.</p>
+          <ul class="case-points">
+            <li><strong>Research planning</strong> Chose the topic, analyzed cognitive mechanisms, and formulated hypotheses</li>
+            <li><strong>Experimental design</strong> Designed both experiments, the intervention conditions, and the evaluation measures</li>
+            <li><strong>Game development</strong> Designed and built the character capture game with intermittent rewards</li>
+            <li><strong>Team coordination</strong> Assigned roles, coordinated the study, and interpreted findings</li>
+          </ul>
         </section>
         <section class="case-section">
-          <h2>08. Limitations &amp; Future Work</h2>
-          <p>Effect size and the differences between intervention types have not yet been separated. Further work could estimate effect sizes, compare interventions individually, and test whether effects persist or users build tolerance under repeated exposure.</p>
-          <div class="work-links"><a href="https://github.com/DoHeeLee-0924/shortform-capture-game" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+          <h2>07. Limitations &amp; Future Work</h2>
+          <p>The study used a limited sample and could only partially replicate personalized recommendations on real short-form platforms.</p>
+          <ul class="case-points">
+            <li>Validate interventions on real short-form platforms</li>
+            <li>Study long-term behavior under repeated interventions</li>
+            <li>Explore interventions tailored to different users</li>
+          </ul>
+        </section>
+        <section class="case-section">
+          <h2>08. Research Outputs</h2>
+          <table class="case-comparison">
+            <thead><tr><th scope="col">Category</th><th scope="col">Output</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Source code</th><td><a href="https://github.com/DoHeeLee-0924/shortform-capture-game" target="_blank" rel="noopener">Shortform Capture Game · GitHub <span aria-hidden="true">&#8599;</span></a></td></tr>
+              <tr><th scope="row">Individual report</th><td><a href="../../assets/research/shortform-ui/individual-report.pdf" target="_blank" rel="noopener">A Failure of Willpower or a Flaw in Design? (PDF) <span aria-hidden="true">&#8599;</span></a></td></tr>
+              <tr><th scope="row">Team report</th><td><a href="../../assets/research/shortform-ui/team-report.pdf" target="_blank" rel="noopener">Cognitive Traps in Short-Form Platforms (PDF) <span aria-hidden="true">&#8599;</span></a></td></tr>
+              <tr><th scope="row">Presentation</th><td><a href="../../assets/research/shortform-ui/presentation.pdf" target="_blank" rel="noopener">Final Human Factors team presentation (PDF) <span aria-hidden="true">&#8599;</span></a></td></tr>
+              <tr><th scope="row">Analysis</th><td><a href="../../assets/research/shortform-ui/experiment-comparison.pdf" target="_blank" rel="noopener">Statistical analysis reports for Experiments 1 and 2 (PDF) <span aria-hidden="true">&#8599;</span></a></td></tr>
+            </tbody>
+          </table>
         </section>
       </div>
     </article>
