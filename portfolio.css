@@ -245,12 +245,12 @@ footer { padding:25px 0; background:#f2e5dc; color:var(--muted); font-size:.875r
 .case-metrics.shortform-metrics { grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); }
 .department-architecture,.department-architecture ul { list-style:none; padding:0; }
 .department-architecture { display:grid; gap:22px; margin:16px 0; text-align:center; }
-.department-architecture > li { position:relative; padding:10px; border:1px solid var(--line); border-radius:12px; background:var(--white); }
+.department-architecture > li { position:relative; padding:6px 12px; }
 .department-architecture > li + li::before { content:"↓"; position:absolute; inset:auto 0 100%; color:var(--muted); line-height:22px; }
-.department-architecture strong { display:block; padding:10px; border-radius:8px; background:#e7eef2; }
-.department-architecture span { display:block; margin-top:4px; color:var(--muted); }
-.department-architecture ul { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:8px; margin:8px 0 0; }
-.department-architecture ul li { padding:10px; border-radius:8px; background:#dce8d8; }
+.department-architecture strong { display:block; }
+.department-architecture ul { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin:10px 0 0; }
+.department-architecture ul li { padding:3px 9px; border-radius:999px; background:#e7eef2; font-size:.875rem; }
+.department-architecture > li:nth-child(2) ul li { background:#dce8d8; }
 .department-score { text-align:center; padding:10px; }
 .department-score figcaption { font-size:clamp(1.2rem, 2.5vw, 1.65rem); margin-bottom:0; }
 .department-score .case-metrics { grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:8px; gap:6px; }
@@ -268,8 +268,7 @@ footer { padding:25px 0; background:#f2e5dc; color:var(--muted); font-size:.875r
 .department-score .department-score-label { display:block; color:var(--muted); font-size:.85rem; font-weight:500; }
 @media (min-width:900px) {
   .department-architecture { grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr); }
-  .department-architecture > li + li::before { content:"→"; inset:0 100% auto auto; width:22px; line-height:calc(40px + 1lh); }
-  .department-architecture ul { grid-template-columns:1fr; }
+  .department-architecture > li + li::before { content:"→"; inset:6px 100% auto auto; width:22px; line-height:inherit; }
   .department-rules { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 .shortform-highlight i { background:var(--accent); }
