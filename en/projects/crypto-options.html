@@ -20,48 +20,58 @@
   <main class="wrap detail" id="top">
     <a class="back" href="index.html#research-projects">← All projects</a>
     <article>
-      <h1>Coin Options Data Analysis</h1>
-      <p class="category"><img class="rabbit-sticker" src="../../assets/rabbit-stickers/writing.webp" width="44" height="44" alt="">Research Project</p>
+      <h1>Cryptocurrency Option Pricing with LSTM and PINN</h1>
+          <p>2025 · KUS Scientific Computing Lab · Advisor Seunggyu Lee · KSIAM 2025 poster</p>
+      <div class="tags"><span>Python</span><span>LSTM</span><span>PINN</span><span>Black–Scholes PDE</span><span>Monte Carlo</span></div>
       <div class="case-study research-case">
         <section class="case-section">
           <h2>01. Research Overview</h2>
-          <p>Combined time-series forecasting and mathematical finance to estimate cryptocurrency option prices.</p>
-          <div class="tags"><span>LSTM</span><span>PINN</span><span>Monte Carlo</span><span>Time Series</span></div>
+          <p>I used LSTMs to forecast underlying prices and implied volatility, then compared Monte Carlo with a PINN that incorporates the Black–Scholes PDE for estimating option mark prices.</p>
         </section>
         <section class="case-section">
-          <h2>02. Background &amp; Motivation</h2>
-          <p>Option pricing models need to be evaluated for both prediction error and consistency across repeated runs.</p>
+          <h2>02. Background and Motivation</h2>
+          <p>Option prices depend on the underlying price and implied volatility. This study examined whether incorporating a financial model constraint into training could reduce pricing errors and variation across runs.</p>
         </section>
         <section class="case-section">
-          <h2>03. Research Objective</h2>
-          <p>Tested whether a PINN constrained by the Black–Scholes PDE could reduce error and variability compared with Monte Carlo.</p>
+          <h2>03. Research Objectives</h2>
+          <ul class="case-list"><li>Forecast underlying prices and implied volatility</li><li>Evaluate the effect of the Black–Scholes PDE constraint</li><li>Compare prediction errors and stability across PDE loss weights</li><li>Compare Monte Carlo and PINN estimates against recorded mark prices</li></ul>
         </section>
         <section class="case-section">
-          <h2>04. Methodology</h2>
-          <p>Used LSTM to forecast underlying prices and volatility, then incorporated the Black–Scholes PDE into PINN training.</p>
-          <p>The workflow used option and underlying-asset data together with strike prices and maturities. ARIMA and GARCH supported analysis of time-series trends and volatility, while LSTM forecasts informed the comparison of PINN and Monte Carlo option prices.</p>
-          <ol class="case-flow">
-            <li>Time-series preprocessing</li>
-            <li>LSTM forecasts</li>
-            <li>PINN and Monte Carlo</li>
-            <li>RMSE comparison</li>
+          <h2>04. Methodology and Experimental Design</h2>
+          <ol class="shortform-flow crypto-flow">
+            <li><strong>Preprocess option data</strong></li>
+            <li><strong>LSTM · 50 units</strong><span>Forecast underlying prices and implied volatility</span></li>
+            <li><div class="crypto-branches"><div><strong>Monte Carlo</strong><span>Estimate prices from GBM paths</span></div><div><strong>PINN</strong><span>Apply the Black–Scholes PDE constraint</span></div></div></li>
+            <li><strong>Estimate mark prices and compare RMSE</strong></li>
           </ol>
+          <h3>PINN Loss Function</h3>
+          <figure class="department-score"><figcaption><var>ℒ</var> = <var>ℒ</var><sub>data</sub> + <var>λ</var><sub>f</sub><var>ℒ</var><sub>PDE</sub></figcaption></figure>
+          <p>The loss combines a data fitting term and a PDE residual term. The weight λ controls the contribution of the PDE term.</p>
+          <table class="case-comparison">
+            <thead><tr><th scope="col">Setting</th><th scope="col">Details</th></tr></thead>
+            <tbody><tr><th scope="row">Representative data</th><td>2021 BTC and ETH call option time series (full collection: 2020–2024) · <a href="https://github.com/DoHeeLee-0924/Crypto-Options-Pricing-with-LSTM-and-PINN/blob/main/data/option_data_2021.csv">option_data_2021.csv</a></td></tr><tr><th scope="row">Contracts</th><td>BTC-31DEC21-24000-C · ETH-31DEC21-400-C</td></tr><tr><th scope="row">Key variables</th><td>Timestamp, underlying price, implied volatility, and option mark price (prediction target)</td></tr><tr><th scope="row">Training and evaluation split</th><td>First two thirds for training · final third for evaluation</td></tr><tr><th scope="row">Monte Carlo</th><td>1,000 GBM paths</td></tr><tr><th scope="row">PINN</th><td>8,000 epochs per run · 10 runs per contract and weight</td></tr><tr><th scope="row">PDE weights</th><td>0 · 0.001 · 0.005 · 0.01 · 0.05 · 0.1 · 0.5</td></tr><tr><th scope="row">Metrics</th><td>Mean and variance of RMSE</td></tr></tbody>
+          </table>
         </section>
         <section class="case-section">
-          <h2>05. Experimental Design</h2>
-          <p>Repeated training with different PDE weights and compared the mean and variance of RMSE across intervals.</p>
+          <h2>05. Results and Analysis</h2>
+          <p>The poster compared 140 PINN runs across two contracts, seven weights and ten runs per condition. At the selected weights, the PINN had lower mean RMSE and variance than Monte Carlo on both contracts.</p>
+          <div class="case-metrics shortform-metrics crypto-metrics">
+            <div><strong>BTC Call Option</strong><dl><dt>Best PDE weight</dt><dd>0.001</dd><dt>Mean RMSE</dt><dd>0.01970</dd></dl></div>
+            <div><strong>ETH Call Option</strong><dl><dt>Best PDE weight</dt><dd>0.005</dd><dt>Mean RMSE</dt><dd>0.00715</dd></dl></div>
+          </div>
+          <p>The public notebook defaults to the ETH contract in the 2021 CSV and also supports the BTC contract. The poster describes using LSTM-forecast volatility, while the default notebook execution passes smoothed observed volatility to the pricing stage. The figures above are reported poster results.</p>
         </section>
         <section class="case-section">
-          <h2>06. Results &amp; Analysis</h2>
-          <p>The PINN had lower mean RMSE and variance under the tested conditions. The results were presented as a poster at KSIAM 2025.</p>
+          <h2>06. Research Contributions</h2>
+          <ul class="case-list"><li>Preprocessed financial time series and implemented LSTMs</li><li>Designed the PINN loss with the Black–Scholes PDE constraint</li><li>Implemented the Monte Carlo baseline and repeated the weight sweep</li><li>Analyzed results and presented the KSIAM 2025 poster</li></ul>
         </section>
         <section class="case-section">
-          <h2>07. My Contributions</h2>
-          <p>Implemented the PINN with the Black–Scholes PDE and evaluated mean and variance of error against Monte Carlo.</p>
+          <h2>07. Limitations and Future Work</h2>
+          <ul class="case-list"><li>Expand the comparison to additional strikes, expiries and put options</li><li>Study how suitable PDE weights vary with contract characteristics</li><li>Use separate validation and test windows for weight selection and generalization checks</li><li>Study how PINN pricing can support profit and loss classification</li></ul>
         </section>
         <section class="case-section">
-          <h2>08. Limitations &amp; Future Work</h2>
-          <p>Further work could test other assets and market periods to see whether the error reduction holds under different conditions.</p>
+          <h2>08. Research Outputs</h2>
+          <ul class="case-list"><li><a href="https://github.com/DoHeeLee-0924/Crypto-Options-Pricing-with-LSTM-and-PINN">Source code · GitHub</a></li><li><a href="../../assets/research/crypto-options/ksiam-2025-poster.pdf">KSIAM 2025 poster (PDF)</a></li><li><a href="../../assets/research/crypto-options/ksiam-2025-abstract.pdf">KSIAM 2025 abstract (PDF)</a></li><li><a href="../../assets/research/crypto-options/2025-s-curt-final-report.pdf">2025 S-CURT final research report (PDF)</a></li></ul>
         </section>
       </div>
     </article>

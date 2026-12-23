@@ -235,6 +235,14 @@ footer { padding:25px 0; background:#f2e5dc; color:var(--muted); font-size:.875r
 .shortform-flow li { position:relative; padding:8px 12px; border-radius:8px; background:#e7eef2; }
 .shortform-flow li + li::before { content:"↓"; position:absolute; inset:auto 0 100%; color:var(--muted); line-height:22px; }
 .shortform-flow span { display:block; color:var(--muted); }
+.crypto-flow .crypto-branches { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.crypto-branches > div { display:grid; align-content:center; padding:8px; border-radius:7px; background:var(--paper,#fcf8f4); }
+.crypto-branches > div:last-child { background:#dce8d8; }
+.crypto-metrics { text-align:center; }
+.crypto-metrics dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto auto; grid-auto-flow:column; column-gap:8px; margin:8px 0 0; }
+@media (min-width:900px) {
+  .shortform-flow.crypto-flow { grid-template-columns:1fr 1fr 2fr 1fr; grid-auto-flow:column; }
+}
 .shortform-cognition li:last-child { background:var(--accent); color:white; }
 .shortform-experiment li:nth-child(even) { background:#f2ece7; }
 @media (min-width:900px) {

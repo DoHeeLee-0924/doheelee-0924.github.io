@@ -20,44 +20,59 @@
   <main class="wrap detail" id="top">
     <a class="back" href="index.html#research-projects">← 프로젝트 목록</a>
     <article>
-      <h1>코인 옵션 데이터 분석</h1>
-      <p class="category"><img class="rabbit-sticker" src="../assets/rabbit-stickers/writing.webp" width="44" height="44" alt="">연구 프로젝트</p>
+      <h1>LSTM 및 PINN 기반 암호화폐 옵션 가격 예측</h1>
+          <p><em lang="en">Coin Options Data Analysis with LSTM and PINN</em></p>
+          <p>2025년 · KUS Scientific Computing Lab · 지도교수 이승규 · KSIAM 2025 포스터 발표</p>
+      <div class="tags"><span>Python</span><span>LSTM</span><span>PINN</span><span>Black–Scholes PDE</span><span>Monte Carlo</span></div>
       <div class="case-study research-case">
         <section class="case-section">
           <h2>01. 연구 개요</h2>
-          <p>코인 옵션 데이터에서 기초자산 가격과 변동성을 예측하고, 금융 수리 제약을 반영한 옵션 가격 추정 방법을 비교했습니다. 데이터 기반 LSTM과 Black–Scholes PDE 기반 PINN, Monte Carlo를 하나의 실험 흐름으로 연결했습니다.</p>
-          <div class="tags"><span>LSTM</span><span>PINN</span><span>Monte Carlo</span><span>Time Series</span></div>
+          <p>LSTM으로 기초자산 가격과 내재변동성을 예측하고, Black–Scholes 편미분방정식(PDE)을 반영한 PINN과 Monte Carlo의 옵션 마크 가격 추정 성능을 비교했습니다.</p>
         </section>
         <section class="case-section">
           <h2>02. 연구 배경 및 필요성</h2>
-          <p>코인 시장은 변동성과 잡음이 커 데이터만 학습한 예측이 불안정할 수 있습니다. 옵션 가격을 평가할 때는 평균 오차뿐 아니라 반복 실험에서 오차가 얼마나 일관적인지도 중요하므로 물리·금융 제약의 효과를 함께 검증했습니다.</p>
+          <p>코인 옵션의 가격은 기초자산 가격과 내재변동성의 영향을 받습니다. 시장 변동이 큰 시계열에서 금융 모형의 제약을 학습에 추가하면 추정 오차와 반복 실험 간 변동을 줄일 수 있는지 살펴봤습니다.</p>
         </section>
         <section class="case-section">
           <h2>03. 연구 목적 및 가설</h2>
-          <p>Black–Scholes 편미분방정식을 반영한 PINN이 Monte Carlo보다 예측 오차와 변동을 줄이는지 비교했습니다.</p>
+          <ul class="case-list"><li>기초자산 가격과 내재변동성의 시계열 예측</li><li>Black–Scholes PDE 적용 효과 검증</li><li>PDE 손실 가중치별 예측 오차와 안정성 비교</li><li>Monte Carlo와 PINN의 마크 가격 추정 성능 비교</li></ul>
         </section>
         <section class="case-section">
-          <h2>04. 연구 방법론</h2>
-          <p>LSTM으로 기초자산 가격과 변동성을 예측하고, 예측값을 Monte Carlo와 PINN의 입력으로 사용했습니다. PINN의 손실함수에는 관측 데이터 오차와 Black–Scholes PDE 잔차를 함께 반영했습니다.</p>
-          <p>옵션과 기초자산 데이터에서 행사가·만기를 함께 살폈습니다. ARIMA와 GARCH로 시계열 추세와 변동성을 분석한 뒤, LSTM 예측값을 사용해 PINN과 Monte Carlo의 옵션 가격을 비교했습니다.</p>
-          <ol class="case-flow"><li>시계열 전처리</li><li>LSTM 예측</li><li>PINN·Monte Carlo</li><li>RMSE 비교</li></ol>
+          <h2>04. 연구 방법론 및 실험 설계</h2>
+          <ol class="shortform-flow crypto-flow">
+            <li><strong>코인 옵션 데이터 전처리</strong></li>
+            <li><strong>LSTM · 50 units</strong><span>기초자산 가격·내재변동성 예측</span></li>
+            <li><div class="crypto-branches"><div><strong>Monte Carlo</strong><span>GBM 경로로 옵션 가격 산출</span></div><div><strong>PINN</strong><span>Black–Scholes PDE 제약 적용</span></div></div></li>
+            <li><strong>마크 가격 추정 및 RMSE 비교</strong></li>
+          </ol>
+          <h3>PINN 손실함수</h3>
+          <figure class="department-score"><figcaption><var>ℒ</var> = <var>ℒ</var><sub>data</sub> + <var>λ</var><sub>f</sub><var>ℒ</var><sub>PDE</sub></figcaption></figure>
+          <p>관측 데이터 적합 손실과 PDE 잔차 손실을 결합하고, 가중치 λ를 바꿔 두 항의 균형을 비교했습니다.</p>
+          <table class="case-comparison">
+            <thead><tr><th scope="col">실험 조건</th><th scope="col">내용</th></tr></thead>
+            <tbody><tr><th scope="row">대표 데이터</th><td>2021년 BTC·ETH 콜옵션 시계열 (전체 수집 기간 2020–2024년) · <a href="https://github.com/DoHeeLee-0924/Crypto-Options-Pricing-with-LSTM-and-PINN/blob/main/data/option_data_2021.csv">option_data_2021.csv</a></td></tr><tr><th scope="row">비교 계약</th><td>BTC-31DEC21-24000-C · ETH-31DEC21-400-C</td></tr><tr><th scope="row">주요 변수</th><td>관측 시각, 기초자산 가격, 내재변동성, 옵션 마크 가격(예측 대상)</td></tr><tr><th scope="row">학습·평가 구간</th><td>앞 2/3 학습 · 뒤 1/3 평가</td></tr><tr><th scope="row">Monte Carlo</th><td>1,000개 GBM 경로</td></tr><tr><th scope="row">PINN</th><td>실행당 8,000 epochs · 계약·가중치별 10회</td></tr><tr><th scope="row">PDE 가중치</th><td>0 · 0.001 · 0.005 · 0.01 · 0.05 · 0.1 · 0.5</td></tr><tr><th scope="row">평가 지표</th><td>RMSE 평균 및 분산</td></tr></tbody>
+          </table>
         </section>
         <section class="case-section">
-          <h2>05. 실험 설계</h2>
-          <p>PDE 손실 가중치 λ를 바꾸어 각 조건을 반복 학습했습니다. 단일 최저 오차만 선택하지 않고 옵션 심볼과 예측 구간별 RMSE의 평균·분산을 함께 비교해 정확성과 안정성을 평가했습니다.</p>
+          <h2>05. 연구 결과 및 분석</h2>
+          <p>포스터는 두 계약에서 가중치 7개를 각각 10회씩 평가해 총 140회의 PINN 가중치 실험을 비교했습니다. 두 계약에서 선택된 가중치의 PINN은 Monte Carlo보다 평균 RMSE와 분산이 낮았습니다.</p>
+          <div class="case-metrics shortform-metrics crypto-metrics">
+            <div><strong>BTC Call Option</strong><dl><dt>최적 PDE 가중치</dt><dd>0.001</dd><dt>평균 RMSE</dt><dd>0.01970</dd></dl></div>
+            <div><strong>ETH Call Option</strong><dl><dt>최적 PDE 가중치</dt><dd>0.005</dd><dt>평균 RMSE</dt><dd>0.00715</dd></dl></div>
+          </div>
+          <p>공개 노트북은 2021년 CSV에서 ETH 계약을 기본으로 선택하며 BTC 계약도 선택할 수 있습니다. 포스터 방법에서는 LSTM으로 예측한 변동성을 사용하지만, 공개 노트북의 기본 실행은 가격 추정 단계에 평활화한 관측 변동성을 넘깁니다. 위 수치는 포스터에 보고된 값입니다.</p>
         </section>
         <section class="case-section">
-          <h2>06. 연구 결과 및 분석</h2>
-          <p>비교한 실험 조건에서 PINN은 Monte Carlo보다 낮은 평균 RMSE와 분산을 보였습니다. PDE 제약이 너무 약하거나 강한 조건보다 데이터 손실과 제약 손실이 균형을 이룰 때 결과가 안정적이었습니다.</p>
-          <dl class="case-metrics"><div><dt>비교 방법</dt><dd>PINN · MC</dd></div><div><dt>평가 기준</dt><dd>RMSE</dd></div><div><dt>발표</dt><dd>KSIAM 2025</dd></div></dl>
+          <h2>06. 개인 연구 수행 내용</h2>
+          <ul class="case-list"><li>금융 시계열 전처리 및 LSTM 구현</li><li>Black–Scholes PDE를 반영한 PINN 손실함수 설계</li><li>Monte Carlo 비교 모델 구현 및 가중치별 반복 실험</li><li>결과 분석과 KSIAM 2025 포스터 발표</li></ul>
         </section>
         <section class="case-section">
-          <h2>07. 개인 기여도</h2>
-          <p>데이터 전처리, LSTM 예측, Black–Scholes PDE를 반영한 PINN 구현과 λ별 반복 실험을 수행했습니다. Monte Carlo 기준선과 결과를 비교하고 오차 평균·분산을 시각화해 KSIAM 2025 포스터로 발표했습니다.</p>
+          <h2>07. 한계 및 향후 연구</h2>
+          <ul class="case-list"><li>다양한 행사가·만기와 풋옵션으로 실험 확대</li><li>옵션 특성에 따른 가중치 분석</li><li>가중치 선택용 검증 구간과 최종 테스트 구간을 분리해 일반화 성능 평가</li><li>PINN 가격 추정과 손익 분류 모델의 결합 연구</li></ul>
         </section>
         <section class="case-section">
-          <h2>08. 한계 및 향후 연구</h2>
-          <p>후속 실험에서는 자산과 시장 구간을 넓혀 오차 감소가 다른 조건에서도 유지되는지 확인할 수 있습니다.</p>
+          <h2>08. 연구 산출물</h2>
+          <ul class="case-list"><li><a href="https://github.com/DoHeeLee-0924/Crypto-Options-Pricing-with-LSTM-and-PINN">소스 코드 · GitHub</a></li><li><a href="../assets/research/crypto-options/ksiam-2025-poster.pdf">KSIAM 2025 포스터 (PDF)</a></li><li><a href="../assets/research/crypto-options/ksiam-2025-abstract.pdf">KSIAM 2025 초록 (PDF)</a></li><li><a href="../assets/research/crypto-options/2025-s-curt-final-report.pdf">2025 S-CURT 최종 연구보고서 (PDF)</a></li></ul>
         </section>
       </div>
     </article>
