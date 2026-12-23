@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ICU AKI 조기 예측 프로젝트 · 이도희">
+  <meta name="description" content="ICU 환자의 급성 신손상(AKI) 발생 예측">
   <meta name="theme-color" content="#f5f1e8">
-  <title>ICU AKI 조기 예측 | 이도희</title>
+  <title>ICU 환자의 급성 신손상(AKI) 발생 예측 | Do Hee Lee</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="../portfolio.css">
@@ -20,47 +20,65 @@
   <main class="wrap detail" id="top">
     <a class="back" href="index.html#research-projects">← 프로젝트 목록</a>
     <article>
-      <h1>ICU AKI 조기 예측</h1>
-      <p class="category"><img class="rabbit-sticker" src="../assets/rabbit-stickers/writing.webp" width="44" height="44" alt="">연구 프로젝트</p>
+      <h1>ICU 환자의 급성 신손상(AKI) 발생 예측</h1>
+      <p class="detail-summary shortform-meta">2025년 2학기 · 헬스시스템엔지니어링 · 팀 연구 프로젝트</p>
       <div class="case-study research-case">
         <section class="case-section">
           <h2>01. 연구 개요</h2>
-          <p>11,489건의 중환자실 입원 데이터를 시간 단위로 재구성해 입원 후 12시간 이내 급성 신손상(AKI) 발생 위험을 예측하고, 전통 머신러닝과 시계열 딥러닝을 비교했습니다.</p>
-          <div class="tags"><span>Healthcare AI</span><span>LightGBM</span><span>XGBoost</span><span>LSTM</span><span>Transformer</span></div>
+          <p>중환자실(ICU) 환자의 전자의무기록(EMR)을 활용해 각 관측 시점으로부터 12시간 안에 급성 신손상(AKI)이 발생하는지 예측하고, 머신러닝과 시계열 딥러닝 모델을 비교했습니다.</p>
+          <div class="tags"><span>Python</span><span>Pandas</span><span>Scikit-learn</span><span>PyTorch</span><span>LSTM</span><span>Transformer</span></div>
         </section>
         <section class="case-section">
           <h2>02. 연구 배경 및 필요성</h2>
-          <p>조기 예측에는 누가 위험군인지 구분하는 성능과, 위험하다고 판단한 사례가 실제 사례와 얼마나 일치하는지를 함께 평가할 필요가 있습니다.</p>
+          <p>ICU의 검사값과 생체신호는 측정 간격이 제각각이고 누락도 있습니다. 여러 변수의 시간 흐름을 맞춰 AKI 발생 전 관측값으로 예측 모델을 구축했습니다.</p>
         </section>
         <section class="case-section">
-          <h2>03. 연구 목적 및 가설</h2>
-          <p>KDIGO 기준으로 일관된 라벨을 생성하고 동일한 관측 구간에서 여러 모델을 비교했습니다. 복잡한 시계열 모델이 항상 표 형식 부스팅 모델보다 우수한지 검증하는 것이 핵심 질문이었습니다.</p>
+          <h2>03. 연구 목적</h2>
+          <p>크레아티닌과 소변량 등 주요 임상 변수로 AKI 발생 여부를 예측하고, 이 데이터에서 어떤 모델의 판별 성능이 가장 높은지 비교했습니다.</p>
         </section>
         <section class="case-section">
           <h2>04. 연구 방법론</h2>
-          <p>1시간 단위 관측치를 48시간 구간으로 구성하고 KDIGO 기준으로 AKI 라벨을 생성했습니다. 머신러닝 6종과 LSTM·Transformer를 동일한 분할에서 학습하고 AUROC와 AUPRC로 비교했습니다.</p>
-          <ol class="case-flow"><li>시간 단위 전처리</li><li>KDIGO 라벨링</li><li>8개 모델 학습</li><li>AUROC·AUPRC</li></ol>
+          <ol class="shortform-flow"><li><strong>EMR 데이터 추출</strong></li><li><strong>시간 단위 전처리</strong></li><li><strong>AKI 라벨링</strong></li><li><strong>모델 학습·평가</strong></li></ol>
+          <ul class="case-list"><li>불규칙한 관측값을 1시간 단위로 재구성</li><li>결측치와 이상치를 처리하고 정적 변수와 시계열 변수를 분리</li><li>KDIGO 기준을 활용해 향후 12시간 내 AKI 발생 라벨 생성</li><li>트리·선형·확률 모델과 LSTM·Transformer 등 8종 비교</li></ul>
         </section>
         <section class="case-section">
           <h2>05. 실험 설계</h2>
-          <p>총 11,489건의 입원 사례를 사용해 모델별 분류 성능을 비교했습니다. 클래스 불균형의 영향을 고려해 전체 순위 분리 능력인 AUROC와 양성 예측 품질에 민감한 AUPRC를 함께 확인했습니다.</p>
+          <p>ICU 입원 기록 11,489건의 입원 후 첫 48시간 데이터를 사용했습니다. 입원 기록 단위로 학습·검증·테스트 데이터를 분리하고, AUROC와 AUPRC로 성능을 평가했습니다.</p>
         </section>
         <section class="case-section">
           <h2>06. 연구 결과 및 분석</h2>
-          <p>LightGBM은 AUROC 0.8347, AUPRC 0.7760을 기록했습니다.</p>
-          <dl class="case-metrics">
-            <div><dt>입원 건수</dt><dd>11,489</dd></div>
-            <div><dt>LightGBM AUROC</dt><dd>0.8347</dd></div>
-            <div><dt>LightGBM AUPRC</dt><dd>0.7760</dd></div>
+          <p>LightGBM이 두 지표에서 가장 높았습니다. XGBoost와 Random Forest도 이번 비교에서 LSTM과 Transformer보다 높은 값을 기록했습니다.</p>
+          <dl class="case-metrics shortform-metrics">
+            <div><dt>최고 AUROC</dt><dd>0.8347</dd></div>
+            <div><dt>최고 AUPRC</dt><dd>0.7760</dd></div>
+            <div><dt>ICU 입원 기록</dt><dd>11,489</dd></div>
           </dl>
+          <table class="case-comparison">
+            <thead><tr><th scope="col">모델</th><th scope="col">AUROC</th><th scope="col">AUPRC</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">LightGBM</th><td>0.8347</td><td>0.7760</td></tr>
+              <tr><th scope="row">XGBoost</th><td>0.8343</td><td>0.7736</td></tr>
+              <tr><th scope="row">Random Forest</th><td>0.8318</td><td>0.7716</td></tr>
+              <tr><th scope="row">Transformer</th><td>0.8236</td><td>0.7533</td></tr>
+              <tr><th scope="row">LSTM</th><td>0.8236</td><td>0.7529</td></tr>
+              <tr><th scope="row">Logistic Regression</th><td>0.8166</td><td>0.7241</td></tr>
+              <tr><th scope="row">Gaussian Naive Bayes</th><td>0.7902</td><td>0.6569</td></tr>
+              <tr><th scope="row">Decision Tree</th><td>0.7482</td><td>0.6221</td></tr>
+            </tbody>
+          </table>
         </section>
         <section class="case-section">
           <h2>07. 개인 기여도</h2>
-          <p>시계열 재구성과 KDIGO 라벨링 기준 정리, 머신러닝·딥러닝 모델 학습 파이프라인, AUROC·AUPRC 비교와 결과 해석을 담당했습니다.</p>
+          <p>약 508만 행의 EMR을 입원 기록별로 구조화하고 정적 변수와 시계열 변수를 분리했습니다. 크레아티닌과 소변량이 시간에 따라 어떻게 변하는지 시각화하는 분석 코드를 구현했습니다.</p>
         </section>
         <section class="case-section">
           <h2>08. 한계 및 향후 연구</h2>
-          <p>다른 병원의 데이터에서 재현성을 확인하고, 경보 기준별 정밀도와 재현율을 검토할 수 있습니다.</p>
+          <p>측정 간격과 결측치 처리 방식은 결과에 영향을 줄 수 있습니다. 후속 연구에서는 다른 의료기관 데이터에서 성능을 검증하고 전처리 방식에 따른 성능 차이를 비교할 수 있습니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>09. 연구 산출물</h2>
+          <ul class="case-list"><li><a href="../assets/research/icu-aki/presentation-excerpt.pdf">최종 발표자료 발췌 (PDF)</a></li><li><a href="../assets/research/icu-aki/emr-handling-part-1.ipynb" download>EMR 처리 실습 Part 1 (노트북)</a></li><li><a href="../assets/research/icu-aki/emr-handling-part-2.ipynb" download>EMR 처리 실습 Part 2 (노트북)</a></li></ul>
+          <p>실습 노트북은 셀 출력을 제거한 코드 자료입니다. 본문 실험 조건과 성능 수치는 최종 발표자료를 기준으로 정리했습니다.</p>
         </section>
       </div>
     </article>

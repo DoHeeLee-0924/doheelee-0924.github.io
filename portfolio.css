@@ -261,6 +261,7 @@ footer { padding:25px 0; background:#f2e5dc; color:var(--muted); font-size:.875r
 .department-architecture > li:nth-child(2) ul li { background:#dce8d8; }
 .department-score { text-align:center; padding:10px; }
 .department-score figcaption { font-size:clamp(1.2rem, 2.5vw, 1.65rem); margin-bottom:0; }
+.waste-equation { margin:20px 0; overflow-x:auto; font-size:clamp(1.1rem, 2.5vw, 1.85rem); }
 .department-score .case-metrics { grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:8px; gap:6px; }
 .department-score .case-metrics div { padding:6px 4px; }
 .department-rules .case-comparison :is(th,td) { padding:4px 8px; line-height:1.35; }

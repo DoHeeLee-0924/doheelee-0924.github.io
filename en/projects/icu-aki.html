@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Early AKI Prediction in the ICU · Do Hee Lee">
+  <meta name="description" content="Predicting Acute Kidney Injury in ICU Patients">
   <meta name="theme-color" content="#f5f1e8">
-  <title>Early AKI Prediction in the ICU | Do Hee Lee</title>
+  <title>Predicting Acute Kidney Injury in ICU Patients | Do Hee Lee</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="../../portfolio.css">
@@ -20,53 +20,65 @@
   <main class="wrap detail" id="top">
     <a class="back" href="index.html#research-projects">← All projects</a>
     <article>
-      <h1>Early AKI Prediction in the ICU</h1>
-      <p class="category"><img class="rabbit-sticker" src="../../assets/rabbit-stickers/writing.webp" width="44" height="44" alt="">Research Project</p>
+      <h1>Predicting Acute Kidney Injury in ICU Patients</h1>
+      <p class="detail-summary shortform-meta">Fall 2025 · Health Systems Engineering · Team research project</p>
       <div class="case-study research-case">
         <section class="case-section">
           <h2>01. Research Overview</h2>
-          <p>Compared models for early prediction of acute kidney injury (AKI) using ICU admission data.</p>
-          <p>This 2025 team project used ICU time series to predict acute kidney injury (AKI) within 12 hours.</p>
-          <div class="tags"><span>Healthcare AI</span><span>LightGBM</span></div>
+          <p>We used ICU electronic medical records (EMRs) to predict acute kidney injury (AKI) within the next 12 hours at each observation time and compared conventional machine learning with time-series deep learning.</p>
+          <div class="tags"><span>Python</span><span>Pandas</span><span>Scikit-learn</span><span>PyTorch</span><span>LSTM</span><span>Transformer</span></div>
         </section>
         <section class="case-section">
-          <h2>02. Background &amp; Motivation</h2>
-          <p>An early-warning model needs to distinguish high-risk admissions and be evaluated for how often its positive predictions are correct.</p>
+          <h2>02. Background and Motivation</h2>
+          <p>Lab results and vital signs are recorded at irregular intervals and often contain missing values. We aligned the measurements over time to build models from observations available before AKI onset.</p>
         </section>
         <section class="case-section">
           <h2>03. Research Objective</h2>
-          <p>Compared machine-learning and deep sequence models on the same admission dataset.</p>
+          <p>We used clinical variables including creatinine and urine output to predict AKI and compared how well different models identified upcoming events in this dataset.</p>
         </section>
         <section class="case-section">
           <h2>04. Methodology</h2>
-          <p>Evaluated six machine-learning models plus LSTM and Transformer, using AUROC and AUPRC.</p>
-          <ol class="case-flow">
-            <li>ICU time series</li>
-            <li>Hourly data and KDIGO labels</li>
-            <li>ML, LSTM, and Transformer</li>
-            <li>AUROC and AUPRC</li>
-          </ol>
+          <ol class="shortform-flow"><li><strong>Extract EMR data</strong></li><li><strong>Preprocess hourly observations</strong></li><li><strong>Label AKI events</strong></li><li><strong>Train and evaluate models</strong></li></ol>
+          <ul class="case-list"><li>Resample irregular observations into hourly intervals</li><li>Handle missing values and outliers, and separate static and time-series variables</li><li>Use KDIGO-based criteria to label AKI occurring within the next 12 hours</li><li>Compare eight models, including tree-based methods, LSTM and Transformer</li></ul>
         </section>
         <section class="case-section">
           <h2>05. Experimental Design</h2>
-          <p>Compared classification performance across 11,489 admissions.</p>
+          <p>The experiment used the first 48 hours of data from 11,489 ICU stays. We split training, validation and test data by stay and evaluated the models using AUROC and AUPRC.</p>
         </section>
         <section class="case-section">
-          <h2>06. Results &amp; Analysis</h2>
-          <p>LightGBM achieved an AUROC of 0.8347 and an AUPRC of 0.7760.</p>
-          <dl class="case-metrics">
-            <div><dt>Admissions</dt><dd>11,489</dd></div>
-            <div><dt>LightGBM AUROC</dt><dd>0.8347</dd></div>
-            <div><dt>LightGBM AUPRC</dt><dd>0.7760</dd></div>
+          <h2>06. Results and Analysis</h2>
+          <p>LightGBM led on both metrics. XGBoost and Random Forest also scored higher than LSTM and Transformer in this comparison.</p>
+          <dl class="case-metrics shortform-metrics">
+            <div><dt>Best AUROC</dt><dd>0.8347</dd></div>
+            <div><dt>Best AUPRC</dt><dd>0.7760</dd></div>
+            <div><dt>ICU stays</dt><dd>11,489</dd></div>
           </dl>
+          <table class="case-comparison">
+            <thead><tr><th scope="col">Model</th><th scope="col">AUROC</th><th scope="col">AUPRC</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">LightGBM</th><td>0.8347</td><td>0.7760</td></tr>
+              <tr><th scope="row">XGBoost</th><td>0.8343</td><td>0.7736</td></tr>
+              <tr><th scope="row">Random Forest</th><td>0.8318</td><td>0.7716</td></tr>
+              <tr><th scope="row">Transformer</th><td>0.8236</td><td>0.7533</td></tr>
+              <tr><th scope="row">LSTM</th><td>0.8236</td><td>0.7529</td></tr>
+              <tr><th scope="row">Logistic Regression</th><td>0.8166</td><td>0.7241</td></tr>
+              <tr><th scope="row">Gaussian Naive Bayes</th><td>0.7902</td><td>0.6569</td></tr>
+              <tr><th scope="row">Decision Tree</th><td>0.7482</td><td>0.6221</td></tr>
+            </tbody>
+          </table>
         </section>
         <section class="case-section">
-          <h2>07. Project Scope</h2>
-          <p>The project focused on comparing prediction models and interpreting evaluation metrics for admission data.</p>
+          <h2>07. Individual Contributions</h2>
+          <p>I structured about 5.08 million EMR rows by stay, separated static and time-series features, and wrote code to visualize changes in creatinine and urine output over time.</p>
         </section>
         <section class="case-section">
-          <h2>08. Limitations &amp; Future Work</h2>
-          <p>External validation on data from other hospitals and evaluation of candidate alert thresholds are possible next steps.</p>
+          <h2>08. Limitations and Future Work</h2>
+          <p>Measurement frequency and missing-data handling can affect model performance. Future work could validate the models with data from other hospitals and compare alternative preprocessing choices.</p>
+        </section>
+        <section class="case-section">
+          <h2>09. Research Outputs</h2>
+          <ul class="case-list"><li><a href="../../assets/research/icu-aki/presentation-excerpt.pdf">Final presentation excerpt (PDF)</a></li><li><a href="../../assets/research/icu-aki/emr-handling-part-1.ipynb" download>EMR handling practice Part 1 (notebook)</a></li><li><a href="../../assets/research/icu-aki/emr-handling-part-2.ipynb" download>EMR handling practice Part 2 (notebook)</a></li></ul>
+          <p>The practice notebooks are provided with cell outputs removed. The experimental settings and scores on this page come from the final presentation.</p>
         </section>
       </div>
     </article>

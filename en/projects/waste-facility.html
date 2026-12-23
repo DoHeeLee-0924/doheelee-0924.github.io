@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Multi-Objective Optimization for Waste Treatment Facility Location in Seoul">
+  <meta name="theme-color" content="#f5f1e8">
+  <title>Multi-Objective Optimization for Waste Treatment Facility Location in Seoul | Do Hee Lee</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../../portfolio.css">
+  <script src="../../text-size.js" defer></script>
+  <link rel="icon" type="image/png" href="../../assets/rabbit-favicon.png">
+</head>
+<body>
+  <nav class="wrap nav" aria-label="Main navigation">
+    <a class="brand" href="../index.html#top"><img src="../../assets/rabbit-logo.png" width="36" height="36" alt=""> DOHEE LEE</a>
+    <div><a href="../index.html">Home</a><a href="index.html" aria-current="location">Projects</a><span class="language-switch"><a href="../../projects/waste-facility.html" lang="ko" hreflang="ko">한국어</a><span aria-current="true">English</span></span></div>
+  </nav>
+  <main class="wrap detail" id="top">
+    <a class="back" href="index.html#research-projects">← All projects</a>
+    <article>
+      <h1>Multi-Objective Optimization for Waste Treatment Facility Location in Seoul</h1>
+      <div class="tags"><span>Python</span><span>ARIMA</span><span>SARIMA</span><span>Prophet</span><span>Gurobi</span><span>Mathematical Optimization</span></div>
+      <p class="detail-summary shortform-meta">2025 · Three-person team project · Data analysis and optimization implementation</p>
+      <div class="case-study research-case">
+        <section class="case-section">
+          <h2>01. Research Overview</h2>
+          <p>We forecast population and household waste demand across 425 administrative neighborhoods in Seoul and built a facility siting model that considers nearby population exposure and transport efficiency.</p>
+        </section>
+        <section class="case-section">
+          <h2>02. Background and Motivation</h2>
+          <p>Expanding treatment capacity requires weighing the distance from waste sources against the number of residents near a facility. We modeled demand by neighborhood and quarter to account for changes over time.</p>
+        </section>
+        <section class="case-section">
+          <h2>03. Research Objectives</h2>
+          <ul class="case-list"><li>Forecast population and household waste demand by neighborhood and quarter</li><li>Screen candidate locations by population density</li><li>Apply capacity and allocation constraints to find trade-offs between the NIMBY score and the cost index</li></ul>
+        </section>
+        <section class="case-section">
+          <h2>04. Methodology and Experimental Design</h2>
+          <ol class="shortform-flow"><li><strong>Population, waste and spatial data</strong></li><li><strong>Forecast population and estimate distances and demand</strong></li><li><strong>Multi-period optimization in Gurobi</strong></li><li><strong>Compare Pareto solutions and candidate locations</strong></li></ol>
+          <p>We compared ARIMA, SARIMA, Prophet and Log-ARIMA for neighborhood population forecasting. We multiplied the forecasts by 0.318 kg per person per day to estimate daily waste demand for each quarter.</p>
+          <table class="case-comparison">
+            <thead><tr><th scope="col">Setting</th><th scope="col">Details</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Coverage</th><td>425 administrative neighborhoods in Seoul</td></tr>
+              <tr><th scope="row">Candidate sites</th><td>42 neighborhoods with the lowest population density</td></tr>
+              <tr><th scope="row">Population data</th><td>Quarterly population, 2009–2024 · Seoul Open Data Plaza</td></tr>
+              <tr><th scope="row">Household waste data</th><td>Daily waste generation, 2014–2024 · Seoul Open Data Plaza</td></tr>
+              <tr><th scope="row">Forecast horizon</th><td>2026 Q1–2035 Q4 · 40 quarters</td></tr>
+              <tr><th scope="row">Distance</th><td>Haversine distance between community centers · 0.2 km within a neighborhood</td></tr>
+              <tr><th scope="row">Treatment capacity</th><td>90% of maximum daily capacity</td></tr>
+              <tr><th scope="row">Optimization</th><td>Gurobi · ε-constraint method</td></tr>
+            </tbody>
+          </table>
+          <h3>Multi-objective formulation</h3>
+          <h4>Objective 1 · Minimize the NIMBY score</h4>
+          <math display="block" class="waste-equation"><mi mathvariant="normal">min</mi><msub><mi>Z</mi><mn>1</mn></msub><mo>=</mo><munder><mo>∑</mo><mi>t</mi></munder><munder><mo>∑</mo><mi>j</mi></munder><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><msub><mi>N</mi><mi>j</mi></msub></mrow></munder><mfrac><msub><mi>P</mi><mi>it</mi></msub><msub><mi>d</mi><mi>ij</mi></msub></mfrac><msub><mi>x</mi><mi>jt</mi></msub></math>
+          <p>The NIMBY score weights population within 5 km of each site by inverse distance. It serves as a proxy for nearby population exposure.</p>
+          <h4>Objective 2 · Minimize the cost index</h4>
+          <math display="block" class="waste-equation"><mi mathvariant="normal">min</mi><msub><mi>Z</mi><mn>2</mn></msub><mo>=</mo><munder><mo>∑</mo><mi>t</mi></munder><munder><mo>∑</mo><mi>i</mi></munder><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>d</mi><mi>ij</mi></msub><msub><mi>P</mi><mi>it</mi></msub><msub><mi>y</mi><mi>ijt</mi></msub><mo>+</mo><mi>M</mi><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>x</mi><mi>jT</mi></msub></math>
+          <p>The cost index adds population-weighted transport distance and a penalty for each facility operating in the final quarter.</p>
+          <p>Each neighborhood is assigned to one operating facility per quarter. Existing facilities remain open, and newly opened facilities continue operating in later quarters.</p>
+        </section>
+        <section class="case-section">
+          <h2>05. Results and Analysis</h2>
+          <p>Varying the NIMBY cap produced six solutions. Compared with the minimum-cost solution, the minimum-NIMBY solution reduced the NIMBY score by about 7.2% and increased the cost index by about 6.1%.</p>
+          <dl class="case-metrics shortform-metrics crypto-metrics">
+            <div><dt>Neighborhoods</dt><dd>425</dd></div>
+            <div><dt>Forecast quarters</dt><dd>40</dd></div>
+            <div><dt>Solutions</dt><dd>6</dd></div>
+          </dl>
+          <h3>Pareto Frontier</h3>
+          <figure class="research-figure">
+            <img class="research-pipeline-image" src="../../assets/research/waste-facility/pareto-frontier.png" width="1312" height="656" alt="Cost increases as the NIMBY score falls across six solutions" loading="lazy">
+            <figcaption>Presentation Steps 0–5. The x-axis is the NIMBY score, summed across quarters (×10⁸ people/km). The y-axis is the cost index (×10⁹ model units), combining population-weighted travel distance with a facility-count penalty.</figcaption>
+          </figure>
+          <h3>Siting results</h3>
+          <dl class="case-metrics shortform-metrics crypto-metrics">
+            <div><dt>Minimum cost</dt><dd>Ichon 2-dong, Yongsan-gu</dd></div>
+            <div><dt>Minimum NIMBY score</dt><dd>Naegok-dong, Seocho-gu</dd></div>
+            <div><dt>Compromise</dt><dd>Banpo Bon-dong, Seocho-gu</dd></div>
+          </dl>
+        </section>
+        <section class="case-section">
+          <h2>06. Individual Contributions</h2>
+          <ul class="case-list"><li>Cleaned neighborhood population, area and coordinate data</li><li>Compared population forecasts and RMSE across time-series models</li><li>Computed a 425 × 425 Haversine distance matrix and population density</li><li>Implemented the Gurobi model and ε-constraint search</li><li>Visualized facility locations and neighborhood assignments</li></ul>
+        </section>
+        <section class="case-section">
+          <h2>07. Limitations and Future Work</h2>
+          <ul class="case-list"><li>Use road-network distances for waste transport</li><li>Include land acquisition, construction and operating costs</li><li>Screen candidate sites by zoning and planning restrictions</li><li>Extend the model to account for population forecast uncertainty</li></ul>
+        </section>
+        <section class="case-section">
+          <h2>08. Research Outputs</h2>
+          <ul class="case-list"><li><a href="../../assets/research/waste-facility/presentation.pdf">Final presentation (PDF)</a></li><li><a href="../../assets/research/waste-facility/presentation-script.pdf">Presentation script (PDF)</a></li><li><a href="../../assets/research/waste-facility/analysis-and-optimization.zip">Forecasting and optimization code with allocation results (ZIP)</a></li><li><a href="../../assets/research/waste-facility/per-capita-waste-forecast.xlsx">Per-capita waste forecast (XLSX)</a></li></ul>
+        </section>
+      </div>
+    </article>
+  </main>
+  <footer><div class="wrap">© 2026 Do Hee Lee</div></footer>
+</body>
+</html>

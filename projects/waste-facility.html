@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NIMBY 기반 서울시 자원회수시설 최적 입지 선정">
+  <meta name="theme-color" content="#f5f1e8">
+  <title>NIMBY 기반 서울시 자원회수시설 최적 입지 선정 | Do Hee Lee</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../portfolio.css">
+  <script src="../text-size.js" defer></script>
+  <link rel="icon" type="image/png" href="../assets/rabbit-favicon.png">
+</head>
+<body>
+  <nav class="wrap nav" aria-label="주요 메뉴">
+    <a class="brand" href="../index.html#top"><img src="../assets/rabbit-logo.png" width="36" height="36" alt=""> DOHEE LEE</a>
+    <div><a href="../index.html">메인</a><a href="index.html" aria-current="location">프로젝트</a><span class="language-switch"><span aria-current="true">한국어</span><a href="../en/projects/waste-facility.html" lang="en" hreflang="en">English</a></span></div>
+  </nav>
+  <main class="wrap detail" id="top">
+    <a class="back" href="index.html#research-projects">← 프로젝트 목록</a>
+    <article>
+      <h1>NIMBY 기반 서울시 자원회수시설 최적 입지 선정</h1>
+      <p class="detail-summary" lang="en">Multi-Objective Optimization for Waste Treatment Facility Location in Seoul</p>
+      <div class="tags"><span>Python</span><span>ARIMA</span><span>SARIMA</span><span>Prophet</span><span>Gurobi</span><span>Mathematical Optimization</span></div>
+      <p class="detail-summary shortform-meta">2025년 · 3인 팀 프로젝트 · 데이터 분석 및 수리 최적화 코드 구현</p>
+      <div class="case-study research-case">
+        <section class="case-section">
+          <h2>01. 연구 개요</h2>
+          <p>서울시 425개 행정동의 미래 인구와 생활폐기물 수요를 추정하고, 주변 인구 영향과 운송 효율을 함께 고려하는 자원회수시설 입지 모델을 구축했습니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>02. 연구 배경 및 필요성</h2>
+          <p>추가 처리 용량을 확보하려면 생활폐기물 발생지와 시설 사이의 거리, 시설 주변 인구를 함께 고려해야 합니다. 분석 단위를 자치구에서 행정동으로 세분화하고, 분기별 수요 변화를 모형에 반영했습니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>03. 연구 목적</h2>
+          <ul class="case-list"><li>행정동별 분기 인구와 생활폐기물 수요 추정</li><li>인구밀도를 기준으로 신규 시설 후보지 선별</li><li>처리 용량과 할당 제약을 적용해 NIMBY 점수와 비용 지표가 절충되는 대안 도출</li></ul>
+        </section>
+        <section class="case-section">
+          <h2>04. 연구 방법론 및 실험 설계</h2>
+          <ol class="shortform-flow"><li><strong>인구·폐기물·공간 데이터</strong></li><li><strong>인구 예측·거리 및 수요 산출</strong></li><li><strong>Gurobi 다기간·다목적 최적화</strong></li><li><strong>Pareto 해와 신규 입지 비교</strong></li></ol>
+          <p>ARIMA, SARIMA, Prophet, Log-ARIMA 등으로 행정동별 인구 예측을 비교했습니다. 예측 인구와 1인당 일일 배출량 0.318kg을 곱해 분기별 일일 폐기물 수요를 산출했습니다.</p>
+          <table class="case-comparison">
+            <thead><tr><th scope="col">구분</th><th scope="col">내용</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">분석 대상</th><td>서울시 425개 행정동</td></tr>
+              <tr><th scope="row">신규 시설 후보지</th><td>인구밀도 하위 42개 행정동</td></tr>
+              <tr><th scope="row">인구 데이터</th><td>2009–2024년 분기 인구 · 서울열린데이터광장</td></tr>
+              <tr><th scope="row">생활폐기물 데이터</th><td>2014–2024년 일일 배출량 · 서울열린데이터광장</td></tr>
+              <tr><th scope="row">예측 기간</th><td>2026년 1분기–2035년 4분기 · 총 40분기</td></tr>
+              <tr><th scope="row">거리 계산</th><td>행정복지센터 좌표 간 Haversine 직선거리 · 동일 동 0.2km</td></tr>
+              <tr><th scope="row">시설 처리 용량</th><td>최대 일일 처리 용량의 90%</td></tr>
+              <tr><th scope="row">최적화</th><td>Gurobi · ε-제약법</td></tr>
+            </tbody>
+          </table>
+          <h3>다목적 수리모델</h3>
+          <h4>목적함수 1 · NIMBY 점수 최소화</h4>
+          <math display="block" class="waste-equation"><mi mathvariant="normal">min</mi><msub><mi>Z</mi><mn>1</mn></msub><mo>=</mo><munder><mo>∑</mo><mi>t</mi></munder><munder><mo>∑</mo><mi>j</mi></munder><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><msub><mi>N</mi><mi>j</mi></msub></mrow></munder><mfrac><msub><mi>P</mi><mi>it</mi></msub><msub><mi>d</mi><mi>ij</mi></msub></mfrac><msub><mi>x</mi><mi>jt</mi></msub></math>
+          <p>시설 주변 5km 내 인구에 거리의 역수를 가중해 NIMBY 점수를 산출했습니다. 이 점수는 주변 인구 영향을 나타내는 대리 지표입니다.</p>
+          <h4>목적함수 2 · 비용 지표 최소화</h4>
+          <math display="block" class="waste-equation"><mi mathvariant="normal">min</mi><msub><mi>Z</mi><mn>2</mn></msub><mo>=</mo><munder><mo>∑</mo><mi>t</mi></munder><munder><mo>∑</mo><mi>i</mi></munder><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>d</mi><mi>ij</mi></msub><msub><mi>P</mi><mi>it</mi></msub><msub><mi>y</mi><mi>ijt</mi></msub><mo>+</mo><mi>M</mi><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>x</mi><mi>jT</mi></msub></math>
+          <p>인구 가중 운송 거리와 마지막 분기에 운영하는 시설 수에 대한 페널티를 합산해 비용 지표를 계산했습니다.</p>
+          <p>각 행정동은 분기마다 운영 중인 시설 한 곳에 할당됩니다. 기존 시설은 유지하고, 새로 운영을 시작한 시설도 이후 분기에 계속 운영하도록 제약을 두었습니다.</p>
+        </section>
+        <section class="case-section">
+          <h2>05. 연구 결과 및 분석</h2>
+          <p>NIMBY 상한을 단계별로 바꾸며 비용 지표를 최소화해 여섯 개의 대안을 얻었습니다. 비용 최소화 대비 NIMBY 최소화 대안은 NIMBY 점수가 약 7.2% 낮고 비용 지표는 약 6.1% 높았습니다.</p>
+          <dl class="case-metrics shortform-metrics crypto-metrics">
+            <div><dt>분석 행정동</dt><dd>425</dd></div>
+            <div><dt>수요 예측 분기</dt><dd>40</dd></div>
+            <div><dt>최적화 대안</dt><dd>6</dd></div>
+          </dl>
+          <h3>Pareto Frontier</h3>
+          <figure class="research-figure">
+            <img class="research-pipeline-image" src="../assets/research/waste-facility/pareto-frontier.png" width="1312" height="656" alt="여섯 대안에서 NIMBY 점수가 낮아질수록 비용 지표가 높아지는 그래프" loading="lazy">
+            <figcaption>발표자료 Step 0–5. X축은 분기별 인구/거리의 합으로 계산한 NIMBY 점수(×10⁸ 명/km)입니다. Y축은 인구 가중 운송 거리에 시설 운영 수 페널티를 더한 모형 비용 지표(×10⁹)입니다.</figcaption>
+          </figure>
+          <h3>최적 입지 선정 결과</h3>
+          <dl class="case-metrics shortform-metrics crypto-metrics">
+            <div><dt>비용 최소화</dt><dd>용산구 이촌2동</dd></div>
+            <div><dt>NIMBY 최소화</dt><dd>서초구 내곡동</dd></div>
+            <div><dt>절충 대안</dt><dd>서초구 반포본동</dd></div>
+          </dl>
+        </section>
+        <section class="case-section">
+          <h2>06. 개인 기여도</h2>
+          <ul class="case-list"><li>행정동별 인구·면적·좌표 정제</li><li>시계열 모델별 인구 예측 및 RMSE 비교</li><li>425 × 425 Haversine 거리 행렬과 인구밀도 계산</li><li>Gurobi 목적함수·제약과 ε-제약법 구현</li><li>시설 입지와 행정동별 할당 결과 시각화</li></ul>
+        </section>
+        <section class="case-section">
+          <h2>07. 한계 및 향후 연구</h2>
+          <ul class="case-list"><li>실제 도로망을 이용한 운송 거리 산정</li><li>토지 매입비, 건설비 및 운영비 반영</li><li>용도지역과 도시계획 규제에 따른 후보지 선별</li><li>인구 예측 불확실성을 반영한 강건 최적화</li></ul>
+        </section>
+        <section class="case-section">
+          <h2>08. 연구 산출물</h2>
+          <ul class="case-list"><li><a href="../assets/research/waste-facility/presentation.pdf">최종 발표자료 (PDF)</a></li><li><a href="../assets/research/waste-facility/presentation-script.pdf">발표대본 (PDF)</a></li><li><a href="../assets/research/waste-facility/analysis-and-optimization.zip">예측·최적화 코드 및 할당 결과 (ZIP)</a></li><li><a href="../assets/research/waste-facility/per-capita-waste-forecast.xlsx">1인당 배출량 예측 (XLSX)</a></li></ul>
+        </section>
+      </div>
+    </article>
+  </main>
+  <footer><div class="wrap">© 2026 Do Hee Lee</div></footer>
+</body>
+</html>
